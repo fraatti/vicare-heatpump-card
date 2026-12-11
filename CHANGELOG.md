@@ -2,6 +2,12 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.11.0 – 2026-12-11
+
+### Added
+- Option `collector` for ground source units (editor: *Ground collector*): `borehole` draws a borehole with a U-tube below the ground line, both brine pipes running under the ground into it; `horizontal` draws a horizontal loop meandering in the ground, and the brine labels read *from / to ground* (Finnish *Maasta / Maahan*). `auto` keeps the neutral brine loop, as ViCare does not report the collector type. The phone layout is widened a little to fit the collector.
+- Demo parameter `collector`.
+
 ## 1.10.0 – 2026-12-11
 
 ### Changed

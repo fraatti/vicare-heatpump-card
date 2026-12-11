@@ -326,3 +326,42 @@ describe("phone view stacks the house side", { concurrency: 3 }, () => {
     });
   }
 });
+
+// Ground collector: borehole or horizontal loop instead of the neutral brine hairpin, in every view
+describe("ground collector", { concurrency: 3 }, () => {
+  for (const [qs, w, cap, from] of [
+    ["collector=borehole&lang=fi", 1000, "Lämpökaivo", "Kaivolta"],
+    ["collector=horizontal&lang=fi", 1000, "Vaakakeruu", "Maasta"],
+    ["collector=borehole", 600, "Borehole", "From ground"],
+    ["collector=horizontal", 380, null, "From ground"],
+    ["collector=borehole&source=air", 1000, null, null],
+  ]) {
+    test(`?${qs} at ${w} px`, async () => {
+      const { page, errors } = await open(qs);
+      try {
+        await page.evaluate((w) => { const c = document.querySelector("vicare-heatpump-card"); c.style.display = "block"; c.style.width = w + "px"; }, w);
+        await page.waitForTimeout(400);
+        const r = await page.evaluate(() => {
+          const root = document.querySelector("vicare-heatpump-card").shadowRoot, svg = root.querySelector("#diagram svg");
+          const deco = root.querySelector(".colldeco"), cap = root.querySelector("text.brinecap");
+          const sr = svg.getBoundingClientRect(), dr = deco?.getBoundingClientRect();
+          return { air: svg.classList.contains("air"), deco: !!deco, inside: !dr || (dr.right <= sr.right + 1 && dr.bottom <= sr.bottom + 1),
+            cap: cap && getComputedStyle(cap).display !== "none" ? cap.textContent : null,
+            from: root.querySelector('g.val[data-role="pri_supply"] .cap')?.textContent, path: root.getElementById("brinel").getAttribute("d") };
+        });
+        if (qs.includes("source=air")) {
+          assert.equal(r.deco, false, "no collector for an air source unit");
+          return;
+        }
+        assert.ok(r.deco, "the collector is drawn");
+        assert.ok(r.inside, "the collector fits inside the diagram");
+        assert.ok(r.path.startsWith("M614 220 H"), "the brine loop follows the collector");
+        if (cap) assert.equal(r.cap, cap);
+        if (from) assert.equal(r.from, from);
+        assert.deepEqual(errors, [], "no page errors or console errors");
+      } finally {
+        await page.close();
+      }
+    });
+  }
+});

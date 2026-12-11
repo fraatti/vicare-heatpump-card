@@ -62,6 +62,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `refrigerant` | `R410A` | Used for tc, t0 and the log p-h diagram; check the rating plate |
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
+| `collector` | `auto` | Ground source collector drawn right of the evaporator: `auto` (a neutral brine loop; ViCare does not report the collector type), `borehole` (a borehole with a U-tube below the ground line) or `horizontal` (a horizontal loop meandering in the ground; the brine labels read *from / to ground*). No effect for air source units. |
 | `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone, below about 520 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits below it), `mid` (one row, cylinder in part) or `full`. The card still uses a larger layout when it is wide enough. |
 | `source` | `auto` | Heat source: `ground` (brine loop) or `air` (outdoor unit). `auto` picks air when there is no brine return sensor and no brine pump |
 | `heating_circuit` | `floor` | `floor` (floor heating loop) or `radiators` |
@@ -96,7 +97,7 @@ Copy the packages to `/config/packages` (`homeassistant: packages: !include_dir_
 
 ## Development
 
-`demo/index.html` (online: https://fraatti.github.io/vicare-heatpump-card/demo/) shows the card without Home Assistant. It has a synthetic Vitocal 333-G with a 24-hour history (`demo/mock.js`) and snapshots of real units from [PyViCare](https://github.com/openviess/PyViCare)'s test data (Apache-2.0): Vitocal 250-A, 252-A, 222-S, 200-A (two ViCare devices), 300-G and 333-G. `tools/make_demo_models.py` rebuilds `demo/models.js` from those files. Open the page directly or through any local web server; URL parameters: `model`, `lang`, `source`, `phase`, `buffer`, `mixer`, `circuit`, `heater`, `split`, and for a second heating circuit `circuits=2` (adds `supply_temperature_2` and `circulation_pump_2` to the synthetic unit), `circuit2` (`floor`, `radiators`, `none`), `mixer2=1`, `name1`, `name2`, and `fault=hp` or `fault=lp` (a failed pressure transmitter), `fault=scale` (suction pressure in 0.1 bar steps), `dhw=1` (each run ends with hot water), `onoff=num` or `onoff=text` (on/off states as 1/0 or the diverter valve as "Warmwasser"/"Heizen") with `cycle=<minutes>` (where "now" is in the synthetic 90-minute cycle, e.g. 30 running, 89 stopped, which is not checked).
+`demo/index.html` (online: https://fraatti.github.io/vicare-heatpump-card/demo/) shows the card without Home Assistant. It has a synthetic Vitocal 333-G with a 24-hour history (`demo/mock.js`) and snapshots of real units from [PyViCare](https://github.com/openviess/PyViCare)'s test data (Apache-2.0): Vitocal 250-A, 252-A, 222-S, 200-A (two ViCare devices), 300-G and 333-G. `tools/make_demo_models.py` rebuilds `demo/models.js` from those files. Open the page directly or through any local web server; URL parameters: `model`, `lang`, `source`, `phase`, `buffer`, `mixer`, `circuit`, `heater`, `split`, and for a second heating circuit `circuits=2` (adds `supply_temperature_2` and `circulation_pump_2` to the synthetic unit), `circuit2` (`floor`, `radiators`, `none`), `mixer2=1`, `name1`, `name2`, and `fault=hp` or `fault=lp` (a failed pressure transmitter), `fault=scale` (suction pressure in 0.1 bar steps), `collector=borehole|horizontal`, `dhw=1` (each run ends with hot water), `onoff=num` or `onoff=text` (on/off states as 1/0 or the diverter valve as "Warmwasser"/"Heizen") with `cycle=<minutes>` (where "now" is in the synthetic 90-minute cycle, e.g. 30 running, 89 stopped, which is not checked).
 
 ## Limitations
 
@@ -133,6 +134,8 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 **Nopeudet.** Kompressorin nopeus (% tai rps), paisuntaventtiilin avaus, puhaltimen sekä liuos- ja kiertovesipumpun nopeus näytetään, jos anturi on, ja virtausanimaatiot nopeutuvat tai hidastuvat niiden mukaan.
 
 **Lämmönjako.** Asetuksissa valitaan lattialämmitys tai patterit, puskurivaraaja (`buffer`), shuntti (`mixer`) ja sähkövastus (`heater`). Toinen lämmityspiiri (`heating_circuit_2`, `mixer_2`) piirretään ensimmäisen alle, kun laitteella on toinen menovesianturi tai kiertovesipumppu (`_2`-loppuiset entiteetit), tai kun piirin tyyppi valitaan asetuksista. Kumpikin piiri värittyy oman menovetensä mukaan, ja piireille voi antaa nimet (`circuit_name`, `circuit_name_2`). Osiosta *Anturit* jokaisen arvon voi vaihtaa omaan entiteettiin, myös ilman ViCare-integraatiota.
+
+**Keruu.** Maalämpöpumpulle voi valita asetuksista *Keruu (maalämpö)*: *Lämpökaivo* piirtää porareiän ja U-putken maanpinnan alle, *Vaakakeruu* maahan upotetun mutkittelevan keruuputken (silloin lämpötilat ovat *Maasta* ja *Maahan*). Oletus on neutraali liuospiiri, koska ViCare ei kerro keruutapaa.
 
 **Näkymä puhelimella.** Alle noin 520 px leveänä kortti piirtää kaavion kahteen kerrokseen: ylhäällä kylmäainepiiri, alla vaihtoventtiili, käyttövesivaraaja, puskuri ja lämmityspiirit. Teksti pysyy luettavan kokoisena, ja kortti vain kasvaa korkeammaksi.
 

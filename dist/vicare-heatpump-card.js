@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.10.0";
+const VHP_VERSION = "1.11.0";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -59,6 +59,10 @@ const VHP_I18N = {
     four_way: "4-tieventtiili",
     air_in: "Ilma sisään",
     brine_circuit: "Liuospiiri",
+    col_borehole: "Lämpökaivo",
+    col_horizontal: "Vaakakeruu",
+    from_field: "Maasta",
+    to_field: "Maahan",
     cond_tip: "Lauhdutin. Ylhäällä tulistettu kuumakaasu jäähtyy, keskellä kaasu tiivistyy nesteeksi ja alhaalla neste alijäähtyy. Lämmitysvesi virtaa vastavirtaan alhaalta ylös. Vyöhykkeiden korkeus seuraa kuumakaasun tulistusta ja alijäähdytystä.",
     evap_tip: "Höyrystin. Alhaalle tulee paisuntaventtiililtä kylmää nestettä, joka kiehuu höyryksi liuoksen lämmöllä. Ylhäällä höyry tulistuu ennen kompressoria. Liuos virtaa vastavirtaan ylhäältä alas. Ylävyöhykkeen korkeus seuraa tulistusta.",
     tank_estimate: "Varaajassa on yksi anturi yläosassa. Kerrostuma alempana on arvio: käyttöveden otto tuo kylmää pohjalle, lataus tasaa varaajan.",
@@ -189,6 +193,10 @@ const VHP_I18N = {
       none: "Ei ole",
       heater: "Sähkövastus (läpivirtaus)",
       language: "Kieli",
+      collector: "Keruu (maalämpö)",
+      col_auto: "Liuospiiri (ei tiedossa)",
+      col_borehole: "Lämpökaivo",
+      col_horizontal: "Vaakakeruu",
       min_layout: "Pienin näkymä",
       layout_narrow: "Puhelin (kaksi kerrosta)",
       layout_mid: "Keskileveä (varaaja osittain)",
@@ -251,6 +259,10 @@ const VHP_I18N = {
     four_way: "4-way valve",
     air_in: "Air in",
     brine_circuit: "Brine circuit",
+    col_borehole: "Borehole",
+    col_horizontal: "Horizontal loop",
+    from_field: "From ground",
+    to_field: "To ground",
     cond_tip: "Condenser. At the top the superheated hot gas cools, in the middle it condenses into liquid and at the bottom the liquid is subcooled. The heating water flows the other way, from bottom to top. The zone heights follow the hot gas superheat and the subcooling.",
     evap_tip: "Evaporator. Cold liquid from the expansion valve enters at the bottom and boils into vapour with heat from the brine. At the top the vapour is superheated before the compressor. The brine flows the other way, from top to bottom. The top zone height follows the superheat.",
     tank_estimate: "The cylinder has one sensor at the top. The layers below are estimated: drawing hot water brings cold water to the bottom, charging evens out the cylinder.",
@@ -381,6 +393,10 @@ const VHP_I18N = {
       none: "None",
       heater: "Electric heater (flow-through)",
       language: "Language",
+      collector: "Ground collector",
+      col_auto: "Brine circuit (unknown)",
+      col_borehole: "Borehole",
+      col_horizontal: "Horizontal loop",
       min_layout: "Smallest layout",
       layout_narrow: "Phone (two layers)",
       layout_mid: "Medium (cylinder in part)",
@@ -446,6 +462,10 @@ const VHP_I18N_SV = {
     four_way: "4-vägsventil",
     air_in: "Luft in",
     brine_circuit: "Köldbärarkrets",
+    col_borehole: "Energibrunn",
+    col_horizontal: "Ytjordvärme",
+    from_field: "Från marken",
+    to_field: "Till marken",
     cond_tip: "Kondensor. Överst kyls den överhettade hetgasen, i mitten kondenserar den till vätska och nederst underkyls vätskan. Värmebäraren strömmar i motström, nerifrån och upp. Zonernas höjd följer hetgasens överhettning och underkylningen.",
     evap_tip: "Förångare. Kall vätska från expansionsventilen kommer in nederst och kokar till ånga med värme från köldbäraren. Överst överhettas ångan före kompressorn. Köldbäraren strömmar i motström, uppifrån och ner. Den övre zonens höjd följer överhettningen.",
     tank_estimate: "Beredaren har en givare upptill. Skiktningen längre ner är en uppskattning: tappning av varmvatten för in kallvatten i botten, laddning jämnar ut beredaren.",
@@ -576,6 +596,10 @@ const VHP_I18N_SV = {
       none: "Ingen",
       heater: "Elpatron (genomströmning)",
       language: "Språk",
+      collector: "Kollektor (bergvärme)",
+      col_auto: "Köldbärarkrets (okänd)",
+      col_borehole: "Energibrunn",
+      col_horizontal: "Ytjordvärme",
       min_layout: "Minsta vy",
       layout_narrow: "Telefon (två våningar)",
       layout_mid: "Mellan (beredaren delvis)",
@@ -638,6 +662,10 @@ const VHP_I18N_DE = {
     four_way: "4-Wege-Ventil",
     air_in: "Lufteintritt",
     brine_circuit: "Solekreis",
+    col_borehole: "Erdsonde",
+    col_horizontal: "Erdkollektor",
+    from_field: "Vom Erdreich",
+    to_field: "Zum Erdreich",
     cond_tip: "Verflüssiger. Oben kühlt das überhitzte Heißgas ab, in der Mitte kondensiert es zu Flüssigkeit und unten wird die Flüssigkeit unterkühlt. Das Heizwasser strömt im Gegenstrom von unten nach oben. Die Zonenhöhen folgen der Heißgasüberhitzung und der Unterkühlung.",
     evap_tip: "Verdampfer. Kalte Flüssigkeit vom Expansionsventil tritt unten ein und verdampft mit der Wärme der Sole. Oben wird der Dampf vor dem Verdichter überhitzt. Die Sole strömt im Gegenstrom von oben nach unten. Die Höhe der oberen Zone folgt der Überhitzung.",
     tank_estimate: "Der Speicher hat einen Sensor oben. Die Schichtung darunter ist geschätzt: Warmwasserzapfung bringt kaltes Wasser nach unten, die Speicherladung gleicht den Speicher aus.",
@@ -768,6 +796,10 @@ const VHP_I18N_DE = {
       none: "Keiner",
       heater: "Heizwasser-Durchlauferhitzer",
       language: "Sprache",
+      collector: "Wärmequelle (Erdwärme)",
+      col_auto: "Solekreis (unbekannt)",
+      col_borehole: "Erdsonde",
+      col_horizontal: "Erdkollektor",
       min_layout: "Kleinste Ansicht",
       layout_narrow: "Telefon (zwei Ebenen)",
       layout_mid: "Mittel (Speicher teilweise)",
@@ -895,6 +927,22 @@ const VHP_MODE_COLORS = {
 /* Temperature colour scales for water and brine lines: [°C, r, g, b] */
 // Heating water: cool return water bluish, hot supply red, so the cooling in the floor loop and the coil shows.
 const VHP_WATER_SCALE = [[18, 45, 105, 210], [25, 70, 145, 235], [28, 150, 120, 200], [31, 240, 140, 70], [34, 230, 85, 45], [42, 205, 40, 40], [55, 155, 25, 30]];
+/* Ground collector drawn right of the evaporator (option collector). Paths run with the flow: out along the
+   bottom pipe, back along the top pipe through the brine pump. The borehole: both pipes run below ground into the
+   hole, the outgoing one turns down the left leg of the U-tube, the returning one comes up the right leg. */
+const VHP_GROUND_HATCH = `<path d="M640 72 H748" class="cgl"/>${Array.from({ length: 13 }, (_, k) => `<path d="M${646 + k * 8} 72 l-5 7" class="cgh"/>`).join("")}`;
+const VHP_COLLECTOR = {
+  borehole: {
+    d: "M614 220 H646 q8 0 8 -8 V136 q0 -8 8 -8 H692 q8 0 8 8 V214 a10 10 0 0 0 20 0 V108 q0 -8 -8 -8 H616",
+    deco: `${VHP_GROUND_HATCH}<rect x="684" y="72" width="52" height="160" rx="8" class="csoil"/>`,
+    cap: [745, 252],
+  },
+  horizontal: {
+    d: "M614 220 H728 a12 12 0 0 0 0 -24 H668 a12 12 0 0 1 0 -24 H728 a12 12 0 0 0 0 -24 H668 a12 12 0 0 1 0 -24 H728 a12 12 0 0 0 0 -24 H616",
+    deco: `<rect x="648" y="84" width="98" height="150" rx="10" class="csoil"/>`,
+    cap: [745, 252],
+  },
+};
 const VHP_BRINE_SCALE = [[-4, 22, 46, 120], [0, 30, 75, 170], [2, 40, 105, 215], [4, 70, 150, 235], [6, 110, 185, 240], [10, 160, 215, 245]];
 function vhpScale(scale, v) {
   if (!isFinite(v)) return "";
@@ -1072,6 +1120,7 @@ class VicareHeatpumpCard extends HTMLElement {
           schema: [
             { name: "language", selector: { select: { mode: "dropdown", options: [["auto", vhpCfgText("auto")], ["en", "English"], ["fi", "Suomi"], ["sv", "Svenska"], ["de", "Deutsch"]].map(([value, label]) => ({ value, label })) } } },
             { name: "min_layout", selector: { select: { mode: "dropdown", options: ["narrow", "mid", "full"].map((v) => ({ value: v, label: vhpCfgText("layout_" + v) })) } } },
+            { name: "collector", selector: { select: { mode: "dropdown", options: ["auto", "borehole", "horizontal"].map((v) => ({ value: v, label: vhpCfgText("col_" + v) })) } } },
             { name: "source", selector: { select: { mode: "dropdown", options: ["auto", "ground", "air"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
             { name: "buffer", selector: { select: { mode: "dropdown", options: ["auto", "yes", "no"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
             { name: "heater", selector: { select: { mode: "dropdown", options: ["auto", "yes", "no"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
@@ -1155,6 +1204,7 @@ class VicareHeatpumpCard extends HTMLElement {
       log_markers: true,
       language: "auto",
       min_layout: "narrow",
+      collector: "auto",
       source: "auto",
       buffer: "auto",
       mixer: false,
@@ -1867,7 +1917,7 @@ class VicareHeatpumpCard extends HTMLElement {
   /* Phone view: where the house side goes below the refrigerant circuit. dx, dy move it; the supply comes
      down at the left edge and enters the valve from the right (at house x 200, clear of its labels). */
   _stack() {
-    const W0 = this._air ? 720 : 668, L = -Math.min(-318, Math.floor(this._hl?.left ?? -318)), h = this._hl?.h || 0;
+    const W0 = this._air ? 720 : this._coll ? 756 : 668, L = -Math.min(-318, Math.floor(this._hl?.left ?? -318)), h = this._hl?.h || 0;
     const span = L + 210; // house left edge .. supply riser + margin
     const W = Math.max(W0, span + 40);
     const dx = Math.max(L + 30, Math.round((W - span) / 2 + L));
@@ -2106,6 +2156,7 @@ class VicareHeatpumpCard extends HTMLElement {
   _applyView(svg, view) {
     // the phone view draws the house side like the full view, moved below the refrigerant circuit
     const g = view === "narrow" ? { ...VHP_GEOM.full, brine: VHP_GEOM.narrow.brine, ret_x1: 6 } : { ...VHP_GEOM[view] };
+    if (this._coll) g.brine = this._coll.d; // the collector keeps its shape; the phone view is widened for it
     if ((view === "full" || view === "narrow") && this._hl) Object.assign(g, { w_heat: this._hl.w_heat, w_fret: this._hl.w_fret });
     const q = (id) => svg.querySelector("#" + id);
     const st = view === "narrow" ? this._stack() : null;
@@ -2250,6 +2301,7 @@ class VicareHeatpumpCard extends HTMLElement {
   _diagramSvg() {
     const i = this._i;
     const grd = this._ground, air = this._air;
+    const col = (this._coll = !air && grd ? VHP_COLLECTOR[this._config.collector] || null : null);
     const lbl = (this._lbl = (x, y, role, cap, anchor = "middle", id = role, role2 = null) => `
       <g class="val" data-role="${role}"><text x="${x}" y="${y}" text-anchor="${anchor}" class="cap">${cap}</text>
       <text x="${x}" y="${y}" dy="1.3em" text-anchor="${anchor}" class="num" id="v_${id}">–</text></g>${
@@ -2420,9 +2472,10 @@ class VicareHeatpumpCard extends HTMLElement {
       <g id="brineside"${air ? ' style="display:none"' : ""}>
       <line class="wl bin bflow" x1="618" y1="100" x2="512" y2="100" marker-end="url(#ah)"/>
       <line class="wl bout bflow" x1="508" y1="220" x2="616" y2="220"/>
-      <path class="wl brine bflow" id="brinel" d="${VHP_BRINE}"/>
-      <!-- the loop's name sits under the hairpin, ending at the right edge -->
-      <text x="745" y="252" text-anchor="end" class="cap brinecap">${i.brine_circuit}</text>
+      ${col ? `<g class="colldeco">${col.deco}</g>` : ""}
+      <path class="wl brine bflow" id="brinel" d="${col ? col.d : VHP_BRINE}"/>
+      <!-- the loop's name sits under the collector, ending at the right edge -->
+      <text x="${col ? col.cap[0] : 745}" y="${col ? col.cap[1] : 252}" text-anchor="end" class="cap brinecap">${col ? i["col_" + this._config.collector] : i.brine_circuit}</text>
       ${air ? "" : `<g class="brinecap">${lbl(700, 24, "outside", i.outdoor_air)}</g>`}
       <g id="pump" class="pumpsym brinep" data-role="pri_pump" style="display:none">
         <circle cx="632" cy="100" r="9" class="pc"/>
@@ -2446,8 +2499,8 @@ class VicareHeatpumpCard extends HTMLElement {
       ${lbl(126, 57, "sec_supply", i.supply)}
       ${lbl(90, 238, "sec_return", i.return)}
       ${lbl(278, 238, "liquid_t", i.liquid)}
-      ${air ? "" : `${lbl(584, 64, "pri_supply", grd ? i.from_ground : i.from_source)}
-      ${lbl(584, 238, "pri_return", grd ? i.to_ground : i.to_source)}`}
+      ${air ? "" : `${lbl(584, 64, "pri_supply", this._config.collector === "horizontal" && grd ? i.from_field : grd ? i.from_ground : i.from_source)}
+      ${lbl(584, 238, "pri_return", this._config.collector === "horizontal" && grd ? i.to_field : grd ? i.to_ground : i.to_source)}`}
       <text x="164" y="168" text-anchor="end" class="mid cyc" id="v_tc">tc –</text>
       <text x="${air ? 528 : 516}" y="168" class="mid cyc" id="v_t0">t0 –</text>
       <g class="val" data-role="subcooling"><text x="${air ? 258 : 278}" y="${air ? 128 : 174}" text-anchor="middle" class="cap">${i.subcooling}</text><text x="${air ? 258 : 278}" y="${air ? 128 : 174}" dy="1.3em" text-anchor="middle" class="num" id="v_sc">–</text></g>
@@ -3434,6 +3487,8 @@ svg.circon .fx.fxc, svg.circon2 .fx.fxc2, svg:is(.circon, .circon2) .fx.fxca { o
 svg.v-mid .vmid { display: inline; }
 svg.v-mid #floorg, svg.v-narrow .brinecap { display: none; }
 svg:not(.v-narrow) #stackc { display: none; }
+.cgl { stroke: #8d6e63; stroke-width: 1.6; fill: none; } .cgh { stroke: #a1887f; stroke-width: 1; }
+.csoil { fill: #a1887f; fill-opacity: .14; stroke: #a1887f; stroke-opacity: .5; stroke-dasharray: 3 3; }
 #stackc .halo { fill: none; stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 9; }
 .coil { fill: none; stroke: url(#coilgr); stroke-width: 2.6; stroke-linecap: round; }
 svg.todhw .brh, svg:not(.todhw) .brd { opacity: .3; stroke-dasharray: 3 4; }
