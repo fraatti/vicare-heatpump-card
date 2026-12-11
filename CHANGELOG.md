@@ -2,6 +2,12 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.10.0 – 2026-12-11
+
+### Changed
+- Phone layout (below about 520 px): the diagram has two layers. The refrigerant circuit stays on top, and the house side (3-way valve, hot water cylinder, buffer, one or two heating circuits) is drawn below it, as in the full layout, joined by the supply and return pipes. Before, the phone layout showed the refrigerant circuit only. The text stays as large as before; the card gets taller.
+- The buffer temperature no longer outgrows the buffer symbol at large text sizes.
+
 ## 1.9.0 – 2026-12-11
 
 ### Added

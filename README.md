@@ -62,7 +62,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `refrigerant` | `R410A` | Used for tc, t0 and the log p-h diagram; check the rating plate |
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
-| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone: refrigerant circuit only, below about 520 px), `mid` (hot water cylinder in part and the heating circuit) or `full`. The card still uses a larger layout when it is wide enough. `mid` suits a dashboard viewed on a phone in landscape; below about 470 px its labels get crowded. |
+| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone, below about 520 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits below it), `mid` (one row, cylinder in part) or `full`. The card still uses a larger layout when it is wide enough. |
 | `source` | `auto` | Heat source: `ground` (brine loop) or `air` (outdoor unit). `auto` picks air when there is no brine return sensor and no brine pump |
 | `heating_circuit` | `floor` | `floor` (floor heating loop) or `radiators` |
 | `buffer` | `auto` | Buffer cylinder between the heat pump and the heating circuit: `auto` (drawn if a buffer temperature sensor exists), `yes`, `no` |
@@ -134,7 +134,7 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 
 **Lämmönjako.** Asetuksissa valitaan lattialämmitys tai patterit, puskurivaraaja (`buffer`), shuntti (`mixer`) ja sähkövastus (`heater`). Toinen lämmityspiiri (`heating_circuit_2`, `mixer_2`) piirretään ensimmäisen alle, kun laitteella on toinen menovesianturi tai kiertovesipumppu (`_2`-loppuiset entiteetit), tai kun piirin tyyppi valitaan asetuksista. Kumpikin piiri värittyy oman menovetensä mukaan, ja piireille voi antaa nimet (`circuit_name`, `circuit_name_2`). Osiosta *Anturit* jokaisen arvon voi vaihtaa omaan entiteettiin, myös ilman ViCare-integraatiota.
 
-**Näkymä puhelimella.** Alle noin 520 px leveänä kortti näyttää vain kylmäainepiirin. Asetuksella *Pienin näkymä* (`min_layout: mid`) varaaja ja lämmityspiiri näkyvät myös puhelimella vaakatasossa; leveällä näytöllä kortti näyttää silti täyden näkymän.
+**Näkymä puhelimella.** Alle noin 520 px leveänä kortti piirtää kaavion kahteen kerrokseen: ylhäällä kylmäainepiiri, alla vaihtoventtiili, käyttövesivaraaja, puskuri ja lämmityspiirit. Teksti pysyy luettavan kokoisena, ja kortti vain kasvaa korkeammaksi.
 
 **Muut lähteet (Optolink, open3e, ESPHome).** Päällä/pois-roolit (kompressori, pumput, käyttövesilataus) hyväksyvät myös arvot `1`/`0`, `true`/`false` ja `open`/`closed`. Käyttövesilataukseksi (vaihtoventtiili) käy myös asento, esimerkiksi `Warmwasser` tai `domesticHotWater`; muu arvo tarkoittaa lämmitystä. Paineet muunnetaan bareiksi sensorin yksiköstä (kPa, MPa, psi …). Jos paine on yli kylmäaineen kriittisen paineen, mittakaava on väärä (esim. 0,1 barin askelin), jolloin kortti kertoo siitä eikä käytä arvoa.
 

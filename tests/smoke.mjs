@@ -296,3 +296,33 @@ describe("min_layout", { concurrency: 3 }, () => {
     });
   }
 });
+
+// Phone view: the house side (valve, cylinder, circuits) is drawn below the refrigerant circuit
+describe("phone view stacks the house side", { concurrency: 3 }, () => {
+  for (const qs of ["", "circuits=2&circuit2=floor&mixer2=1&buffer=yes", "source=air"]) {
+    test(`?${qs} at 380 px`, async () => {
+      const { page, errors } = await open(qs);
+      try {
+        await page.evaluate(() => { const c = document.querySelector("vicare-heatpump-card"); c.style.display = "block"; c.style.width = "380px"; });
+        await page.waitForTimeout(400);
+        const r = await page.evaluate(() => {
+          const root = document.querySelector("vicare-heatpump-card").shadowRoot, svg = root.querySelector("#diagram svg");
+          const vis = (id) => { const e = root.getElementById(id); return !!e && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0; };
+          const vb = svg.getAttribute("viewBox").split(" ").map(Number);
+          const house = root.getElementById("house").getBBox ? root.getElementById("house").getBoundingClientRect() : null;
+          const sr = svg.getBoundingClientRect();
+          return { view: svg.dataset.view, tr: root.getElementById("house").getAttribute("transform"), tank: vis("tankg_"), floor: vis("floorg"), conn: vis("w_sc"),
+            inside: house.left >= sr.left - 1 && house.right <= sr.right + 1 && house.bottom <= sr.bottom + 1, tall: vb[3] > 500 };
+        });
+        assert.equal(r.view, "narrow");
+        assert.match(r.tr, /translate/);
+        assert.ok(r.tank && r.floor && r.conn, `cylinder, circuits and connecting pipes are drawn (${JSON.stringify(r)})`);
+        assert.ok(r.inside, "the house side fits inside the diagram");
+        assert.ok(r.tall, "the view box holds both layers");
+        assert.deepEqual(errors, [], "no page errors or console errors");
+      } finally {
+        await page.close();
+      }
+    });
+  }
+});

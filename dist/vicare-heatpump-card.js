@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.9.0";
+const VHP_VERSION = "1.10.0";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -190,7 +190,7 @@ const VHP_I18N = {
       heater: "Sähkövastus (läpivirtaus)",
       language: "Kieli",
       min_layout: "Pienin näkymä",
-      layout_narrow: "Puhelin (vain kylmäainepiiri)",
+      layout_narrow: "Puhelin (kaksi kerrosta)",
       layout_mid: "Keskileveä (varaaja osittain)",
       layout_full: "Täysi",
       source: "Lämmönlähde",
@@ -382,7 +382,7 @@ const VHP_I18N = {
       heater: "Electric heater (flow-through)",
       language: "Language",
       min_layout: "Smallest layout",
-      layout_narrow: "Phone (refrigerant circuit only)",
+      layout_narrow: "Phone (two layers)",
       layout_mid: "Medium (cylinder in part)",
       layout_full: "Full",
       source: "Heat source",
@@ -577,7 +577,7 @@ const VHP_I18N_SV = {
       heater: "Elpatron (genomströmning)",
       language: "Språk",
       min_layout: "Minsta vy",
-      layout_narrow: "Telefon (endast köldmediekretsen)",
+      layout_narrow: "Telefon (två våningar)",
       layout_mid: "Mellan (beredaren delvis)",
       layout_full: "Full",
       source: "Värmekälla",
@@ -769,7 +769,7 @@ const VHP_I18N_DE = {
       heater: "Heizwasser-Durchlauferhitzer",
       language: "Sprache",
       min_layout: "Kleinste Ansicht",
-      layout_narrow: "Telefon (nur Kältekreis)",
+      layout_narrow: "Telefon (zwei Ebenen)",
       layout_mid: "Mittel (Speicher teilweise)",
       layout_full: "Voll",
       source: "Wärmequelle",
@@ -1864,7 +1864,22 @@ class VicareHeatpumpCard extends HTMLElement {
     }
   }
 
+  /* Phone view: where the house side goes below the refrigerant circuit. dx, dy move it; the supply comes
+     down at the left edge and enters the valve from the right (at house x 200, clear of its labels). */
+  _stack() {
+    const W0 = this._air ? 720 : 668, L = -Math.min(-318, Math.floor(this._hl?.left ?? -318)), h = this._hl?.h || 0;
+    const span = L + 210; // house left edge .. supply riser + margin
+    const W = Math.max(W0, span + 40);
+    const dx = Math.max(L + 30, Math.round((W - span) / 2 + L));
+    const dy = 292;
+    return { W, dx, dy, bottom: dy + 298 + h, H: dy + 310 + h };
+  }
+
   _vb(view) {
+    if (view === "narrow") {
+      const st = this._stack();
+      return `0 0 ${st.W} ${st.H}`;
+    }
     // the outdoor unit (with the air arrows) ends a little left of the brine loop
     if (view !== "full" || !this._hl) return this._air ? VHP_VIEWBOX_AIR[view] : VHP_VIEWBOX[view];
     const left = Math.min(-318, Math.floor(this._hl.left)), right = this._air ? 722 : 748;
@@ -2089,9 +2104,16 @@ class VicareHeatpumpCard extends HTMLElement {
   }
 
   _applyView(svg, view) {
-    const g = { ...VHP_GEOM[view] };
-    if (view === "full" && this._hl) Object.assign(g, { w_heat: this._hl.w_heat, w_fret: this._hl.w_fret });
+    // the phone view draws the house side like the full view, moved below the refrigerant circuit
+    const g = view === "narrow" ? { ...VHP_GEOM.full, brine: VHP_GEOM.narrow.brine, ret_x1: 6 } : { ...VHP_GEOM[view] };
+    if ((view === "full" || view === "narrow") && this._hl) Object.assign(g, { w_heat: this._hl.w_heat, w_fret: this._hl.w_fret });
     const q = (id) => svg.querySelector("#" + id);
+    const st = view === "narrow" ? this._stack() : null;
+    q("house").setAttribute("transform", st ? `translate(${st.dx} ${st.dy})` : "");
+    const sc = st ? `M78 100 H16 V${st.dy - 6} H${st.dx + 200} V${st.dy + 100} H${st.dx + 78}` : "M0 0";
+    q("w_sc").setAttribute("d", sc);
+    q("w_sc_h").setAttribute("d", st ? "M16 208 V232" : "M0 0");
+    q("w_rc").setAttribute("d", st ? `M${st.dx} ${st.dy + 220} H${st.dx + 24} V${st.bottom} H6 V220` : "M0 0");
     svg.setAttribute("viewBox", this._vb(view));
     svg.dataset.view = view;
     ["full", "mid", "narrow"].forEach((v) => svg.classList.toggle("v-" + v, v === view));
@@ -2344,8 +2366,6 @@ class VicareHeatpumpCard extends HTMLElement {
       <text x="360" y="211" class="num spd" id="v_eev"></text>
       <!-- water side -->
       <line class="wl hot wflow" id="w_sup" x1="172" y1="100" x2="78" y2="100"/>
-      <g id="tw" class="tw3" data-role="dhw_charging">
-        <polygon class="tvi" points="70,100 82,93 82,107"/><polygon class="tvh" points="70,100 63,88 77,88"/><polygon class="tvd" points="70,100 58,93 58,107"/></g>
       <!-- electric flow-through heater after the condenser -->
       <g id="heater" class="heater" data-role="heater" style="display:none">
         <rect x="138" y="91" width="24" height="18" rx="4" class="hb"/>
@@ -2357,6 +2377,9 @@ class VicareHeatpumpCard extends HTMLElement {
         <g class="ptg" style="transform-origin:98px 100px"><path d="M89.5 100 L102.25 92.64 L102.25 107.36 Z" class="pt"/></g>
         <text x="98" y="122" text-anchor="middle" class="cap" id="v_cpump"></text>
       </g>
+      <!-- the house side: 3-way valve, heating circuits and hot water cylinder; on a phone it is drawn
+           below the refrigerant circuit (moved as a whole, see _applyView) -->
+      <g id="house">
       <!-- heating branch: 3-way valve -> (buffer ->) heating circuit -> return -->
       <path class="wl brh wflow" id="w_heat" d="${HL.w_heat}"/>
       <g id="floorg">${HL.svg}</g>
@@ -2387,7 +2410,12 @@ class VicareHeatpumpCard extends HTMLElement {
       <path class="wl ret brd wflow" id="w_dret" d="M-40 194 H0 V216"/>
       <circle cx="0" cy="220" r="3" class="tee"/>
       </g>
+      <g id="tw" class="tw3" data-role="dhw_charging">
+        <polygon class="tvi" points="70,100 82,93 82,107"/><polygon class="tvh" points="70,100 63,88 77,88"/><polygon class="tvd" points="70,100 58,93 58,107"/></g>
+      </g>
       <line class="wl ret wflow" id="w_ret" x1="0" y1="220" x2="168" y2="220" marker-end="url(#ah)"/>
+      <!-- phone: supply and return between the refrigerant circuit and the house side below it -->
+      <g id="stackc"><path class="wl ret wflow" id="w_rc" d="M0 0"/><path class="halo" id="w_sc_h" d="M0 0"/><path class="wl hot wflow" id="w_sc" d="M0 0"/></g>
       <!-- brine / source side -->
       <g id="brineside"${air ? ' style="display:none"' : ""}>
       <line class="wl bin bflow" x1="618" y1="100" x2="512" y2="100" marker-end="url(#ah)"/>
@@ -3303,7 +3331,6 @@ ha-card { padding: 14px 16px 12px; overflow: hidden; container-type: inline-size
 .diagram.narrow .compcap, .diagram.narrow .hxcap, .diagram.tight .evcap, .diagram.narrow #t_fv, .diagram.narrow .airin, .diagram.narrow .oducap { display: none; }
 .diagram.narrow .val[data-role="sec_supply"] { transform: translate(4px, -12px); }
 .diagram.narrow .val[data-role="sec_supply"] .cap { display: none; }
-.diagram.narrow #t_heat { transform: translateY(-6px); }
 svg.v-narrow #v_tc { transform: translateY(8px); }
 .diagram.narrow #v_heater { display: none; }
 .diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
@@ -3401,11 +3428,13 @@ svg:not(.todhw) .tw3 .tvh, svg.todhw .tw3 .tvd { fill: var(--primary-text-color)
 .heater .hc { fill: none; stroke: var(--secondary-text-color); stroke-width: 1.5; stroke-linecap: round; }
 .heater.on .hb { stroke: #ff6a00; filter: drop-shadow(0 0 4px rgba(255,106,0,.8)); }
 .heater.on .hc { stroke: #ff6a00; }
-.bufnum { font-size: 13px; }
+.tanknum.bufnum { font-size: calc(13px * min(var(--k, 1), 1.15)); }
 svg.circon .fx.fxc, svg.circon2 .fx.fxc2, svg:is(.circon, .circon2) .fx.fxca { opacity: .85; }
 .vmid { display: none; }
 svg.v-mid .vmid { display: inline; }
-svg.v-mid #floorg, svg.v-narrow #floorg, svg.v-narrow #dhwside, svg.v-narrow #w_fret, svg.v-narrow .brinecap { display: none; }
+svg.v-mid #floorg, svg.v-narrow .brinecap { display: none; }
+svg:not(.v-narrow) #stackc { display: none; }
+#stackc .halo { fill: none; stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 9; }
 .coil { fill: none; stroke: url(#coilgr); stroke-width: 2.6; stroke-linecap: round; }
 svg.todhw .brh, svg:not(.todhw) .brd { opacity: .3; stroke-dasharray: 3 4; }
 svg.todhw .floor, svg:not(.todhw) .coil { stroke: var(--secondary-text-color); }
