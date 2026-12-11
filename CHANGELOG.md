@@ -2,6 +2,12 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.9.0 – 2026-12-11
+
+### Added
+- Option `min_layout` (`narrow`, `mid`, `full`; editor: *Smallest layout*): the smallest diagram layout the card falls back to. With `mid` a dashboard seen on a phone in landscape shows the hot water cylinder and the heating circuit instead of the refrigerant circuit alone; a wider card still gets the full layout.
+- Demo parameter `minlayout`.
+
 ## 1.8.0 – 2026-11-23
 
 ### Added

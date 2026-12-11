@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.8.0";
+const VHP_VERSION = "1.9.0";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -189,6 +189,10 @@ const VHP_I18N = {
       none: "Ei ole",
       heater: "Sähkövastus (läpivirtaus)",
       language: "Kieli",
+      min_layout: "Pienin näkymä",
+      layout_narrow: "Puhelin (vain kylmäainepiiri)",
+      layout_mid: "Keskileveä (varaaja osittain)",
+      layout_full: "Täysi",
       source: "Lämmönlähde",
       ground: "Maaperä (liuospiiri)",
       air: "Ulkoilma (ulkoyksikkö)",
@@ -377,6 +381,10 @@ const VHP_I18N = {
       none: "None",
       heater: "Electric heater (flow-through)",
       language: "Language",
+      min_layout: "Smallest layout",
+      layout_narrow: "Phone (refrigerant circuit only)",
+      layout_mid: "Medium (cylinder in part)",
+      layout_full: "Full",
       source: "Heat source",
       ground: "Ground (brine loop)",
       air: "Outdoor air (outdoor unit)",
@@ -568,6 +576,10 @@ const VHP_I18N_SV = {
       none: "Ingen",
       heater: "Elpatron (genomströmning)",
       language: "Språk",
+      min_layout: "Minsta vy",
+      layout_narrow: "Telefon (endast köldmediekretsen)",
+      layout_mid: "Mellan (beredaren delvis)",
+      layout_full: "Full",
       source: "Värmekälla",
       ground: "Mark (köldbärarkrets)",
       air: "Uteluft (utedel)",
@@ -756,6 +768,10 @@ const VHP_I18N_DE = {
       none: "Keiner",
       heater: "Heizwasser-Durchlauferhitzer",
       language: "Sprache",
+      min_layout: "Kleinste Ansicht",
+      layout_narrow: "Telefon (nur Kältekreis)",
+      layout_mid: "Mittel (Speicher teilweise)",
+      layout_full: "Voll",
       source: "Wärmequelle",
       ground: "Erdreich (Solekreis)",
       air: "Außenluft (Außeneinheit)",
@@ -1055,6 +1071,7 @@ class VicareHeatpumpCard extends HTMLElement {
           name: "",
           schema: [
             { name: "language", selector: { select: { mode: "dropdown", options: [["auto", vhpCfgText("auto")], ["en", "English"], ["fi", "Suomi"], ["sv", "Svenska"], ["de", "Deutsch"]].map(([value, label]) => ({ value, label })) } } },
+            { name: "min_layout", selector: { select: { mode: "dropdown", options: ["narrow", "mid", "full"].map((v) => ({ value: v, label: vhpCfgText("layout_" + v) })) } } },
             { name: "source", selector: { select: { mode: "dropdown", options: ["auto", "ground", "air"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
             { name: "buffer", selector: { select: { mode: "dropdown", options: ["auto", "yes", "no"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
             { name: "heater", selector: { select: { mode: "dropdown", options: ["auto", "yes", "no"].map((v) => ({ value: v, label: vhpCfgText(v) })) } } },
@@ -1137,6 +1154,7 @@ class VicareHeatpumpCard extends HTMLElement {
       show_logbook: true,
       log_markers: true,
       language: "auto",
+      min_layout: "narrow",
       source: "auto",
       buffer: "auto",
       mixer: false,
@@ -1763,7 +1781,11 @@ class VicareHeatpumpCard extends HTMLElement {
       const dw = dg.clientWidth;
       if (dw > 0) {
         // the full view needs about 0.6 px per view box unit (wider with a buffer or a mixing valve)
-        const view = dw >= +this._vb("full").split(" ")[2] * 0.6 ? "full" : dw >= 520 ? "mid" : "narrow";
+        // min_layout: the smallest view the card falls back to (a dashboard seen on a phone in landscape
+        // may prefer the medium view with the cylinder to the phone view); wider cards still get more
+        const auto = dw >= +this._vb("full").split(" ")[2] * 0.6 ? "full" : dw >= 520 ? "mid" : "narrow";
+        const order = ["narrow", "mid", "full"];
+        const view = order[Math.max(order.indexOf(auto), order.indexOf(this._config.min_layout))];
         const svg = dg.querySelector("svg");
         if (svg && svg.dataset.view !== view) this._applyView(svg, view);
         const vbw = +this._vb(view).split(" ")[2];

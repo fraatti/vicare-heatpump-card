@@ -278,3 +278,21 @@ describe("states from other sources", { concurrency: 4 }, () => {
     });
   }
 });
+
+// min_layout: the smallest view the card falls back to; a wide card still gets the full view
+describe("min_layout", { concurrency: 3 }, () => {
+  for (const [qs, w, want] of [["", 470, "narrow"], ["minlayout=mid", 470, "mid"], ["minlayout=mid", 900, "full"], ["minlayout=full", 470, "full"], ["minlayout=narrow", 560, "mid"]]) {
+    test(`?${qs} at ${w} px`, async () => {
+      const { page, errors } = await open(qs);
+      try {
+        await page.evaluate((w) => { const c = document.querySelector("vicare-heatpump-card"); c.style.display = "block"; c.style.width = w + "px"; }, w);
+        await page.waitForTimeout(400);
+        const view = await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.querySelector("#diagram svg").dataset.view);
+        assert.equal(view, want);
+        assert.deepEqual(errors, [], "no page errors or console errors");
+      } finally {
+        await page.close();
+      }
+    });
+  }
+});
