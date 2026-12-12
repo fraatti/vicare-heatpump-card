@@ -545,3 +545,27 @@ describe("log p-h chart: explanations, families, enlarge", { concurrency: 2 }, (
     await page.close();
   });
 });
+
+describe("log p-h: blends and abnormal states", { concurrency: 3 }, () => {
+  test("R452B, R454B and R454C are available and match CoolProp (R454B)", async () => {
+    const { page, errors } = await open("refrigerant=R454B");
+    const v = await page.evaluate(() => {
+      const th = document.querySelector("vicare-heatpump-card")._thermo;
+      return { e: th.isentropicTo(21.3, th.sVap(7.8, 3.1)), h1: th.hVap(7.8, 3.1), rho: th.dVap(7.8, 3.1), t0: th.tDew(7.8) };
+    });
+    // CoolProp (R32/R1234yf 68.9/31.1 % by mass, IIR): h1 463.22, rho 25.10, h2s 496.17, T2s 58.12, t0 1.98
+    assert.ok(Math.abs(v.h1 - 463.22) < 0.3 && Math.abs(v.rho - 25.1) < 0.3 && Math.abs(v.e.h - 496.17) < 0.4 && Math.abs(v.e.T - 58.12) < 0.4 && Math.abs(v.t0 - 1.98) < 0.1, JSON.stringify(v));
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  for (const [qs, why] of [["source=air&phase=defrost", "defrost"], ["cycle=30&fault=hp", "high pressure sensor fault"]])
+    test(`no energy balance or efficiency in ${why}`, async () => {
+      const { page, errors } = await open(qs);
+      await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.getElementById("phbtn").click());
+      await page.waitForTimeout(300);
+      const r = await page.evaluate(() => { const c = document.querySelector("vicare-heatpump-card"), sr = c.shadowRoot; return { bal: !!sr.querySelector(".bal"), p2s: !!c._phG?.pts?.p2s, eta: [...sr.querySelectorAll(".phass li")].some((li) => /efficiency/i.test(li.textContent)) }; });
+      assert.deepEqual(r, { bal: false, p2s: false, eta: false });
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+});

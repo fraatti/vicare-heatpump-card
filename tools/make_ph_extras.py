@@ -46,6 +46,10 @@ def nice_steps(lo, hi, count):
 
 for name, d in R.items():
     fl = name
+    try:
+        CP.PropsSI("Tcrit", fl)
+    except ValueError:
+        continue  # a blend built by tools/make_mixtures.py, which makes these tables itself
     tg, sh = d["tg"], d["sh"]
     svap, dvap = [], []
     for t in tg:

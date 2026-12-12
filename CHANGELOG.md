@@ -2,6 +2,15 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.15.0 – 2026-12-12
+
+### Added
+- Refrigerants R452B (in some ground source units), R454B (a replacement for R410A) and R454C (low-GWP, newer air and ground source units). Their tables are built from the components by mass with CoolProp's mixture model (`tools/make_mixtures.py`), on the same IIR reference as the others. Demo parameter `refrigerant`.
+
+### Fixed
+- log p-h: the energy balance, point 2s, the isentropic efficiency and the cycle COP are left out in defrost and cooling (reversed cycle) and with a suspect pressure sensor, where they meant nothing (e.g. a false "efficiency 24 %, worn compressor" with a failed high pressure sensor).
+- log p-h: the supply and source labels can be picked for their explanation; explanations of curves no longer repeat the curve's name; point 1 uses the same superheat as the assessment.
+
 ## 1.14.1 – 2026-12-12
 
 ### Changed
