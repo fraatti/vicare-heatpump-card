@@ -12,6 +12,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 
 ### Changed
 - Expected COP: the Carnot COP is now taken between the supply water and the heat source (brine in, or the air intake / outdoor air), the temperatures the usual factor is defined for, and the expected COP is 0.5 × that (measured heat pumps reach 40–60 %, about half on average: Preisinger et al., Energies 2025, 47–50 % for R290 brine/water modules; Dott et al. 2018; Aalborg University overview; OpenEnergyMonitor 45–55 %). Without those temperatures it falls back to the refrigerant's condensing and evaporating temperatures with 0.6, since that Carnot COP is lower by the heat exchangers' temperature differences. Before, 0.5 was applied to the refrigerant-based Carnot COP, which gave too low a value.
+- Pressure ratio, Carnot COP, expected COP, cycle COP and ViCare COP chips: tap or click one for what it is, what it is based on and the calculation with the current values (also as a tooltip); passing checks show their calculation in the tooltip too.
 - log p-h readability (after a review at phone, tablet, desktop and wide widths, light and dark):
   - all labels are drawn last and keep clear of the dome, the cycle lines and the level lines (e.g. "−20 °C" no longer reads "20 °C"); isotherm labels are placed on the line itself; the critical point's label sits inside the dome.
   - the axes reach past the hot gas point and the critical point (point 2 and the top of the dome were cut off for R290, R134a, R407C and R454C or a cold air source cycle).

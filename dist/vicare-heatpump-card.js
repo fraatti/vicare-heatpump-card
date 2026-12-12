@@ -164,7 +164,7 @@ const VHP_I18N = {
       eta_is_high: "Yli 100 %:n hyötysuhde ei ole mahdollinen: kuumakaasuanturi näyttää todennäköisesti liian vähän (kiinnitys tai eristys) tai imukaasuanturi liikaa.",
       eta_is_info: "(h2s − h1) / (h2 − h1): ihanteellisen puristuksen työ jaettuna mitatulla. Mitattu kuumakaasu sisältää kompressorin kuoren lämpöhäviön, joten arvo on todellista hieman suurempi.",
       cop_cycle_info: "Kylmäainepiirin COP entalpioista. Siinä eivät ole mukana pumput, puhallin, taajuusmuuttajan häviöt eikä kompressorin kuoren lämpöhäviö, joten laitteen todellinen COP on pienempi.",
-      cop_season_info: "ViCaren raportoima COP on pitkän ajan arvo, ei hetkellinen.",
+      cop_season_info: "ViCaren raportoima COP on pitkän ajan arvo, ei hetkellinen.", ratio_info: "Kompressorin painesuhde: korkeapaine jaettuna matalapaineella (absoluuttiset paineet). Mitä suurempi lämpötilanosto, sitä suurempi painesuhde ja sitä pienempi COP.", cop_season_src: "Anturi:",
     },
     roles: { hot_gas_t: "kuumakaasun lämpötila", hot_gas_p: "kuumakaasun paine", suction_t: "imukaasun lämpötila", suction_p: "imukaasun paine", liquid_t: "nestelinjan lämpötila", pri_supply: "keruupiirin meno", sec_supply: "lämmityksen meno", compressor: "kompressori", phase: "kompressorin vaihe", dhw_charging: "käyttövesilataus" },
     missing: "Puuttuvat anturit: {list}. Jos ne ovat piilossa, ota ne käyttöön laitteen sivulta (+ entiteettiä ei näytetä).",
@@ -373,7 +373,7 @@ const VHP_I18N = {
       eta_is_high: "An efficiency above 100 % is not possible: the hot gas sensor probably reads low (mounting or insulation) or the suction gas sensor reads high.",
       eta_is_info: "(h2s − h1) / (h2 − h1): the work of ideal compression divided by the measured one. The measured hot gas includes the heat lost from the compressor shell, so the value is a little higher than the real one.",
       cop_cycle_info: "Refrigerant circuit COP from the enthalpies. It leaves out the pumps, the fan, the inverter losses and the heat lost from the compressor shell, so the unit's real COP is lower.",
-      cop_season_info: "The COP reported by ViCare is a long-term value, not instantaneous.",
+      cop_season_info: "The COP reported by ViCare is a long-term value, not instantaneous.", ratio_info: "The compressor's pressure ratio: high pressure divided by low pressure (absolute). The larger the temperature lift, the larger the ratio and the lower the COP.", cop_season_src: "Sensor:",
     },
     roles: { hot_gas_t: "hot gas temperature", hot_gas_p: "hot gas pressure", suction_t: "suction gas temperature", suction_p: "suction gas pressure", liquid_t: "liquid line temperature", pri_supply: "primary circuit supply", sec_supply: "secondary circuit supply", compressor: "compressor", phase: "compressor phase", dhw_charging: "hot water charging" },
     missing: "Missing sensors: {list}. If they are hidden, enable them on the device page (+ entities not shown).",
@@ -585,7 +585,7 @@ const VHP_I18N_SV = {
       eta_is_high: "En verkningsgrad över 100 % är inte möjlig: hetgasgivaren visar troligen för lågt (montering eller isolering) eller suggasgivaren för högt.",
       eta_is_info: "(h2s − h1) / (h2 − h1): den ideala kompressionens arbete delat med det uppmätta. Den uppmätta hetgasen innehåller värmeförlusten från kompressorns hölje, så värdet är något högre än det verkliga.",
       cop_cycle_info: "Köldmediekretsens COP från entalpierna. Pumpar, fläkt, frekvensomriktarens förluster och värmeförlusten från kompressorns hölje ingår inte, så aggregatets verkliga COP är lägre.",
-      cop_season_info: "COP som ViCare rapporterar är ett långtidsvärde, inte ett momentanvärde.",
+      cop_season_info: "COP som ViCare rapporterar är ett långtidsvärde, inte ett momentanvärde.", ratio_info: "Kompressorns tryckförhållande: högtryck delat med lågtryck (absoluta tryck). Ju större temperaturlyft, desto större förhållande och desto lägre COP.", cop_season_src: "Sensor:",
     },
     roles: { hot_gas_t: "hetgastemperatur", hot_gas_p: "hetgastryck", suction_t: "suggastemperatur", suction_p: "suggastryck", liquid_t: "vätskeledningens temperatur", pri_supply: "köldbärare in", sec_supply: "framledning värmebärare", compressor: "kompressor", phase: "kompressorfas", dhw_charging: "varmvattenladdning" },
     missing: "Givare saknas: {list}. Om de är dolda, aktivera dem på enhetssidan (+ entiteter som inte visas).",
@@ -794,7 +794,7 @@ const VHP_I18N_DE = {
       eta_is_high: "Ein Wirkungsgrad über 100 % ist nicht möglich: der Heißgasfühler zeigt vermutlich zu niedrig (Montage oder Isolierung) oder der Sauggasfühler zu hoch.",
       eta_is_info: "(h2s − h1) / (h2 − h1): Arbeit der idealen Verdichtung geteilt durch die gemessene. Das gemessene Heißgas enthält den Wärmeverlust des Verdichtergehäuses, daher ist der Wert etwas höher als der reale.",
       cop_cycle_info: "COP des Kältekreises aus den Enthalpien. Pumpen, Ventilator, Umrichterverluste und der Wärmeverlust des Verdichtergehäuses sind nicht enthalten, daher ist der reale COP der Anlage niedriger.",
-      cop_season_info: "Der von ViCare gemeldete COP ist ein Langzeitwert, kein Momentanwert.",
+      cop_season_info: "Der von ViCare gemeldete COP ist ein Langzeitwert, kein Momentanwert.", ratio_info: "Druckverhältnis des Verdichters: Hochdruck geteilt durch Niederdruck (absolut). Je größer der Temperaturhub, desto größer das Verhältnis und desto kleiner der COP.", cop_season_src: "Sensor:",
     },
     roles: { hot_gas_t: "Heißgastemperatur", hot_gas_p: "Heißgasdruck", suction_t: "Sauggastemperatur", suction_p: "Sauggasdruck", liquid_t: "Flüssiggastemperatur", pri_supply: "Primärkreis Vorlauf", sec_supply: "Sekundärkreis Vorlauf", compressor: "Verdichter", phase: "Verdichterphase", dhw_charging: "Warmwasserbereitung" },
     missing: "Fehlende Sensoren: {list}. Falls sie ausgeblendet sind, auf der Geräteseite aktivieren (+ nicht angezeigte Entitäten).",
@@ -1920,9 +1920,10 @@ class VicareHeatpumpCard extends HTMLElement {
     // p-h panel: line families, enlarge, help, and picking a spot on the chart for its explanation
     const ph = $("ph");
     ph.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-fam], [data-ph]");
+      const b = e.target.closest("[data-fam], [data-ph], [data-ic]");
       if (!b) return;
-      if (b.dataset.fam) {
+      if (b.dataset.ic) this._icOpen = this._icOpen === b.dataset.ic ? null : b.dataset.ic; // the explanation of a COP chip
+      else if (b.dataset.fam) {
         const f = { ...this._phFam() };
         f[b.dataset.fam] = !f[b.dataset.fam];
         this._phShow = f;
@@ -3401,7 +3402,8 @@ class VicareHeatpumpCard extends HTMLElement {
   _assess(cy, mode, t = this._t, sf = {}) {
     const out = [];
     const i = this._i;
-    const add = (id, value, unit, status, msg, dec = 1) => out.push({ id, value, unit, status, msg, dec });
+    const add = (id, value, unit, status, msg, dec = 1, calc = "") => out.push({ id, value, unit, status, msg, dec, calc });
+    const f = (v, d = 1) => this._fmt(v, d);
     const range = (v, okLo, okHi, wLo, wHi) => (!isFinite(v) ? null : v >= okLo && v <= okHi ? "ok" : v >= wLo && v <= wHi ? "warn" : "bad");
     const dhw = mode === "dhw";
     let sh = this._val("superheat", t);
@@ -3454,7 +3456,7 @@ class VicareHeatpumpCard extends HTMLElement {
       add("water_dt", wdt, "K", st, st && st !== "ok" ? (wdt < 2 ? i.msg.water_dt_low : i.msg.water_dt_high) : "");
     }
     if (!cy.est) {
-      add("ratio", cy.p2 / cy.p1, "", "info", "", 2);
+      add("ratio", cy.p2 / cy.p1, "", "info", i.msg.ratio_info, 2, `${f(cy.p2)} bar / ${f(cy.p1)} bar = ${f(cy.p2 / cy.p1, 2)}`);
       // Carnot COP and the expected COP of the whole unit. Measured heat pumps reach about 40-60 %, typically ~50 %,
       // of the Carnot COP between the heat source inlet and the heat sink outlet (supply water); e.g. 47-50 % for
       // R290 brine/water modules (Preisinger et al., Energies 2025), 40-60 % (Dott et al. 2018, Aalborg University
@@ -3467,18 +3469,25 @@ class VicareHeatpumpCard extends HTMLElement {
       if (!isFinite(tSrc) && this._air) tSrc = this._val("outside", t);
       const fluid = isFinite(tSnk) && isFinite(tSrc) && tSnk - tSrc > 5 && !(this._air && mode === "defrost");
       const carnot = fluid ? (tSnk + 273.15) / (tSnk - tSrc) : (cy.tcM + 273.15) / (cy.tcM - cy.t0M);
-      add("carnot", carnot, "", "info", fluid ? i.msg.carnot_info : i.msg.carnot_info_ref);
-      add("expected", carnot * (fluid ? 0.5 : 0.6), "", "info", fluid ? i.msg.expected_info : i.msg.expected_info_ref);
-      if ([cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1) add("cop_cycle", (cy.h2 - cy.h3) / (cy.h2 - cy.h1), "", "info", i.msg.cop_cycle_info);
+      const [hi, lo] = fluid ? [tSnk, tSrc] : [cy.tcM, cy.t0M];
+      const cc = `(${f(hi)} + 273,15) / (${f(hi)} − ${f(lo)}) = ${f(carnot)}`.replace("273,15", f(273.15, 2));
+      const names = fluid ? `${i.ph_sink} ${f(tSnk)} °C, ${this._air ? i.air_in : i.ph_brine_in} ${f(tSrc)} °C` : `${i.chk.tc ?? "tc"} ${f(cy.tcM)} °C, ${i.chk.t0 ?? "t0"} ${f(cy.t0M)} °C`;
+      add("carnot", carnot, "", "info", fluid ? i.msg.carnot_info : i.msg.carnot_info_ref, 1, `${cc} · ${names}`);
+      const fac = fluid ? 0.5 : 0.6;
+      add("expected", carnot * fac, "", "info", fluid ? i.msg.expected_info : i.msg.expected_info_ref, 1, `${f(carnot)} × ${f(fac, 1)} = ${f(carnot * fac)}`);
+      if ([cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1)
+        add("cop_cycle", (cy.h2 - cy.h3) / (cy.h2 - cy.h1), "", "info", i.msg.cop_cycle_info, 1,
+          `(h2 − h3) / (h2 − h1) = (${f(cy.h2, 0)} − ${f(cy.h3, 0)}) / (${f(cy.h2, 0)} − ${f(cy.h1, 0)}) = ${f(cy.h2 - cy.h3, 0)} / ${f(cy.h2 - cy.h1, 0)} = ${f((cy.h2 - cy.h3) / (cy.h2 - cy.h1))}`);
       // isentropic efficiency of the compressor from the measured hot gas (typically 55-80 % this way)
       if (isFinite(cy.h2s) && cy.h2 > cy.h1) {
         const eta = ((cy.h2s - cy.h1) / (cy.h2 - cy.h1)) * 100;
         const est = eta > 100 ? "bad" : eta >= 50 ? "ok" : eta >= 40 ? "warn" : "bad";
-        add("eta_is", eta, "%", est, est === "ok" ? i.msg.eta_is_info : eta > 100 ? i.msg.eta_is_high : i.msg.eta_is_low, 0);
+        add("eta_is", eta, "%", est, est === "ok" ? i.msg.eta_is_info : eta > 100 ? i.msg.eta_is_high : i.msg.eta_is_low, 0,
+          `(${f(cy.h2s, 0)} − ${f(cy.h1, 0)}) / (${f(cy.h2, 0)} − ${f(cy.h1, 0)}) = ${f(eta, 0)} %`);
       }
     }
     const cs = this._val(dhw ? "cop_dhw" : "cop_heating", t);
-    if (isFinite(cs)) add("cop_season", cs, "", "info", i.msg.cop_season_info);
+    if (isFinite(cs)) add("cop_season", cs, "", "info", i.msg.cop_season_info, 1, `${i.msg.cop_season_src ?? ""} ${this._roles[dhw ? "cop_dhw" : "cop_heating"] || ""}`.trim());
     // a suspect pressure sensor makes everything calculated from it meaningless
     const skip = new Set([
       ...(sf.hp ? ["subcooling", "discharge_sh", "cond_approach"] : []),
@@ -3883,8 +3892,11 @@ class VicareHeatpumpCard extends HTMLElement {
       const infos = res.filter((r) => r.status !== "ok" && !bad.includes(r));
       ass +=
         (bad.length ? `<ul class="chk">${bad.map(li).join("")}</ul>` : sf.hp || sf.lp ? "" : `<div class="note ok">${VHP_ICON.ok}<span>${i.all_ok}</span></div>`) +
-        (oks.length ? `<ul class="chk okg">${oks.map((r) => `<li class="ok" title="${vhpEsc(r.msg || "")}"><span class="st">${VHP_ICON.ok}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}</span></li>`).join("")}</ul>` : "") +
-        (infos.length ? `<div class="infos">${infos.map((r) => `<span class="ic" title="${vhpEsc(r.msg || "")}">${i.chk[r.id]} <b>${val(r)}</b></span>`).join("")}</div>` : "");
+        (oks.length ? `<ul class="chk okg">${oks.map((r) => `<li class="ok" title="${vhpEsc([r.msg, r.calc].filter(Boolean).join("\n"))}"><span class="st">${VHP_ICON.ok}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}</span></li>`).join("")}</ul>` : "") +
+        (infos.length
+          ? `<div class="infos">${infos.map((r) => `<button class="ic${this._icOpen === r.id ? " on" : ""}" data-ic="${r.id}" aria-expanded="${this._icOpen === r.id}" title="${vhpEsc([r.msg, r.calc].filter(Boolean).join("\n"))}">${i.chk[r.id]} <b>${val(r)}</b><span class="icq">ⓘ</span></button>`).join("")}</div>` +
+            (() => { const r = infos.find((q) => q.id === this._icOpen); return r ? `<div class="icx"><b>${i.chk[r.id]}</b> ${r.msg || ""}${r.calc ? `<div class="iccalc">${vhpEsc(r.calc)}</div>` : ""}</div>` : ""; })()
+          : "");
     }
     const when = past ? ` · <span class="pastrun">${i.last_run} ${this._fmtTime(at)}</span>` : "";
     const ctl = `<div class="phctl">${["iso", "ise", "isd", "qual"].map((k) => `<button class="btn chip f-${k}${fam[k] ? " on" : ""}" data-fam="${k}" aria-pressed="${!!fam[k]}">${i.phh["fam_" + k]}</button>`).join("")}<span class="sp"></span>` +
@@ -4463,6 +4475,11 @@ ul.chk.okg li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowr
 .infos { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
 .infos .ic { font-size: 12px; color: var(--secondary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.1)); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
 .infos .ic b { font-weight: 500; color: var(--primary-text-color); }
+.infos button.ic { border: none; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; gap: 4px; align-items: baseline; }
+.infos button.ic.on { outline: 1px solid var(--primary-color, #03a9f4); }
+.infos .icq { font-size: 10px; opacity: .6; }
+.icx { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.08)); border-radius: 8px; padding: 6px 10px; }
+.icx .iccalc { margin-top: 2px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
 `;
 
 if (!customElements.get("vicare-heatpump-card")) customElements.define("vicare-heatpump-card", VicareHeatpumpCard);
