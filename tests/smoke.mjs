@@ -703,3 +703,50 @@ describe("log p-h 1.17: labels, scales, isotherms, expected COP", { concurrency:
     await page.close();
   });
 });
+
+describe("log p-h 1.17: touch and chip arithmetic", { concurrency: 2 }, () => {
+  test("a touch scroll does not pick; a tap does", async () => {
+    const { page } = await open("cycle=30&lang=en", { width: 390, height: 900 });
+    const r = await page.evaluate(async () => {
+      const c = document.querySelector("vicare-heatpump-card"), sr = c.shadowRoot;
+      sr.getElementById("phbtn").click();
+      await new Promise((f) => setTimeout(f, 300));
+      const svg = sr.querySelector("svg.phsvg"), b = svg.getBoundingClientRect();
+      const ev = (type, x, y) => svg.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerType: "touch", clientX: x, clientY: y }));
+      const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      ev("pointerdown", x, y); ev("pointerup", x, y + 60);
+      const afterSwipe = !!c._phSel;
+      ev("pointerdown", x, y); ev("pointerup", x + 2, y + 1);
+      return { afterSwipe, afterTap: !!c._phSel?.lock };
+    });
+    assert.deepEqual(r, { afterSwipe: false, afterTap: true });
+    await page.close();
+  });
+  test("the chip calculations add up as shown", async () => {
+    const { page } = await open("cycle=30&lang=en");
+    const calcs = await page.evaluate(() => {
+      const c = document.querySelector("vicare-heatpump-card"), t = c._t;
+      return c._assess(c._cycle(t), c._mode(t), t, {}).filter((r) => r.calc && /=/.test(r.calc)).map((r) => [r.id, r.calc]);
+    });
+    const num = (s) => parseFloat(s.replace(/[()]/g, "").replace("−", "-"));
+    for (const [id, calc] of calcs) {
+      if (id === "cop_cycle") {
+        // (h2 − h3) / (h2 − h1) = (a − b) / (a − c) = d / e = r
+        const m = calc.match(/= \(([\d.]+) − ([\d.]+)\) \/ \(([\d.]+) − ([\d.]+)\) = ([\d.]+) \/ ([\d.]+) = ([\d.]+)/);
+        assert.ok(m, calc);
+        const [a, b, a2, c2, d, e, r] = m.slice(1).map(Number);
+        assert.ok(Math.abs(a - b - d) < 0.051 && Math.abs(a2 - c2 - e) < 0.051 && Math.abs(d / e - r) < 0.0051, calc);
+      } else if (id === "expected") {
+        const m = calc.match(/([\d.]+) × ([\d.]+) = ([\d.]+)/);
+        assert.ok(m && Math.abs(m[1] * m[2] - m[3]) < 0.0051, calc);
+      } else if (id === "carnot") {
+        const m = calc.match(/^\(([-\d.()−]+) \+ 273\.15\) \/ \(([-\d.()−]+) − ([-\d.()−]+)\) = ([\d.]+)/);
+        assert.ok(m, calc);
+        const [hi, hi2, lo, r] = m.slice(1).map(num);
+        assert.ok(Math.abs((hi + 273.15) / (hi2 - lo) - r) < 0.0051, calc);
+      }
+    }
+    assert.ok(calcs.some(([id]) => id === "cop_cycle") && calcs.some(([id]) => id === "carnot"));
+    await page.close();
+  });
+});

@@ -154,12 +154,14 @@ const VHP_I18N = {
       air_approach_high: "Suuri ero ulkoilman ja höyrystymisen välillä: patteri voi olla jäätynyt tai likainen, tai ilmavirta on pieni (puhallin, lumi, lehdet).",
       evap_approach_high: "Suuri ero keruuliuoksen ja höyrystymisen välillä: keruupiirin virtaus voi olla pieni tai höyrystin likainen.",
       cond_approach_high: "Suuri ero lauhtumisen ja menoveden välillä: lämmityspuolen virtaus voi olla pieni tai lauhdutin likainen.",
+      cond_approach_neg: "Menovesi on lauhtumislämpötilaa lämpimämpi, mikä ei ole mahdollista: meno- tai korkeapaineanturin lukema on todennäköisesti virheellinen.",
+      tc_name: "lauhtuminen", t0_name: "höyrystyminen",
       brine_dt_high: "Suuri keruupiirin ΔT: virtaus voi olla pieni (ilma, suodatin, pumppu).",
       brine_dt_low: "Pieni keruupiirin ΔT: tarkista anturit ja virtaus.",
       water_dt_high: "Suuri lämmityspiirin ΔT: lämmityspuolen virtaus voi olla pieni.",
       water_dt_low: "Pieni lämmityspiirin ΔT.",
       carnot_info: "Teoreettinen yläraja menoveden ja lämmönlähteen (liuos sisään tai ulkoilma) lämpötilojen välillä.", carnot_info_ref: "Teoreettinen yläraja lauhtumis- ja höyrystymislämpötiloista (menoveden tai lähteen lämpötilaa ei ole).",
-      expected_info: "Carnot-COP × 0,5: mitatut lämpöpumput yltävät tyypillisesti 40–60 %:iin, keskimäärin noin puoleen, menoveden ja lähteen lämpötiloista lasketusta Carnot-COP:sta. Koko laitteen sähköinen COP, kompressorin, moottorin ja invertterin häviöt mukana.", expected_info_ref: "Carnot-COP × 0,6: kylmäaineen lämpötiloista laskettu Carnot-COP on lämmönsiirtimien lämpötilaerojen verran pienempi, joten laite yltää siitä suurempaan osuuteen.",
+      expected_info: "Carnot-COP × 0,5: mitatut lämpöpumput yltävät tyypillisesti 40–60 %:iin, keskimäärin noin puoleen, menoveden ja lähteen lämpötiloista lasketusta Carnot-COP:sta. Koko laitteen sähköinen COP, kompressorin, moottorin ja taajuusmuuttajan häviöt mukana.", expected_info_ref: "Carnot-COP × 0,6: kylmäaineen lämpötilojen välillä lämpötilanosto on lämmönsiirtimien lämpötilaerojen verran suurempi, joten Carnot-COP on pienempi ja laite yltää siitä suurempaan osuuteen.",
       eta_is_low: "Pieni isentrooppinen hyötysuhde: kompressori voi olla kulunut tai sen venttiilit vuotavat, tai kuumakaasuanturi näyttää liikaa.",
       eta_is_high: "Yli 100 %:n hyötysuhde ei ole mahdollinen: kuumakaasuanturi näyttää todennäköisesti liian vähän (kiinnitys tai eristys) tai imukaasuanturi liikaa.",
       eta_is_info: "(h2s − h1) / (h2 − h1): ihanteellisen puristuksen työ jaettuna mitatulla. Mitattu kuumakaasu sisältää kompressorin kuoren lämpöhäviön, joten arvo on todellista hieman suurempi.",
@@ -363,12 +365,14 @@ const VHP_I18N = {
       air_approach_high: "Large difference between outdoor air and evaporation: the coil may be iced or dirty, or the airflow is low (fan, snow, leaves).",
       evap_approach_high: "Large difference between brine and evaporation: low brine flow or a fouled evaporator.",
       cond_approach_high: "Large difference between condensation and supply water: low water flow or a fouled condenser.",
+      cond_approach_neg: "The supply water reads warmer than the condensing temperature, which is not possible: the supply or high pressure reading is probably wrong.",
+      tc_name: "condensing", t0_name: "evaporating",
       brine_dt_high: "High brine ΔT: flow may be low (air, filter, pump).",
       brine_dt_low: "Low brine ΔT: check sensors and flow.",
       water_dt_high: "High heating water ΔT: water flow may be low.",
       water_dt_low: "Low heating water ΔT.",
       carnot_info: "Theoretical maximum between the supply water and the heat source (brine in or outdoor air).", carnot_info_ref: "Theoretical maximum from the condensing and evaporating temperatures (no supply or source temperature).",
-      expected_info: "Carnot COP × 0.5: measured heat pumps typically reach 40–60 %, about half on average, of the Carnot COP between supply water and source. The whole unit's electric COP, with compressor, motor and inverter losses.", expected_info_ref: "Carnot COP × 0.6: from the refrigerant temperatures the Carnot COP is lower by the heat exchangers' temperature differences, so the unit reaches a larger share of it.",
+      expected_info: "Carnot COP × 0.5: measured heat pumps typically reach 40–60 %, about half on average, of the Carnot COP between supply water and source. The whole unit's electric COP, with compressor, motor and inverter losses.", expected_info_ref: "Carnot COP × 0.6: between the refrigerant temperatures the lift is larger by the heat exchangers' temperature differences, so the Carnot COP is lower and the unit reaches a larger share of it.",
       eta_is_low: "Low isentropic efficiency: the compressor may be worn or its valves leak, or the hot gas sensor reads high.",
       eta_is_high: "An efficiency above 100 % is not possible: the hot gas sensor probably reads low (mounting or insulation) or the suction gas sensor reads high.",
       eta_is_info: "(h2s − h1) / (h2 − h1): the work of ideal compression divided by the measured one. The measured hot gas includes the heat lost from the compressor shell, so the value is a little higher than the real one.",
@@ -575,12 +579,14 @@ const VHP_I18N_SV = {
       air_approach_high: "Stor skillnad mellan uteluft och förångning: lamellbatteriet kan vara isbelagt eller smutsigt, eller luftflödet är lågt (fläkt, snö, löv).",
       evap_approach_high: "Stor skillnad mellan köldbärare och förångning: lågt köldbärarflöde eller smutsig förångare.",
       cond_approach_high: "Stor skillnad mellan kondensering och framledning: lågt flöde i värmekretsen eller smutsig kondensor.",
+      cond_approach_neg: "Framledningen visar varmare än kondenseringstemperaturen, vilket inte är möjligt: framlednings- eller högtrycksgivaren visar troligen fel.",
+      tc_name: "kondensering", t0_name: "förångning",
       brine_dt_high: "Hög ΔT på köldbäraren: flödet kan vara lågt (luft, filter, pump).",
       brine_dt_low: "Låg ΔT på köldbäraren: kontrollera givare och flöde.",
       water_dt_high: "Hög ΔT på värmebäraren: flödet i värmekretsen kan vara lågt.",
       water_dt_low: "Låg ΔT på värmebäraren.",
       carnot_info: "Teoretiskt maximum mellan framledningsvattnet och värmekällan (köldbärare in eller uteluft).", carnot_info_ref: "Teoretiskt maximum utifrån kondenserings- och förångningstemperaturen (ingen framlednings- eller källtemperatur).",
-      expected_info: "Carnot-COP × 0,5: uppmätta värmepumpar når typiskt 40–60 %, i snitt ungefär hälften, av Carnot-COP mellan framledning och källa. Hela aggregatets elektriska COP, med kompressor-, motor- och växelriktarförluster.", expected_info_ref: "Carnot-COP × 0,6: från köldmediets temperaturer blir Carnot-COP lägre med värmeväxlarnas temperaturskillnader, så aggregatet når en större andel av den.",
+      expected_info: "Carnot-COP × 0,5: uppmätta värmepumpar når typiskt 40–60 %, i snitt ungefär hälften, av Carnot-COP mellan framledning och källa. Hela aggregatets elektriska COP, med kompressor-, motor- och frekvensomriktarförluster.", expected_info_ref: "Carnot-COP × 0,6: mellan köldmediets temperaturer är temperaturlyftet större med värmeväxlarnas temperaturskillnader, så Carnot-COP blir lägre och aggregatet når en större andel av den.",
       eta_is_low: "Låg isentropisk verkningsgrad: kompressorn kan vara sliten eller dess ventiler läcka, eller hetgasgivaren visar för högt.",
       eta_is_high: "En verkningsgrad över 100 % är inte möjlig: hetgasgivaren visar troligen för lågt (montering eller isolering) eller suggasgivaren för högt.",
       eta_is_info: "(h2s − h1) / (h2 − h1): den ideala kompressionens arbete delat med det uppmätta. Den uppmätta hetgasen innehåller värmeförlusten från kompressorns hölje, så värdet är något högre än det verkliga.",
@@ -784,12 +790,14 @@ const VHP_I18N_DE = {
       air_approach_high: "Große Differenz zwischen Außenluft und Verdampfung: Lamellenwärmetauscher vereist oder verschmutzt oder zu geringer Luftstrom (Ventilator, Schnee, Laub).",
       evap_approach_high: "Große Differenz zwischen Sole und Verdampfung: geringer Soledurchfluss oder verschmutzter Verdampfer.",
       cond_approach_high: "Große Differenz zwischen Kondensation und Vorlauf: geringer Heizwasserdurchfluss oder verschmutzter Verflüssiger.",
+      cond_approach_neg: "Der Vorlauf zeigt wärmer als die Kondensationstemperatur, was nicht möglich ist: Vorlauf- oder Hochdrucksensor zeigt wahrscheinlich falsch.",
+      tc_name: "Kondensation", t0_name: "Verdampfung",
       brine_dt_high: "Hohes Sole-ΔT: Durchfluss möglicherweise zu gering (Luft, Filter, Pumpe).",
       brine_dt_low: "Geringes Sole-ΔT: Sensoren und Durchfluss prüfen.",
       water_dt_high: "Hohes Heizwasser-ΔT: Heizwasserdurchfluss möglicherweise zu gering.",
       water_dt_low: "Geringes Heizwasser-ΔT.",
       carnot_info: "Theoretisches Maximum zwischen Vorlaufwasser und Wärmequelle (Sole ein oder Außenluft).", carnot_info_ref: "Theoretisches Maximum aus Kondensations- und Verdampfungstemperatur (keine Vorlauf- oder Quellentemperatur).",
-      expected_info: "Carnot-COP × 0,5: gemessene Wärmepumpen erreichen typisch 40–60 %, im Mittel etwa die Hälfte, des Carnot-COP zwischen Vorlauf und Quelle. Elektrischer COP des ganzen Geräts, mit Verdichter-, Motor- und Umrichterverlusten.", expected_info_ref: "Carnot-COP × 0,6: aus den Kältemitteltemperaturen ist der Carnot-COP um die Temperaturdifferenzen der Wärmeübertrager kleiner, das Gerät erreicht daher einen größeren Anteil davon.",
+      expected_info: "Carnot-COP × 0,5: gemessene Wärmepumpen erreichen typisch 40–60 %, im Mittel etwa die Hälfte, des Carnot-COP zwischen Vorlauf und Quelle. Elektrischer COP des ganzen Geräts, mit Verdichter-, Motor- und Umrichterverlusten.", expected_info_ref: "Carnot-COP × 0,6: zwischen den Kältemitteltemperaturen ist der Temperaturhub um die Temperaturdifferenzen der Wärmeübertrager größer, der Carnot-COP daher kleiner, und das Gerät erreicht einen größeren Anteil davon.",
       eta_is_low: "Niedriger isentroper Wirkungsgrad: der Verdichter kann verschlissen sein oder seine Ventile undicht, oder der Heißgasfühler zeigt zu hoch.",
       eta_is_high: "Ein Wirkungsgrad über 100 % ist nicht möglich: der Heißgasfühler zeigt vermutlich zu niedrig (Montage oder Isolierung) oder der Sauggasfühler zu hoch.",
       eta_is_info: "(h2s − h1) / (h2 − h1): Arbeit der idealen Verdichtung geteilt durch die gemessene. Das gemessene Heißgas enthält den Wärmeverlust des Verdichtergehäuses, daher ist der Wert etwas höher als der reale.",
@@ -1954,7 +1962,16 @@ class VicareHeatpumpCard extends HTMLElement {
       this._phExplain();
     };
     ph.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && !this._phSel?.lock) pick(e, false); });
-    ph.addEventListener("pointerdown", (e) => pick(e, true));
+    ph.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") pick(e, true);
+      else this._phDown = { x: e.clientX, y: e.clientY };
+    });
+    ph.addEventListener("pointerup", (e) => {
+      const d0 = this._phDown;
+      this._phDown = null;
+      if (e.pointerType !== "mouse" && d0 && Math.hypot(e.clientX - d0.x, e.clientY - d0.y) < 8) pick(e, true);
+    });
+    ph.addEventListener("pointercancel", () => { this._phDown = null; });
     ph.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse" || this._phSel?.lock) return;
       this._phSel = null;
@@ -3404,6 +3421,8 @@ class VicareHeatpumpCard extends HTMLElement {
     const i = this._i;
     const add = (id, value, unit, status, msg, dec = 1, calc = "") => out.push({ id, value, unit, status, msg, dec, calc });
     const f = (v, d = 1) => this._fmt(v, d);
+    const fp = (v, d = 1) => (v < 0 ? `(${f(v, d)})` : f(v, d)); // a negative number inside a formula
+    const r1 = (v) => Math.round(v * 10) / 10; // a value as shown with one decimal, for calculations that add up
     const range = (v, okLo, okHi, wLo, wHi) => (!isFinite(v) ? null : v >= okLo && v <= okHi ? "ok" : v >= wLo && v <= wHi ? "warn" : "bad");
     const dhw = mode === "dhw";
     let sh = this._val("superheat", t);
@@ -3447,16 +3466,19 @@ class VicareHeatpumpCard extends HTMLElement {
       st = !isFinite(aa) ? null : aa <= 12 ? "ok" : aa <= 16 ? "warn" : "bad";
       add("air_approach", aa, "K", st, st && st !== "ok" ? i.msg.air_approach_high : "");
     }
-    const ca = cy.est ? NaN : cy.tcM - this._val("sec_supply", t);
-    st = !isFinite(ca) ? null : ca <= 5 ? "ok" : ca <= 8 ? "warn" : "bad";
-    add("cond_approach", ca, "K", st, st && st !== "ok" ? i.msg.cond_approach_high : "");
+    // condenser approach against the dew point: in counterflow the leaving supply water meets the entering
+    // refrigerant, which for a blend with a glide starts condensing at its dew point (the warm end)
+    const ca = cy.est ? NaN : cy.tc - this._val("sec_supply", t);
+    // below about -1 K the supply water would be warmer than the condensing refrigerant: a suspect reading
+    st = !isFinite(ca) ? null : ca < -1 ? "warn" : ca <= 5 ? "ok" : ca <= 8 ? "warn" : "bad";
+    add("cond_approach", ca, "K", st, st && st !== "ok" ? (ca < -1 ? i.msg.cond_approach_neg : i.msg.cond_approach_high) : "");
     if (!dhw) {
       const wdt = this._val("sec_supply", t) - this._val("sec_return", t);
       st = range(wdt, 2, 10, 1, 12);
       add("water_dt", wdt, "K", st, st && st !== "ok" ? (wdt < 2 ? i.msg.water_dt_low : i.msg.water_dt_high) : "");
     }
     if (!cy.est) {
-      add("ratio", cy.p2 / cy.p1, "", "info", i.msg.ratio_info, 2, `${f(cy.p2)} bar / ${f(cy.p1)} bar = ${f(cy.p2 / cy.p1, 2)}`);
+      add("ratio", cy.p2 / cy.p1, "", "info", i.msg.ratio_info, 2, `${f(cy.p2)} bar / ${f(cy.p1)} bar = ${f(r1(cy.p2) / r1(cy.p1), 2)}`);
       // Carnot COP and the expected COP of the whole unit. Measured heat pumps reach about 40-60 %, typically ~50 %,
       // of the Carnot COP between the heat source inlet and the heat sink outlet (supply water); e.g. 47-50 % for
       // R290 brine/water modules (Preisinger et al., Energies 2025), 40-60 % (Dott et al. 2018, Aalborg University
@@ -3469,21 +3491,23 @@ class VicareHeatpumpCard extends HTMLElement {
       if (!isFinite(tSrc) && this._air) tSrc = this._val("outside", t);
       const fluid = isFinite(tSnk) && isFinite(tSrc) && tSnk - tSrc > 5 && !(this._air && mode === "defrost");
       const carnot = fluid ? (tSnk + 273.15) / (tSnk - tSrc) : (cy.tcM + 273.15) / (cy.tcM - cy.t0M);
-      const [hi, lo] = fluid ? [tSnk, tSrc] : [cy.tcM, cy.t0M];
-      const cc = `(${f(hi)} + 273,15) / (${f(hi)} − ${f(lo)}) = ${f(carnot)}`.replace("273,15", f(273.15, 2));
-      const names = fluid ? `${i.ph_sink} ${f(tSnk)} °C, ${this._air ? i.air_in : i.ph_brine_in} ${f(tSrc)} °C` : `${i.chk.tc ?? "tc"} ${f(cy.tcM)} °C, ${i.chk.t0 ?? "t0"} ${f(cy.t0M)} °C`;
+      const [hi, lo] = fluid ? [r1(tSnk), r1(tSrc)] : [r1(cy.tcM), r1(cy.t0M)];
+      const cs = (hi + 273.15) / (hi - lo);
+      const cc = `(${fp(hi)} + ${f(273.15, 2)}) / (${fp(hi)} − ${fp(lo)}) = ${f(cs, 2)}`;
+      const srcName = this._air ? (isFinite(this._val("pri_supply", t)) ? i.air_in : i.outdoor_air) : i.ph_brine_in;
+      const names = fluid ? `${i.ph_sink} ${f(tSnk)} °C, ${srcName} ${f(tSrc)} °C` : `${i.msg.tc_name} ${f(cy.tcM)} °C, ${i.msg.t0_name} ${f(cy.t0M)} °C`;
       add("carnot", carnot, "", "info", fluid ? i.msg.carnot_info : i.msg.carnot_info_ref, 1, `${cc} · ${names}`);
       const fac = fluid ? 0.5 : 0.6;
-      add("expected", carnot * fac, "", "info", fluid ? i.msg.expected_info : i.msg.expected_info_ref, 1, `${f(carnot)} × ${f(fac, 1)} = ${f(carnot * fac)}`);
+      add("expected", carnot * fac, "", "info", fluid ? i.msg.expected_info : i.msg.expected_info_ref, 1, `${f(cs, 2)} × ${f(fac, 1)} = ${f(cs * fac, 2)}`);
       if ([cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1)
         add("cop_cycle", (cy.h2 - cy.h3) / (cy.h2 - cy.h1), "", "info", i.msg.cop_cycle_info, 1,
-          `(h2 − h3) / (h2 − h1) = (${f(cy.h2, 0)} − ${f(cy.h3, 0)}) / (${f(cy.h2, 0)} − ${f(cy.h1, 0)}) = ${f(cy.h2 - cy.h3, 0)} / ${f(cy.h2 - cy.h1, 0)} = ${f((cy.h2 - cy.h3) / (cy.h2 - cy.h1))}`);
+          `(h2 − h3) / (h2 − h1) = (${f(r1(cy.h2))} − ${f(r1(cy.h3))}) / (${f(r1(cy.h2))} − ${f(r1(cy.h1))}) = ${f(r1(cy.h2) - r1(cy.h3))} / ${f(r1(cy.h2) - r1(cy.h1))} = ${f((r1(cy.h2) - r1(cy.h3)) / (r1(cy.h2) - r1(cy.h1)), 2)}`);
       // isentropic efficiency of the compressor from the measured hot gas (typically 55-80 % this way)
       if (isFinite(cy.h2s) && cy.h2 > cy.h1) {
         const eta = ((cy.h2s - cy.h1) / (cy.h2 - cy.h1)) * 100;
         const est = eta > 100 ? "bad" : eta >= 50 ? "ok" : eta >= 40 ? "warn" : "bad";
         add("eta_is", eta, "%", est, est === "ok" ? i.msg.eta_is_info : eta > 100 ? i.msg.eta_is_high : i.msg.eta_is_low, 0,
-          `(${f(cy.h2s, 0)} − ${f(cy.h1, 0)}) / (${f(cy.h2, 0)} − ${f(cy.h1, 0)}) = ${f(eta, 0)} %`);
+          `(${f(r1(cy.h2s))} − ${f(r1(cy.h1))}) / (${f(r1(cy.h2))} − ${f(r1(cy.h1))}) = ${f(((r1(cy.h2s) - r1(cy.h1)) / (r1(cy.h2) - r1(cy.h1))) * 100, 0)} %`);
       }
     }
     const cs = this._val(dhw ? "cop_dhw" : "cop_heating", t);
@@ -3639,6 +3663,26 @@ class VicareHeatpumpCard extends HTMLElement {
     };
     alongBoxes([ptXY[0], ptXY[1], ptXY[2], ptXY[3], ptXY[0]], 3);
     const hit = (b) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    // The energy balance, point 2s and the efficiency mean something only for a normal heating cycle with
+    // trustworthy pressures: not in defrost or cooling (reversed cycle) and not with a suspect pressure sensor.
+    const mode0 = this._mode(at), sf0 = this._sensorFault(at);
+    const normal = !cy.est && !sf0.hp && !sf0.lp && !(mode0 === "defrost" || mode0 === "cooling");
+    // the point numbers, the ideal compression line 1 -> 2s and its label are reserved before any other label
+    const ptLab = P.map(([h, p], n) => {
+      const dx = n === 1 || n === 0 ? 8 * k : -8 * k, dy = n < 2 ? (n === 1 ? -6 * k : 14 * k) : n === 2 ? -6 * k : 14 * k;
+      const x = X(h) + dx, y = Y(p) + dy, w = tw(String(n + 1), 1.14);
+      boxes.push(dx > 0 ? lbox(x, y, w, 1.14) : lbox(x - w, y, w, 1.14));
+      return [x, y, dx > 0];
+    });
+    let lab2s = null;
+    const has2s = normal && isFinite(cy.h2s);
+    if (has2s) {
+      const z = [X(cy.h2s), Y(cy.p2)], w = tw("2s");
+      alongBoxes([ptXY[0], z], 2.5);
+      const cand = [[z[0] - 5 - w, z[1] - 6 * k], [z[0] - 5 - w, z[1] + 14 * k], [z[0] - w / 2, z[1] - 8 * k]];
+      lab2s = cand.find(([x, y]) => !hit(lbox(x, y, w))) || null;
+      if (lab2s) boxes.push(lbox(lab2s[0], lab2s[1], w));
+    }
     let lab = "";
     // dome
     const liq = d.sat.map((r) => [r[3], r[1]]);
@@ -3759,6 +3803,7 @@ class VicareHeatpumpCard extends HTMLElement {
       if (T > tTop) continue;
       const txt = `${this._fmt(T, 0)} °C`, w = tw(txt), hlT = thm.hLiq(T), pb = thm.pBub(T);
       if (!isFinite(hlT) || !isFinite(pb)) continue;
+      if (X(hlT) < pad.l + 10) continue; // on the left axis it would read as an axis label
       const cand = [[X(hlT) - w - 6 * k, Y(pb) - 4 * k], [X(hlT) + 4 * k, pad.t + 12 * k], [X(hlT) - w - 4 * k, pad.t + 12 * k]];
       const pick = cand.find(([x, y]) => inChart(lbox(x, y, w)) && !hit(lbox(x, y, w)) && !placed.some(([px, py]) => Math.abs(px - x) < 40 * k && Math.abs(py - y) < 12 * k));
       if (!pick) continue;
@@ -3815,20 +3860,15 @@ class VicareHeatpumpCard extends HTMLElement {
     // ideal (isentropic) compression 1 -> 2s, dashed, with its end point
     // The energy balance, point 2s and the efficiency mean something only for a normal heating cycle with
     // trustworthy pressures: not in defrost or cooling (reversed cycle) and not with a suspect pressure sensor.
-    const mode0 = this._mode(at), sf0 = this._sensorFault(at);
-    const normal = !cy.est && !sf0.hp && !sf0.lp && !(mode0 === "defrost" || mode0 === "cooling");
-    if (normal && isFinite(cy.h2s)) {
+    if (has2s) {
       const a = [X(cy.h1), Y(cy.p1)], z = [X(cy.h2s), Y(cy.p2)];
       cyc = `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${z[0].toFixed(1)}" y2="${z[1].toFixed(1)}" class="cy2s"/>` + cyc +
         `<circle cx="${z[0].toFixed(1)}" cy="${z[1].toFixed(1)}" r="3" class="pt2s"><title>${vhpEsc(i.phx.p2s)}</title></circle>`;
-      const w = tw("2s");
-      const cand = [[z[0] - 5 - w, z[1] - 6 * k], [z[0] - 5 - w, z[1] + 14 * k]];
-      const pick = cand.find(([x, y]) => !hit(lbox(x, y, w)));
-      if (pick) { boxes.push(lbox(pick[0], pick[1], w)); cyc += `<text x="${pick[0].toFixed(1)}" y="${pick[1].toFixed(1)}" class="ptl s">2s</text>`; }
+      if (lab2s) cyc += `<text x="${lab2s[0].toFixed(1)}" y="${lab2s[1].toFixed(1)}" class="ptl s">2s</text>`;
     }
     P.forEach(([h, p], n) => {
-      const dx = n === 1 || n === 0 ? 8 * k : -8 * k, dy = n < 2 ? (n === 1 ? -6 * k : 14 * k) : n === 2 ? -6 * k : 14 * k;
-      cyc += `<circle cx="${X(h).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4" class="pt"/><text x="${(X(h) + dx).toFixed(1)}" y="${(Y(p) + dy).toFixed(1)}" text-anchor="${dx > 0 ? "start" : "end"}" class="ptl">${n + 1}</text>`;
+      const [x, y, right] = ptLab[n];
+      cyc += `<circle cx="${X(h).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4" class="pt"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${right ? "start" : "end"}" class="ptl">${n + 1}</text>`;
     });
     // geometry for picking a spot on the chart (_phExplain)
     const scr = (pts) => pts.map(([h, p]) => [X(h), Y(p)]);
@@ -3838,8 +3878,10 @@ class VicareHeatpumpCard extends HTMLElement {
     // superheat as the assessment uses it (ViCare's value unless it reads 0 with the compressor stopped)
     let shv = this._val("superheat", at);
     if (!isFinite(shv) || (shv <= 0.2 && cy.T1 - cy.t0 > 1)) shv = cy.T1 - cy.t0;
+    let scv = this._val("subcooling", at);
+    if (!isFinite(scv) && !cy.est) scv = cy.tcB - cy.T3;
     this._phG = {
-      W, H, pad, hMin, hMax, pMin, pMax, cy, th: this._thermo, d, lvls, sh: shv, normal,
+      W, H, pad, hMin, hMax, pMin, pMax, cy, th: this._thermo, d, lvls, sh: shv, sc: scv, normal,
       Xi: (x) => hMin + ((x - pad.l) / (W - pad.l - pad.r)) * (hMax - hMin),
       Yi: (y) => 10 ** (Math.log10(pMin) + ((H - pad.b - y) / (H - pad.t - pad.b)) * (Math.log10(pMax) - Math.log10(pMin))),
       pts: { p1: ptXY[0], p2: ptXY[1], p3: ptXY[2], p4: ptXY[3], ...(normal && isFinite(cy.h2s) ? { p2s: [X(cy.h2s), Y(cy.p2)] } : {}) },
@@ -3867,9 +3909,10 @@ class VicareHeatpumpCard extends HTMLElement {
     // compressor work and the cycle's own COP (not with an estimated high pressure)
     let bal = "";
     if (normal && [cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1) {
-      const qc = cy.h2 - cy.h3, q0 = cy.h1 - cy.h4, w = cy.h2 - cy.h1;
+      // differences of the enthalpies as the point table shows them (whole numbers), so the rows add up
+      const rh = Math.round, qc = rh(cy.h2) - rh(cy.h3), q0 = rh(cy.h1) - rh(cy.h4), w = rh(cy.h2) - rh(cy.h1);
       const row = (k, v, d = 0) => `<div class="balr"><span>${i.phx[k]}</span><span class="bv">${this._fmt(v, d)}</span></div>`;
-      const ws = cy.h2s - cy.h1;
+      const ws = rh(cy.h2s) - rh(cy.h1);
       const extra = (isFinite(ws) ? row("w_s", ws) : "") +
         (isFinite(ws) ? `<div class="balr"><span>${i.phx.eta ?? i.chk.eta_is}</span><span class="bv">${this._fmt((ws / w) * 100, 0)} %</span></div>` : "") +
         (isFinite(cy.rho1) ? `<div class="balr"><span>${i.phx.rho1}</span><span class="bv">${this._fmt(cy.rho1, 1)} kg/m³</span></div>` : "");
@@ -3903,10 +3946,17 @@ class VicareHeatpumpCard extends HTMLElement {
       `<button class="btn icon${this._phHelp ? " on" : ""}" data-ph="help" aria-pressed="${this._phHelp}" title="${i.phh.help_title}" aria-label="${i.phh.help_title}">${VHP_ICON.info}</button>` +
       `<button class="btn icon" data-ph="big" title="${this._phBig ? i.phh.small : i.phh.big}" aria-label="${this._phBig ? i.phh.small : i.phh.big}">${this._phBig ? VHP_ICON.shrink : VHP_ICON.expand}</button></div>`;
     const help = this._phHelp ? `<div class="phhelp"><b>${i.phh.help_title}</b><ul>${i.phh.help.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : "";
+    const scrollX = box.querySelector(".phscroll")?.scrollLeft;
     box.innerHTML = `<div class="phhead">${i.ph_title} · ${this._config.refrigerant} · <span class="m" style="--mc:${VHP_MODE_COLORS[mode] === "transparent" ? "var(--secondary-text-color)" : VHP_MODE_COLORS[mode]}">${i.mode[mode]}</span>${when}</div>
       <div class="phchart">${ctl}${help}${phScroll ? `<div class="phscroll">${svg}</div>` : svg}<div class="phinfo" id="phinfo" aria-live="polite"></div></div><div class="phbody"><div class="phtab">${table}${bal}</div><div class="phass"><h4>${i.assessment}</h4>${ass}</div></div><div class="disc">${this._air ? i.disclaimer_air : i.disclaimer}</div>`;
     // the wide two-column layout shows the point table and the energy balance under the diagram (CSS picks one)
     this.shadowRoot.getElementById("phleft").innerHTML = `<div class="phtab">${table}${bal}</div>`;
+    const scr2 = box.querySelector(".phscroll");
+    if (scr2) {
+      // the previous position, or on first opening the cycle centred
+      const mid = (Math.min(...ptXY.map((q) => q[0])) + Math.max(...ptXY.map((q) => q[0]))) / 2;
+      scr2.scrollLeft = isFinite(scrollX) ? scrollX : Math.max(0, mid - scr2.clientWidth / 2);
+    }
     this._phExplain();
     if (this._phBig && !this._phFitting) {
       // measure what is around the chart and redraw once at the height that fits
@@ -4000,7 +4050,7 @@ class VicareHeatpumpCard extends HTMLElement {
     // explanation of the feature
     const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (k in o ? o[k] : ""));
     const hl = (pts) => `<path d="${pts.map(([a, b], k) => `${k ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`).join("")}" class="phhl"/>`;
-    const sc = cy.tcB - cy.T3;
+    const sc = isFinite(G.sc) ? G.sc : cy.tcB - cy.T3;
     const hl1 = VhpThermo.interp(th.col(1), th.col(3), cy.p1), hv1 = VhpThermo.interp(th.col(2), th.col(4), cy.p1);
     const vals = {
       sh: f(G.sh), sc: f(sc), x: f((cy.h4 - hl1) / (hv1 - hl1), 2), w: f(cy.h2 - cy.h1, 0), qc: f(cy.h2 - cy.h3, 0), q0: f(cy.h1 - cy.h4, 0),
@@ -4013,8 +4063,7 @@ class VicareHeatpumpCard extends HTMLElement {
         text = fill(t[key], vals); // the text starts with the point's name
         mark = `<circle cx="${P[key][0].toFixed(1)}" cy="${P[key][1].toFixed(1)}" r="8" class="phhlc"/>`;
       } else if (kind === "seg") {
-        title = key === "s12s" ? "1 → 2s" : `${key[1]} → ${key[2]}`;
-        text = fill(t[key], vals);
+        text = fill(t[key], vals); // the text starts with the line's name
         mark = hl([P[segOf[key][0]], P[segOf[key][1]]]);
       } else if (kind === "lvl") {
         const l = G.lvls.find((q) => q.cls === key);
@@ -4040,7 +4089,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const read = [`p ${f(p)} bar`, `h ${f(h, 0)} kJ/kg`, isFinite(stt.T) ? `T ${f(stt.T)} °C` : "", stt.ph === "two" ? `x ${f(stt.x, 2)}` : "",
       stt.ph === "vap" && isFinite(stt.s) ? `s ${f(stt.s, 3)} kJ/(kg·K)` : "", stt.ph === "vap" && isFinite(stt.rho) ? `ρ ${f(stt.rho, 1)} kg/m³` : ""].filter(Boolean).join(" · ");
     cur.innerHTML = `${mark}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pad.t}" y2="${H - pad.b}" class="phx"/><line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="phx"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" class="phxd"/>`;
-    box.innerHTML = `<button class="btn icon phclr" data-ph="clear" title="${t.clear}" aria-label="${t.clear}">×</button>${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
+    box.innerHTML = `${sel.lock ? `<button class="btn icon phclr" data-ph="clear" title="${t.clear}" aria-label="${t.clear}">×</button>` : ""}${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
   }
 
 
@@ -4097,14 +4146,15 @@ const VHP_CSS = `
 ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-type: inline-size; color: var(--primary-text-color); }
 .phleft { display: none; }
 .ph { scroll-margin-top: 64px; }
+/* enlarged: passing checks as compact chips at any width, so the chart gets the height */
+.top.phbig ul.chk.okg { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.top.phbig ul.chk.okg li { display: inline-flex; gap: 4px; align-items: center; border: none; padding: 2px 8px 2px 4px; border-radius: 10px; background: color-mix(in srgb, var(--success-color, #43a047) 10%, transparent); }
+.top.phbig ul.chk.okg li .st svg { width: 14px; height: 14px; }
 @container (min-width: 900px) {
   /* enlarged p-h: point table, energy balance and assessment side by side, so the chart gets the height */
   .top.phbig .phbody { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .top.phbig .phbody .phtab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
   .top.phbig .phbody .bal { margin-top: 0; }
-  .top.phbig ul.chk.okg { display: flex; flex-wrap: wrap; gap: 4px 6px; }
-  .top.phbig ul.chk.okg li { display: inline-flex; gap: 4px; align-items: center; border: none; padding: 2px 8px 2px 4px; border-radius: 10px; background: color-mix(in srgb, var(--success-color, #43a047) 10%, transparent); }
-  .top.phbig ul.chk.okg li .st svg { width: 14px; height: 14px; }
 }
 .top { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; align-items: start; align-content: start; }
 .diagram svg { max-height: 360px; }
