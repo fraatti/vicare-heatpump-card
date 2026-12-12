@@ -4190,7 +4190,10 @@ svg.v-narrow #v_tc { transform: translateY(8px); }
 svg.v-narrow :is(#t_heat, #t_dhw) { font-size: calc(11px * var(--k, 1)); }
 /* mirrored phone view: the first circuit's name moves right, clear of the supply pipe that comes down at its left
    (the house side is mirrored, so a negative x here is to the right on screen) */
-svg.v-narrow #floorg .circlbl.c1 { transform: translateX(-26px); }
+svg.v-narrow #floorg g.circlbl.c1 { transform: translateX(-26px); }
+/* a name without a value is a bare text: a CSS transform replaces its mirror-back attribute in the mirrored phone
+   house, so it is mirrored back here about its own centre (it is centred on x) */
+svg.v-narrow #floorg text.circlbl.c1 { transform-box: fill-box; transform-origin: center; transform: translateX(-26px) scaleX(-1); }
 /* phone: the compressor caption is hidden, so its speed moves up under the compressor, clear of "Subcooling" */
 .diagram.narrow svg.ground #v_comp { transform: translate(10px, -14px); }
 .diagram.narrow #v_heater { display: none; }

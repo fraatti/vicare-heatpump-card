@@ -750,3 +750,21 @@ describe("log p-h 1.17: touch and chip arithmetic", { concurrency: 2 }, () => {
     await page.close();
   });
 });
+
+describe("phone view: circuit name without a value", () => {
+  test("is not mirrored in the mirrored house", async () => {
+    const { page, errors } = await open("lang=fi", { width: 390, height: 900 });
+    const r = await page.evaluate(async () => {
+      const c = document.querySelector("vicare-heatpump-card");
+      c._roles.circ_supply = null; // no supply sensor for the circuit: the name is a bare text
+      c._build();
+      await new Promise((f) => setTimeout(f, 400));
+      const svg = c.shadowRoot.querySelector("#dsvg"), t = svg.querySelector("#floorg text.circlbl.c1");
+      return { view: svg.dataset.view, found: !!t, a: t?.getScreenCTM().a };
+    });
+    assert.equal(r.view, "narrow");
+    assert.ok(r.found && r.a > 0, JSON.stringify(r));
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
