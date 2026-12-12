@@ -3534,15 +3534,19 @@ class VicareHeatpumpCard extends HTMLElement {
     const fam = this._phFam(W);
     const pad = { l: 44, r: 20, t: 10, b: 34 };
     const hl = d.sat.map((r) => r[3]), hv = d.sat.map((r) => r[4]);
-    // The chart starts where a heat pump actually works: evaporation down to −20 °C (ground source) or −35 °C
-    // (air source) and liquid from 0 °C, widened if the cycle itself reaches further. Lower pressures and the
-    // cold liquid corner of the dome would only be empty space.
+    // The axes start just left of and below the cycle (liquid line, evaporating pressure), so the cycle fills the
+    // chart. A range is kept while the cycle still fits it with a sensible margin, so scrubbing does not make the
+    // axes jump at every small change.
     const thm = this._thermo;
-    const hLo = Math.min(thm.hLiq(0) - 15, isFinite(cy.h3) ? cy.h3 - 20 : Infinity);
-    const hMin = Math.floor(hLo / 25) * 25;
+    const ax = (this._phAx ??= {});
+    const hRef = isFinite(cy.h3) ? Math.min(cy.h3, cy.h4 ?? cy.h3) : thm.hLiq(0);
+    if (!(ax.hMin <= hRef - 10 && ax.hMin >= hRef - 60)) ax.hMin = Math.floor((hRef - 25) / 25) * 25;
+    const hMin = ax.hMin;
     const hMax = Math.ceil((Math.max(...hv) + 70) / 50) * 50;
-    const pLo = Math.min(thm.pDew(this._air ? -35 : -20), cy.p1 * 0.85);
-    const pMin = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].filter((v) => v <= pLo).pop() || 1;
+    const pNice = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20];
+    const pRef = isFinite(cy.p1) ? cy.p1 : thm.pDew(this._air ? -35 : -20);
+    if (!(ax.pMin <= pRef * 0.9 && ax.pMin >= pRef * 0.5)) ax.pMin = pNice.filter((v) => v <= pRef * 0.8).pop() || 1;
+    const pMin = ax.pMin;
     const pMax = Math.max(...d.sat.map((r) => r[1])) * 1.12;
     const X = (h) => pad.l + ((h - hMin) / (hMax - hMin)) * (W - pad.l - pad.r);
     const Y = (p) => H - pad.b - ((Math.log10(p) - Math.log10(pMin)) / (Math.log10(pMax) - Math.log10(pMin))) * (H - pad.t - pad.b);
