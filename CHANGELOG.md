@@ -11,6 +11,10 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 - Demo: `?refrigerant=` runs the same cycle with any of the eight refrigerants (pressures from its saturation table, hot gas from a 75 % efficient compression), and the tests check every refrigerant.
 - README: new screenshots (ground source with a borehole, air source in hot water mode, the enlarged log p-h diagram, the phone layout).
 
+### Fixed
+- Blends with a glide (R407C, R454C): point 4 after the expansion was given the bubble point temperature, 1.5–2.5 K too cold; it is now the temperature of the two-phase state (p1, h4).
+- Carnot COP and the expected COP used the mean condensing temperature but the dew point for evaporation, about 7–9 % too high for R407C and R454C; both sides now use the mean temperature (evaporation from point 4 to the dew point).
+
 ## 1.15.0 – 2026-12-12
 
 ### Added

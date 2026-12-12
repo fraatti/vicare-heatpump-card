@@ -3358,10 +3358,17 @@ class VicareHeatpumpCard extends HTMLElement {
     const Ts1 = isFinite(T1) ? T1 : th.tDew(p1);
     const s1 = th.sVap(p1, Ts1);
     const p2s = th.isentropicTo(p2, s1);
+    // Point 4 is already partly vapour after the expansion: its temperature is that of the two-phase state
+    // (p1, h4), which for a blend with a glide (R407C, R454C) lies above the bubble point.
+    const st4 = th.stateAt(p1, h3);
+    const T4 = isFinite(st4.T) ? st4.T : th.tBub(p1);
+    const t0 = th.tDew(p1);
     return {
       p1, p2, T1, T2, T3, h1, h2, h3, h4: h3,
-      t0: th.tDew(p1), tc: th.tDew(p2), tcB: th.tBub(p2), tcM: (th.tDew(p2) + th.tBub(p2)) / 2,
-      T4: th.tBub(p1), est: hs.est,
+      t0, tc: th.tDew(p2), tcB: th.tBub(p2), tcM: (th.tDew(p2) + th.tBub(p2)) / 2,
+      // mean evaporating temperature: the refrigerant boils from T4 up to the dew point
+      t0M: (T4 + t0) / 2,
+      T4, est: hs.est,
       s1, rho1: th.dVap(p1, Ts1), h2s: p2s ? p2s.h : NaN, T2s: p2s ? p2s.T : NaN,
     };
   }
@@ -3423,7 +3430,8 @@ class VicareHeatpumpCard extends HTMLElement {
     }
     if (!cy.est) {
       add("ratio", cy.p2 / cy.p1, "", "info", "", 2);
-      const carnot = (cy.tcM + 273.15) / (cy.tcM - cy.t0);
+      // mean temperatures on both sides (a blend condenses and boils over a glide)
+      const carnot = (cy.tcM + 273.15) / (cy.tcM - cy.t0M);
       add("carnot", carnot, "", "info", i.msg.carnot_info);
       add("expected", carnot * 0.5, "", "info", i.msg.expected_info);
       if ([cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1) add("cop_cycle", (cy.h2 - cy.h3) / (cy.h2 - cy.h1), "", "info", i.msg.cop_cycle_info);

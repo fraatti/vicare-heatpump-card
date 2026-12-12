@@ -588,3 +588,14 @@ describe("every refrigerant in the demo", { concurrency: 4 }, () => {
       await page.close();
     });
 });
+
+describe("blends with a glide", () => {
+  test("point 4 temperature from the two-phase state; Carnot with mean temperatures (R407C)", async () => {
+    const { page } = await open("cycle=30&refrigerant=R407C");
+    const r = await page.evaluate(() => { const c = document.querySelector("vicare-heatpump-card"), cy = c._cycle(null); return { T4: cy.T4, h4: cy.h4, p1: cy.p1, t0M: cy.t0M, t0: cy.t0 }; });
+    // CoolProp R407C at 4.5 bar, h 242.1 kJ/kg (IIR): T = -5.47 °C (the bubble point is -6.96 °C)
+    assert.ok(Math.abs(r.T4 + 5.47) < 0.15, JSON.stringify(r));
+    assert.ok(Math.abs(r.t0M - (r.T4 + r.t0) / 2) < 1e-9);
+    await page.close();
+  });
+});
