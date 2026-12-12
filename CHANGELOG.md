@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.13.1 – 2026-12-12
+
+### Fixed
+- Phone view: the name of the (first) heating circuit, e.g. *Floor heating*, no longer sits on the supply pipe that comes down at its left; it moves a little to the right.
+
 ## 1.13.0 – 2026-12-12
 
 ### Fixed

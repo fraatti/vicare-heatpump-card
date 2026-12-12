@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.13.0";
+const VHP_VERSION = "1.13.1";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -2080,8 +2080,8 @@ class VicareHeatpumpCard extends HTMLElement {
     }
     const cx = (left + (rad ? xs : xs)) / 2;
     out.push(this._roles?.circ_supply
-      ? `<g class="circlbl">${this._lbl(cx, 22, "circ_supply", name)}</g>`
-      : `<text x="${cx}" y="${R0 - 16}" text-anchor="middle" class="cap">${name}</text>`);
+      ? `<g class="circlbl c1">${this._lbl(cx, 22, "circ_supply", name)}</g>`
+      : `<text x="${cx}" y="${R0 - 16}" text-anchor="middle" class="cap circlbl c1">${name}</text>`);
     return { svg: out.join("\n"), w_heat, w_fret, left: left - 10 };
   }
 
@@ -2198,8 +2198,8 @@ class VicareHeatpumpCard extends HTMLElement {
     // circuit 1 is named above its loop, circuit 2 below its loop
     const [c1, c2] = C;
     out.push(this._roles?.circ_supply
-      ? `<g class="circlbl">${this._lbl(c1.cx, 22, "circ_supply", names[0])}</g>`
-      : `<text x="${c1.cx}" y="${c1.R0 - 16}" text-anchor="middle" class="cap">${names[0]}</text>`);
+      ? `<g class="circlbl c1">${this._lbl(c1.cx, 22, "circ_supply", names[0])}</g>`
+      : `<text x="${c1.cx}" y="${c1.R0 - 16}" text-anchor="middle" class="cap circlbl c1">${names[0]}</text>`);
     out.push(this._roles?.circ_supply_2
       ? `<g class="circlbl">${this._lbl(c2.cx, 238 + H, "circ_supply_2", names[1])}</g>`
       : `<text x="${c2.cx}" y="${c2.R1 + 22}" text-anchor="middle" class="cap">${names[1]}</text>`);
@@ -3528,6 +3528,9 @@ ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-t
 .diagram.narrow .val[data-role="sec_supply"] { transform: translate(4px, -12px); }
 svg.v-narrow #v_tc { transform: translateY(8px); }
 svg.v-narrow :is(#t_heat, #t_dhw) { font-size: calc(11px * var(--k, 1)); }
+/* mirrored phone view: the first circuit's name moves right, clear of the supply pipe that comes down at its left
+   (the house side is mirrored, so a negative x here is to the right on screen) */
+svg.v-narrow #floorg .circlbl.c1 { transform: translateX(-26px); }
 .diagram.narrow #v_heater { display: none; }
 .diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
 /* large text: the evaporator caption gives the brine return label room (the expansion valve caption is hidden) */
