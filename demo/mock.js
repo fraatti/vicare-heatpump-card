@@ -155,6 +155,23 @@
       disabled.push({ entity_id: id, platform: "vicare", translation_key: tk, device_id: dev, disabled_by: "integration" });
       delete entities[id]; delete states[id];
     }
+  // ?logbook=1: a logbook sensor as examples/vicare_logbook.py writes it (starts, stops, one unusual stop)
+  if (Q.get("logbook") === "1") {
+    const wall = (t) => new Date(t).toLocaleString("sv-SE", { timeZone: "Europe/Helsinki" }).replace(" ", "T");
+    const evs = [];
+    let prev = at(now - 48 * 3600000).compressor;
+    for (let t = now - 48 * 3600000; t <= now; t += 60000) {
+      const c = at(t).compressor;
+      if (c !== prev) {
+        if (c === "on") evs.push({ t: wall(t - 60000), k: "prep", r: "heating" }, { t: wall(t), k: "start", r: "heating" });
+        else evs.push({ t: wall(t), k: "stop", r: evs.length === 7 ? "Inverter_Under_voltage" : "hysteresis", c: "heating" });
+        prev = c;
+      }
+    }
+    evs.push({ t: wall(now - 5 * 3600000), k: "other", x: "Status message 99" });
+    evs.sort((x, y) => (x.t < y.t ? -1 : 1));
+    states["sensor.vicare_logbook"] = { entity_id: "sensor.vicare_logbook", state: String(evs.length), attributes: { events: evs, total: evs.length }, last_changed: new Date(now - 600000).toISOString(), last_updated: new Date(now - 600000).toISOString() };
+  }
   window.mockHass = {
     user: { is_admin: true },
     states, entities, devices: { [dev]: { id: dev, name: "CU401B G", config_entries: ["ce1"] }, dev2: { id: "dev2", name: "Outdoor unit", config_entries: ["ce1"] } },

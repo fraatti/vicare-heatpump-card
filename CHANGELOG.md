@@ -2,7 +2,19 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.13.0 – 2026-12-12
+
+### Fixed
+- Visual editor: options left out of the configuration showed as off or empty (e.g. *Show trends* off although the trend was shown). The editor now shows the defaults the card uses and writes only the options you change. When Home Assistant's form is not available, its own editor is used, where at least the switches and numbers show their defaults.
+- Subcooling no longer warns when the return water sets it: when the liquid line is within 3 K of the return water, the limit grows to tc minus the return water. A large difference between them gives a large subcooling on a correctly charged unit.
+- log p-h: the supply and source levels are labelled where they clear the cycle points and lines (inside the cycle first), the isotherm labels keep clear of the points, and every chart text has a halo so lines do not cover it. The ground source level reads *Brine out* (or *Brine in*) instead of *Source*.
+- Phone view: *Heating* and *Hot water* sit below the 3-way valve, left of the cylinder, instead of on top of the valve, and the *Supply* caption is shown.
+
+### Changed
+- With the log p-h panel open, the panel keeps its tallest height while you scrub or play back, so the trend buttons below it stay in place.
+- The diagram and the p-h panel are side by side only on very wide cards (1500 px); below that the panel opens under the diagram, which keeps its scale and readable text.
+- Logbook markers: starts (with preparation and valve) in an upper lane, stops and defrosts in a lower one, unusual entries in the middle on top. Markers closer than their width are merged; the tooltip lists all of them.
+- Ground source: the brine temperatures have their own trend panel and scale, so the brine ΔT is visible.
 
 ### Documentation
 - README: how to use the card with other heat pumps than Viessmann (roles to set, the minimum sensors, a YAML example and what works only with ViCare), in all four languages.

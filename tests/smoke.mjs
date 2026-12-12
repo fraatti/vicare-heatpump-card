@@ -365,3 +365,97 @@ describe("ground collector", { concurrency: 3 }, () => {
     });
   }
 });
+
+describe("visual editor", () => {
+  test("shows the defaults and writes only what the user changes", async () => {
+    const { page, errors } = await open("");
+    const r = await page.evaluate(async () => {
+      const Card = customElements.get("vicare-heatpump-card");
+      const none = await Card.getConfigElement(); // no ha-form yet: Home Assistant's own form is used
+      // a stand-in for Home Assistant's ha-form
+      customElements.define("ha-form", class extends HTMLElement {});
+      const ed = await Card.getConfigElement();
+      const out = [];
+      ed.addEventListener("config-changed", (e) => out.push(e.detail.config));
+      document.body.appendChild(ed);
+      ed.setConfig({ type: "custom:vicare-heatpump-card", refrigerant: "R410A", collector: "borehole", heater: "auto" });
+      ed.hass = document.querySelector("vicare-heatpump-card").hass || {};
+      const form = ed.querySelector("ha-form");
+      const data = { ...form.data };
+      // the user switches the trend off
+      form.dispatchEvent(new CustomEvent("value-changed", { detail: { value: { ...form.data, show_trend: false } } }));
+      const labels = form.schema.length;
+      return { none: none === undefined, data, out, labels, fallbackDefault: Card.getConfigForm().schema[4].schema[0].default };
+    });
+    assert.equal(r.none, true);
+    assert.equal(r.data.show_trend, true);
+    assert.equal(r.data.show_info, true);
+    assert.equal(r.data.language, "auto");
+    assert.equal(r.data.min_layout, "narrow");
+    assert.equal(r.data.source, "auto");
+    assert.equal(r.data.buffer, "auto");
+    assert.equal(r.data.heating_circuit, "floor");
+    assert.equal(r.data.collector, "borehole");
+    assert.equal(r.fallbackDefault, true);
+    assert.equal(r.out.length, 1);
+    assert.deepEqual(r.out[0], { type: "custom:vicare-heatpump-card", refrigerant: "R410A", collector: "borehole", heater: "auto", show_trend: false });
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
+
+describe("review fixes (1.13.0)", { concurrency: 3 }, () => {
+  test("subcooling set by the return water is not a warning", async () => {
+    const { page, errors } = await open("");
+    const r = await page.evaluate(() => {
+      const c = document.querySelector("vicare-heatpump-card");
+      delete c._roles.subcooling;
+      const ret = c._val("sec_return");
+      const base = { T1: 5, t0: 0, T2: 70, p1: 8, p2: 20, est: false };
+      const st = (T3, tcB) => c._assess({ ...base, T3, tcB, tc: tcB + 0.5, tcM: tcB + 0.3 }, "heating").find((x) => x.id === "subcooling").status;
+      return { byReturn: st(ret + 1, ret + 11.2), notByReturn: st(ret + 5, ret + 15.2), low: st(ret + 1, ret + 1.2) };
+    });
+    assert.equal(r.byReturn, "ok");
+    assert.equal(r.notByReturn, "warn");
+    assert.equal(r.low, "bad");
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("ground source trend has its own brine panel, air source none", async () => {
+    for (const [qs, n] of [["", 1], ["source=air", 0]]) {
+      const { page, errors } = await open(qs);
+      assert.equal(await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.querySelectorAll("#charts svg.brine").length), n, qs);
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  });
+  test("logbook markers: starts and stops in two lanes, close ones merged on a phone", async () => {
+    const { page, errors } = await open("logbook=1", { width: 390, height: 900 });
+    const r = await page.evaluate(() => {
+      const row = document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(".evrow");
+      const ys = [...row.querySelectorAll("g")].map((g) => g.getAttribute("transform").split(" ")[1].replace(")", ""));
+      return { lanes: [...new Set(ys)].sort(), merged: row.querySelectorAll("g[data-n]").length };
+    });
+    assert.deepEqual(r.lanes, ["10", "14", "6"]);
+    assert.ok(r.merged > 0);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("p-h level labels keep clear of the cycle points", async () => {
+    for (const w of [390, 900]) {
+      const { page, errors } = await open("lang=en", { width: w, height: 900 });
+      const bad = await page.evaluate(async () => {
+        const sr = document.querySelector("vicare-heatpump-card").shadowRoot;
+        sr.getElementById("phbtn").click();
+        await new Promise((r) => setTimeout(r, 300));
+        const svg = sr.querySelector(".phchart svg");
+        const pts = [...svg.querySelectorAll("circle.pt")].map((c) => c.getBoundingClientRect());
+        const ov = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        return [...svg.querySelectorAll(".lvll")].filter((t) => pts.some((p) => ov(t.getBoundingClientRect(), p))).map((t) => t.textContent);
+      });
+      assert.deepEqual(bad, [], `width ${w}`);
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  });
+});
