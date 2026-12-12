@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Documentation
+- README: how to use the card with other heat pumps than Viessmann (roles to set, the minimum sensors, a YAML example and what works only with ViCare), in all four languages.
+
 ## 1.12.0 – 2026-12-12
 
 ### Changed

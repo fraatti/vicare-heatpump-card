@@ -60,6 +60,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `extra_devices` | – | More ViCare devices whose sensors are used, e.g. the outdoor unit of a split system. Other heat pump devices of the same ViCare account are used automatically for sensors the main device lacks |
 | `title` | "Heat pump" | Card title |
 | `refrigerant` | `R410A` | Used for tc, t0 and the log p-h diagram; check the rating plate |
+| `pressure_type` | `absolute` | How the pressure sensors read: `absolute` (bar a, as ViCare reports) or `gauge` (bar g, above atmospheric pressure; most pressure transmitters of other makes). Wrong choice shifts tc and t0 by about 1 K |
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
 | `collector` | `auto` | Ground source collector drawn right of the evaporator: `auto` (a neutral brine loop; ViCare does not report the collector type), `borehole` (a borehole with a U-tube below the ground line) or `horizontal` (a horizontal loop meandering in the ground; the brine labels read *from / to ground*). No effect for air source units. |
@@ -81,6 +82,48 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 Roles: `hot_gas_t`, `hot_gas_p`, `suction_t`, `suction_p`, `liquid_t`, `subcooling`, `superheat`, `eev`, `compressor`, `comp_speed`, `phase`, `starts`, `sec_supply`, `sec_return`, `circ_pump`, `circ_pump_speed`, `dhw_charging`, `dhw_top`, `dhw_circ`, `buffer_t`, `circ_supply`, `mixer`, `circ_supply_2`, `circ_pump_2`, `circ_pump_speed_2`, `mixer_2`, `heater`, `pri_supply`, `pri_return`, `pri_pump`, `fan`, `outside`, `power`, `cop_heating`, `cop_dhw`, `cop_total`. `comp_speed` is found automatically on inverter units (`compressor_modulation`); your own sensor may give rps instead. `circ_supply_2` and `circ_pump_2` are the second heating circuit's supply temperature and circulation pump (the second ViCare entity of the same kind, e.g. `sensor.…_supply_temperature_2`). `circ_pump_speed`, `circ_pump_speed_2`, `mixer`, `mixer_2`, `heater`, `fan` (fan speed %), `eev` (expansion valve opening %) and `power` (input power of the unit from your own meter, W or kW; shown in the header, hidden when not set) are not provided by the ViCare integration; point them to your own sensors if you have them. Each heating circuit is coloured by its own supply temperature; a circuit without a supply sensor is drawn in the colour of the water it takes (buffer top or heat pump supply).
 
 **Sensors from other sources** (Optolink, open3e, ESPHome, Modbus): on/off roles (`compressor`, `circ_pump`, `circ_pump_2`, `dhw_circ`, `dhw_charging`) accept `on`/`off`, `1`/`0`, `true`/`false`, `open`/`closed` or a number (non-zero is on). `dhw_charging` (the diverter valve) may also be a position: `Warmwasser`, `WW`, `DHW`, `domesticHotWater` or `hot water` means hot water, anything else heating. Pressures in kPa, hPa, mbar, MPa, Pa or psi are converted to bar from the sensor's unit. A pressure above the refrigerant's critical pressure is a wrong scale (e.g. 0.1 bar steps reported as bar): the card says so and does not use it.
+
+### Other heat pumps (without ViCare)
+
+The card is made for Viessmann heat pumps, but it can draw any ground or air source heat pump whose sensors are in Home Assistant (for example through myUplink, Modbus, ESPHome, Optolink or your own logger). Nothing is found automatically: set each role yourself.
+
+1. Install and add the card as above.
+2. Set the unit's `refrigerant`, `source` (`ground` or `air`), `pressure_type` (`absolute` or `gauge`; most transmitters read gauge, bar g) and the heat distribution (`heating_circuit`, `buffer`, `mixer`, `heating_circuit_2`, `collector`).
+3. In the visual editor under *Sensors*, or with `entities:` in YAML, pick an entity for each role your unit provides.
+
+| Needed for | Roles |
+|---|---|
+| The diagram | `compressor`, `sec_supply`, `sec_return`, and `pri_supply` + `pri_return` (ground source) or `outside` (air source) |
+| Refrigerant circuit temperatures | `hot_gas_t`, `suction_t`, `liquid_t` |
+| log p-h, superheat, subcooling, the health check and the pressure sensor check | `suction_p` (low pressure) and `hot_gas_p` (high pressure) |
+| Hot water runs | `dhw_charging` (diverter valve position or hot water charging state), `dhw_top` |
+| Optional | `comp_speed`, `eev`, `pri_pump`, `circ_pump`, `power`, `starts`, `buffer_t`, `circ_supply`, `heater`, `cop_heating`, … |
+
+Without `hot_gas_p` the condensing temperature is estimated from the liquid line and the supply water and marked with ≈; without `suction_p` the evaporating temperature, superheat and the log p-h diagram are left out. If tc and t0 look about 1 K off, switch `pressure_type`.
+
+```yaml
+type: custom:vicare-heatpump-card
+refrigerant: R407C
+source: ground
+collector: borehole
+pressure_type: gauge
+entities:
+  compressor: binary_sensor.hp_compressor
+  sec_supply: sensor.hp_supply_temperature
+  sec_return: sensor.hp_return_temperature
+  pri_supply: sensor.hp_brine_in
+  pri_return: sensor.hp_brine_out
+  hot_gas_t: sensor.hp_discharge_temperature
+  suction_t: sensor.hp_suction_temperature
+  liquid_t: sensor.hp_liquid_line_temperature
+  suction_p: sensor.hp_low_pressure
+  hot_gas_p: sensor.hp_high_pressure
+  dhw_charging: sensor.hp_diverter_valve
+  dhw_top: sensor.hp_hot_water_temperature
+  outside: sensor.outdoor_temperature
+```
+
+Only with ViCare: automatic detection and the list of disabled sensors; the operating phases (preparing, pause, defrost, cooling), which come from ViCare's compressor phase; and the logbook script. A `phase` sensor of your own works if it reports the same values (`preparing`, `heating`, `pause`, `cooling`, `preparing-defrost`, `defrost`, `passive-defrost`, `off`); without it the card follows the compressor alone, so an air source unit shows no defrost.
 
 Most refrigerant circuit sensors of the ViCare integration are **disabled by default**. The card lists them under the diagram; an administrator can enable them there with *Enable* (Home Assistant reloads the integration about 30 seconds later). Or open the device page, choose *+ N entities not shown* and enable them there. Sensors the device does not have are listed separately.
 
@@ -141,6 +184,15 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 
 **Muut lähteet (Optolink, open3e, ESPHome).** Päällä/pois-roolit (kompressori, pumput, käyttövesilataus) hyväksyvät myös arvot `1`/`0`, `true`/`false` ja `open`/`closed`. Käyttövesilataukseksi (vaihtoventtiili) käy myös asento, esimerkiksi `Warmwasser` tai `domesticHotWater`; muu arvo tarkoittaa lämmitystä. Paineet muunnetaan bareiksi sensorin yksiköstä (kPa, MPa, psi …). Jos paine on yli kylmäaineen kriittisen paineen, mittakaava on väärä (esim. 0,1 barin askelin), jolloin kortti kertoo siitä eikä käytä arvoa.
 
+**Muut lämpöpumppumerkit (ilman ViCarea).** Kortti on tehty Viessmannille, mutta sillä voi piirtää minkä tahansa maa- tai ilmalämpöpumpun, jonka anturit ovat Home Assistantissa (esim. myUplink, Modbus, ESPHome, Optolink tai oma loggeri). Mitään ei tunnisteta automaattisesti:
+1. Asenna ja lisää kortti kuten yllä.
+2. Valitse asetuksista kylmäaine, lähde (maa/ilma), paineiden tyyppi (absoluuttinen tai ylipaine; useimmat paineanturit näyttävät ylipainetta, bar g) sekä lämmönjako ja keruu.
+3. Valitse osiossa *Anturit* (tai YAMLissa `entities:`) entiteetti jokaiselle kohdalle, jonka pumppu antaa.
+
+Vähintään tarvitaan kompressori päällä/pois, menovesi ja paluuvesi sekä liuos sisään ja ulos (maalämpö) tai ulkolämpötila (ilmalämpö). Kylmäainepiiriin tarvitaan kuumakaasu, imukaasu ja nestelinja. Log p-h -piirros, tulistus, alijäähdytys, arvio ja paineanturin tarkistus vaativat lisäksi matala- ja korkeapaineen. Käyttövesijaksot tunnistetaan vaihtoventtiilin tai käyttövesilatauksen tilasta. Ilman korkeapainetta lauhtumislämpötila arvioidaan (≈), ilman matalapainetta tulistus ja log p-h jäävät pois. Jos tc ja t0 näyttävät noin 1 K väärää, vaihda paineiden tyyppi. YAML-esimerkki on englanninkielisessä osiossa.
+
+Vain ViCarella toimivat anturien automaattinen tunnistus, käytöstä poistettujen anturien lista, käyntivaiheet (esivalmistelu, tauko, sulatus, jäähdytys) ja tapahtumaloki. Oma vaiheanturi toimii, jos se antaa samat arvot (`preparing`, `heating`, `pause`, `cooling`, `preparing-defrost`, `defrost`, `passive-defrost`, `off`); muuten kortti seuraa pelkkää kompressoria, eikä ilmalämpöpumpun sulatus näy.
+
 **Lisäosat** (`examples/`): tc/t0-anturit, viikkotilastot, tapahtumaloki ja valmis kojelauta. Tapahtumaloki toimii Vitotronic 200 (WO1C) -koneissa (300-G, 333-G, vanhemmat 200-S/222-S) laitteen omasta lokista; uudemmissa (250-A, 252-A, 200-A, 151-A) skripti kirjaa laitteen tila-, info-, huolto- ja vikaviestit (esim. S.125 lämmitys, S.128 sulatus) niiden ilmestyessä. Kopioi `vicare_codes.json` skriptin viereen, niin noin 1 850 koodille tulee selitys (yleisimmät suomeksi, muut englanniksi). Entiteetti-ID:t ovat Vitocal 333-G:n; vaihda ne omaan laitteeseen sopiviksi.
 
 Split-mallin sisä- ja ulkoyksikkö näkyvät ViCaressa kahtena laitteena; kortti yhdistää niiden anturit itse, tai ulkoyksikön voi valita asetuksesta *Muut laitteet*.
@@ -166,6 +218,8 @@ Kortet visar Viessmann-värmepumpens köldmediekrets på samma sätt som aggrega
 
 Bedömningens gränser är allmänna riktvärden för berg- och luftvärmepumpar, inte tillverkarens värden, och ersätter inte service.
 
+**Andra värmepumpar (utan ViCare).** Kortet kan rita vilken berg- eller luft/vattenvärmepump som helst vars givare finns i Home Assistant (t.ex. myUplink, Modbus, ESPHome). Inget hittas automatiskt: välj köldmedium, källa och trycktyp, och välj en entitet för varje roll under *Givare* (eller `entities:` i YAML). Minst behövs kompressor, framledning, retur och köldbärare in/ut (eller utetemperatur), samt hetgas, suggas och vätskeledning; log p-h, överhettning, underkylning och bedömningen kräver även låg- och högtryck. Exempel i YAML finns i det engelska avsnittet. Driftfaserna (t.ex. avfrostning) och loggboken fungerar bara med ViCare.
+
 ## Deutsch
 
 Die Karte zeigt den Kältekreis einer Viessmann-Wärmepumpe so wie das Servicedisplay des Geräts. Dazu kommen Fußbodenheizung oder Heizkörper, Warmwasserspeicher und Solekreis (oder Außeneinheit), Trends, Wiedergabe des Verlaufs und ein log p-h-Diagramm mit einer orientierenden Bewertung des Betriebs. Die Karte nutzt die Daten der integrierten ViCare-Integration und findet die Sensoren selbst. Die Sprache folgt der Spracheinstellung von Home Assistant.
@@ -184,6 +238,8 @@ Die Karte zeigt den Kältekreis einer Viessmann-Wärmepumpe so wie das Servicedi
 **Drucksensorfehler.** Ein driftender Drucktransmitter liefert plausibel wirkende, aber falsche Werte und meist keinen Störungscode. Die Karte warnt, wenn Hoch- oder Niederdruck im eingeschwungenen Betrieb physikalisch unmöglich ist, nennt den verdächtigen Sensor und lässt die davon abhängigen Prüfungen weg.
 
 Die Grenzwerte der Bewertung sind allgemeine Richtwerte für Sole/Wasser- und Luft/Wasser-Wärmepumpen, keine Herstellerwerte, und ersetzen keine Wartung.
+
+**Andere Wärmepumpen (ohne ViCare).** Die Karte kann jede Sole- oder Luft/Wasser-Wärmepumpe darstellen, deren Sensoren in Home Assistant vorhanden sind (z. B. myUplink, Modbus, ESPHome). Nichts wird automatisch erkannt: Kältemittel, Quelle und Druckangabe wählen und unter *Sensoren* (oder `entities:` in YAML) jeder Rolle eine Entität zuweisen. Mindestens nötig sind Verdichter, Vorlauf, Rücklauf und Sole ein/aus (bzw. Außentemperatur) sowie Heißgas, Sauggas und Flüssigkeitsleitung; log p-h, Überhitzung, Unterkühlung und die Bewertung brauchen zusätzlich Nieder- und Hochdruck. Ein YAML-Beispiel steht im englischen Abschnitt. Betriebsphasen (z. B. Abtauen) und das Logbuch gibt es nur mit ViCare.
 
 ## License
 
