@@ -12,6 +12,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 - The card's own tooltip replaces the browser's everywhere (buttons, chips, assessment rows, diagram and chart elements): styled like the card, shown quickly on mouse hover and kept inside the card; never on touch, where the explanations open below their row.
 
 ### Fixed
+- The tooltip no longer flickers while the mouse rests on an assessment row: the card redraws the rows when Home Assistant sends new values, and the tip was hidden and shown again each time.
 - Numbers follow the card's language when it is set on the card (`language: fi` gives 34,7, not 34.7 with an English profile).
 - Finnish: clearer explanation of the supply and source level lines in the chart.
 - log p-h: the isotherms are tabulated every 10 K with their real liquid part (CoolProp), so in the enlarged chart every isotherm can be picked and they all lean as they should (the extra ones were drawn as straight verticals). A picked line's highlight reaches the chart's edges (it stopped at the last tabulated point inside).

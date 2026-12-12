@@ -834,4 +834,37 @@ describe("explanations and tooltips", { concurrency: 2 }, () => {
     assert.match(tip, /^Tiheys/);
     await page.close();
   });
+  test("the tooltip stays steady while the card redraws under the mouse", async () => {
+    const { page, errors } = await open("cycle=30&lang=fi");
+    const c = await page.evaluate(async () => {
+      const sr = document.querySelector("vicare-heatpump-card").shadowRoot;
+      sr.getElementById("phbtn").click();
+      await new Promise((f) => setTimeout(f, 300));
+      const el = sr.querySelector('li.cl[data-ic="evap_approach"]') || sr.querySelector("li.cl[data-ic]");
+      el.scrollIntoView({ block: "center" });
+      const r = el.getBoundingClientRect();
+      return { x: r.x + 40, y: r.y + r.height / 2 };
+    });
+    await page.mouse.move(c.x, c.y - 60);
+    await page.mouse.move(c.x, c.y, { steps: 4 });
+    await page.waitForTimeout(500);
+    // redraw as a Home Assistant update does, with a small mouse move after each, and sample the tip in between
+    const seen = [];
+    for (let k = 0; k < 6; k++) {
+      await page.evaluate(() => document.querySelector("vicare-heatpump-card")._renderPH());
+      await page.mouse.move(c.x + (k % 2), c.y);
+      for (let j = 0; j < 4; j++) {
+        seen.push(await page.evaluate(() => !!document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(".vhptip.show")));
+        await page.waitForTimeout(40);
+      }
+    }
+    assert.ok(seen.every(Boolean), "tooltip hidden during redraws: " + seen.map(Number).join(""));
+    // leaving the redrawn row still hides it
+    await page.mouse.move(c.x, c.y + 400, { steps: 4 });
+    await page.waitForTimeout(100);
+    const after = await page.evaluate(() => !!document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(".vhptip.show"));
+    assert.equal(after, false);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
 });

@@ -1412,10 +1412,14 @@ class VicareHeatpumpCard extends HTMLElement {
     if (this._tipOn) return;
     this._tipOn = true;
     const root = this.shadowRoot;
-    let timer = null, cur = null;
+    // cur: the element under the mouse that has a tip; txt: its text; shown: the tip is visible
+    let timer = null, cur = null, txt = "", shown = false;
     const hide = () => {
       clearTimeout(timer);
+      timer = null;
       cur = null;
+      txt = "";
+      shown = false;
       root.querySelector(".vhptip")?.classList.remove("show");
     };
     const tipOf = (el) => {
@@ -1424,35 +1428,56 @@ class VicareHeatpumpCard extends HTMLElement {
       if (t) { el.dataset.tip = t.textContent; t.remove(); }
       return el.dataset.tip || "";
     };
+    const place = () => {
+      const card = root.querySelector("ha-card");
+      if (!card || !cur?.isConnected) return false;
+      let tip = card.querySelector(":scope > .vhptip");
+      if (!tip) { tip = document.createElement("div"); tip.className = "vhptip"; tip.setAttribute("role", "tooltip"); card.appendChild(tip); }
+      if (tip.textContent !== txt) tip.textContent = txt;
+      const c = card.getBoundingClientRect(), r = cur.getBoundingClientRect();
+      if (!shown) { tip.style.left = "0px"; tip.style.top = "0px"; }
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const x = Math.max(8, Math.min(c.width - w - 8, r.left - c.left + r.width / 2 - w / 2));
+      let y = r.top - c.top - h - 6;
+      if (y < 4) y = r.bottom - c.top + 6;
+      tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+      tip.classList.add("show");
+      shown = true;
+      return true;
+    };
+    const same = (a, b) => a === b || (!!a.dataset.ic && a.dataset.ic === b.dataset.ic);
     root.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse") return;
       const el = e.composedPath().find((n) => n instanceof Element && (n.dataset?.tip !== undefined || [...n.children].some((c) => c.tagName?.toLowerCase() === "title")));
       if (!el || el === cur) return;
+      const t = tipOf(el);
+      // The card redraws its parts when Home Assistant sends new values, so the mouse is suddenly over a new copy of
+      // the same element: keep the tip (or its pending timer) instead of hiding it and showing it again (a flicker).
+      if (cur && !cur.isConnected && t.trim() && !el.classList.contains("on") && (t === txt || same(cur, el))) {
+        cur = el;
+        txt = t;
+        if (shown) place();
+        return;
+      }
       hide();
-      const txt = tipOf(el);
-      if (!txt.trim() || el.classList.contains("on")) return; // an open explanation already shows it
+      if (!t.trim() || el.classList.contains("on")) return; // an open explanation already shows it
       cur = el;
-      timer = setTimeout(() => {
-        const card = root.querySelector("ha-card");
-        if (!card || !el.isConnected) return;
-        let tip = card.querySelector(":scope > .vhptip");
-        if (!tip) { tip = document.createElement("div"); tip.className = "vhptip"; tip.setAttribute("role", "tooltip"); card.appendChild(tip); }
-        tip.textContent = txt;
-        const c = card.getBoundingClientRect(), r = el.getBoundingClientRect();
-        tip.style.left = "0px"; tip.style.top = "0px";
-        const w = tip.offsetWidth, h = tip.offsetHeight;
-        const x = Math.max(8, Math.min(c.width - w - 8, r.left - c.left + r.width / 2 - w / 2));
-        let y = r.top - c.top - h - 6;
-        if (y < 4) y = r.bottom - c.top + 6;
-        tip.style.left = `${x}px`; tip.style.top = `${y}px`;
-        tip.classList.add("show");
-      }, 300);
+      txt = t;
+      timer = setTimeout(() => { timer = null; if (!place()) hide(); }, 300);
     });
     root.addEventListener("pointerout", (e) => {
-      if (cur && !cur.contains(e.relatedTarget)) hide();
+      if (!cur) return;
+      if (!cur.isConnected) {
+        // redrawn while the mouse stayed on it: the mouse now leaves the new copy
+        const left = e.composedPath().find((n) => n instanceof Element && n.dataset?.tip !== undefined);
+        if (!left || !(same(cur, left) || left.dataset.tip === txt)) return;
+        cur = left;
+      }
+      if (!cur.contains(e.relatedTarget)) hide();
     });
     root.addEventListener("pointerdown", hide);
-    window.addEventListener("scroll", hide, { passive: true, capture: true });
+    // scrolling moves the element under the tip: follow it, or hide when it is gone
+    window.addEventListener("scroll", () => { if (shown && !place()) hide(); else if (!shown && timer && !cur?.isConnected) hide(); }, { passive: true, capture: true });
   }
 
   connectedCallback() {
