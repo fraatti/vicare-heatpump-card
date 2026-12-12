@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.11.0";
+const VHP_VERSION = "1.11.1";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -933,8 +933,8 @@ const VHP_WATER_SCALE = [[18, 45, 105, 210], [25, 70, 145, 235], [28, 150, 120, 
 const VHP_GROUND_HATCH = `<path d="M640 72 H748" class="cgl"/>${Array.from({ length: 13 }, (_, k) => `<path d="M${646 + k * 8} 72 l-5 7" class="cgh"/>`).join("")}`;
 const VHP_COLLECTOR = {
   borehole: {
-    d: "M614 220 H646 q8 0 8 -8 V136 q0 -8 8 -8 H692 q8 0 8 8 V214 a10 10 0 0 0 20 0 V108 q0 -8 -8 -8 H616",
-    deco: `${VHP_GROUND_HATCH}<rect x="684" y="72" width="52" height="160" rx="8" class="csoil"/>`,
+    d: "M614 220 H646 q8 0 8 -8 V124 q0 -8 8 -8 H696 q8 0 8 8 V216 a6 6 0 0 0 12 0 V108 q0 -8 -8 -8 H616",
+    deco: `${VHP_GROUND_HATCH}<rect x="688" y="72" width="44" height="160" rx="8" class="csoil"/>`,
     cap: [745, 252],
   },
   horizontal: {

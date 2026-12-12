@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.11.1 – 2026-12-12
+
+### Changed
+- Borehole: the two brine pipes and the legs of the U-tube are drawn closer together, and the borehole is narrower.
+
 ## 1.11.0 – 2026-12-11
 
 ### Added
