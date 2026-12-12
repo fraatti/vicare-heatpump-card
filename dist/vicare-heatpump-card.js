@@ -158,8 +158,8 @@ const VHP_I18N = {
       brine_dt_low: "Pieni keruupiirin ΔT: tarkista anturit ja virtaus.",
       water_dt_high: "Suuri lämmityspiirin ΔT: lämmityspuolen virtaus voi olla pieni.",
       water_dt_low: "Pieni lämmityspiirin ΔT.",
-      carnot_info: "Teoreettinen yläraja lauhtumis- ja höyrystymislämpötiloista.",
-      expected_info: "Hyvä lämpöpumppu saavuttaa tyypillisesti 45–55 % Carnot-COP:sta.",
+      carnot_info: "Teoreettinen yläraja menoveden ja lämmönlähteen (liuos sisään tai ulkoilma) lämpötilojen välillä.", carnot_info_ref: "Teoreettinen yläraja lauhtumis- ja höyrystymislämpötiloista (menoveden tai lähteen lämpötilaa ei ole).",
+      expected_info: "Carnot-COP × 0,5: mitatut lämpöpumput yltävät tyypillisesti 40–60 %:iin, keskimäärin noin puoleen, menoveden ja lähteen lämpötiloista lasketusta Carnot-COP:sta. Koko laitteen sähköinen COP, kompressorin, moottorin ja invertterin häviöt mukana.", expected_info_ref: "Carnot-COP × 0,6: kylmäaineen lämpötiloista laskettu Carnot-COP on lämmönsiirtimien lämpötilaerojen verran pienempi, joten laite yltää siitä suurempaan osuuteen.",
       eta_is_low: "Pieni isentrooppinen hyötysuhde: kompressori voi olla kulunut tai sen venttiilit vuotavat, tai kuumakaasuanturi näyttää liikaa.",
       eta_is_high: "Yli 100 %:n hyötysuhde ei ole mahdollinen: kuumakaasuanturi näyttää todennäköisesti liian vähän (kiinnitys tai eristys) tai imukaasuanturi liikaa.",
       eta_is_info: "(h2s − h1) / (h2 − h1): ihanteellisen puristuksen työ jaettuna mitatulla. Mitattu kuumakaasu sisältää kompressorin kuoren lämpöhäviön, joten arvo on todellista hieman suurempi.",
@@ -367,8 +367,8 @@ const VHP_I18N = {
       brine_dt_low: "Low brine ΔT: check sensors and flow.",
       water_dt_high: "High heating water ΔT: water flow may be low.",
       water_dt_low: "Low heating water ΔT.",
-      carnot_info: "Theoretical maximum from condensing and evaporating temperatures.",
-      expected_info: "A good heat pump typically reaches 45–55 % of the Carnot COP.",
+      carnot_info: "Theoretical maximum between the supply water and the heat source (brine in or outdoor air).", carnot_info_ref: "Theoretical maximum from the condensing and evaporating temperatures (no supply or source temperature).",
+      expected_info: "Carnot COP × 0.5: measured heat pumps typically reach 40–60 %, about half on average, of the Carnot COP between supply water and source. The whole unit's electric COP, with compressor, motor and inverter losses.", expected_info_ref: "Carnot COP × 0.6: from the refrigerant temperatures the Carnot COP is lower by the heat exchangers' temperature differences, so the unit reaches a larger share of it.",
       eta_is_low: "Low isentropic efficiency: the compressor may be worn or its valves leak, or the hot gas sensor reads high.",
       eta_is_high: "An efficiency above 100 % is not possible: the hot gas sensor probably reads low (mounting or insulation) or the suction gas sensor reads high.",
       eta_is_info: "(h2s − h1) / (h2 − h1): the work of ideal compression divided by the measured one. The measured hot gas includes the heat lost from the compressor shell, so the value is a little higher than the real one.",
@@ -579,8 +579,8 @@ const VHP_I18N_SV = {
       brine_dt_low: "Låg ΔT på köldbäraren: kontrollera givare och flöde.",
       water_dt_high: "Hög ΔT på värmebäraren: flödet i värmekretsen kan vara lågt.",
       water_dt_low: "Låg ΔT på värmebäraren.",
-      carnot_info: "Teoretiskt maximum utifrån kondenserings- och förångningstemperaturen.",
-      expected_info: "En bra värmepump når typiskt 45–55 % av Carnot-COP.",
+      carnot_info: "Teoretiskt maximum mellan framledningsvattnet och värmekällan (köldbärare in eller uteluft).", carnot_info_ref: "Teoretiskt maximum utifrån kondenserings- och förångningstemperaturen (ingen framlednings- eller källtemperatur).",
+      expected_info: "Carnot-COP × 0,5: uppmätta värmepumpar når typiskt 40–60 %, i snitt ungefär hälften, av Carnot-COP mellan framledning och källa. Hela aggregatets elektriska COP, med kompressor-, motor- och växelriktarförluster.", expected_info_ref: "Carnot-COP × 0,6: från köldmediets temperaturer blir Carnot-COP lägre med värmeväxlarnas temperaturskillnader, så aggregatet når en större andel av den.",
       eta_is_low: "Låg isentropisk verkningsgrad: kompressorn kan vara sliten eller dess ventiler läcka, eller hetgasgivaren visar för högt.",
       eta_is_high: "En verkningsgrad över 100 % är inte möjlig: hetgasgivaren visar troligen för lågt (montering eller isolering) eller suggasgivaren för högt.",
       eta_is_info: "(h2s − h1) / (h2 − h1): den ideala kompressionens arbete delat med det uppmätta. Den uppmätta hetgasen innehåller värmeförlusten från kompressorns hölje, så värdet är något högre än det verkliga.",
@@ -788,8 +788,8 @@ const VHP_I18N_DE = {
       brine_dt_low: "Geringes Sole-ΔT: Sensoren und Durchfluss prüfen.",
       water_dt_high: "Hohes Heizwasser-ΔT: Heizwasserdurchfluss möglicherweise zu gering.",
       water_dt_low: "Geringes Heizwasser-ΔT.",
-      carnot_info: "Theoretisches Maximum aus Kondensations- und Verdampfungstemperatur.",
-      expected_info: "Eine gute Wärmepumpe erreicht typischerweise 45–55 % des Carnot-COP.",
+      carnot_info: "Theoretisches Maximum zwischen Vorlaufwasser und Wärmequelle (Sole ein oder Außenluft).", carnot_info_ref: "Theoretisches Maximum aus Kondensations- und Verdampfungstemperatur (keine Vorlauf- oder Quellentemperatur).",
+      expected_info: "Carnot-COP × 0,5: gemessene Wärmepumpen erreichen typisch 40–60 %, im Mittel etwa die Hälfte, des Carnot-COP zwischen Vorlauf und Quelle. Elektrischer COP des ganzen Geräts, mit Verdichter-, Motor- und Umrichterverlusten.", expected_info_ref: "Carnot-COP × 0,6: aus den Kältemitteltemperaturen ist der Carnot-COP um die Temperaturdifferenzen der Wärmeübertrager kleiner, das Gerät erreicht daher einen größeren Anteil davon.",
       eta_is_low: "Niedriger isentroper Wirkungsgrad: der Verdichter kann verschlissen sein oder seine Ventile undicht, oder der Heißgasfühler zeigt zu hoch.",
       eta_is_high: "Ein Wirkungsgrad über 100 % ist nicht möglich: der Heißgasfühler zeigt vermutlich zu niedrig (Montage oder Isolierung) oder der Sauggasfühler zu hoch.",
       eta_is_info: "(h2s − h1) / (h2 − h1): Arbeit der idealen Verdichtung geteilt durch die gemessene. Das gemessene Heißgas enthält den Wärmeverlust des Verdichtergehäuses, daher ist der Wert etwas höher als der reale.",
@@ -3455,10 +3455,20 @@ class VicareHeatpumpCard extends HTMLElement {
     }
     if (!cy.est) {
       add("ratio", cy.p2 / cy.p1, "", "info", "", 2);
-      // mean temperatures on both sides (a blend condenses and boils over a glide)
-      const carnot = (cy.tcM + 273.15) / (cy.tcM - cy.t0M);
-      add("carnot", carnot, "", "info", i.msg.carnot_info);
-      add("expected", carnot * 0.5, "", "info", i.msg.expected_info);
+      // Carnot COP and the expected COP of the whole unit. Measured heat pumps reach about 40-60 %, typically ~50 %,
+      // of the Carnot COP between the heat source inlet and the heat sink outlet (supply water); e.g. 47-50 % for
+      // R290 brine/water modules (Preisinger et al., Energies 2025), 40-60 % (Dott et al. 2018, Aalborg University
+      // overview), 45-55 % for air source units (OpenEnergyMonitor). With the refrigerant's condensing and
+      // evaporating temperatures the Carnot COP is lower by the heat exchangers' temperature differences, so the
+      // same unit reaches a larger share of it: 0.6 there (0.5 / 0.6 is about the ratio of the two Carnot COPs at
+      // 2-5 K approaches and a 30-50 K lift). Mean temperatures for a blend with a glide.
+      const tSnk = this._val("sec_supply", t);
+      let tSrc = this._val("pri_supply", t);
+      if (!isFinite(tSrc) && this._air) tSrc = this._val("outside", t);
+      const fluid = isFinite(tSnk) && isFinite(tSrc) && tSnk - tSrc > 5 && !(this._air && mode === "defrost");
+      const carnot = fluid ? (tSnk + 273.15) / (tSnk - tSrc) : (cy.tcM + 273.15) / (cy.tcM - cy.t0M);
+      add("carnot", carnot, "", "info", fluid ? i.msg.carnot_info : i.msg.carnot_info_ref);
+      add("expected", carnot * (fluid ? 0.5 : 0.6), "", "info", fluid ? i.msg.expected_info : i.msg.expected_info_ref);
       if ([cy.h1, cy.h2, cy.h3].every(isFinite) && cy.h2 > cy.h1) add("cop_cycle", (cy.h2 - cy.h3) / (cy.h2 - cy.h1), "", "info", i.msg.cop_cycle_info);
       // isentropic efficiency of the compressor from the measured hot gas (typically 55-80 % this way)
       if (isFinite(cy.h2s) && cy.h2 > cy.h1) {
