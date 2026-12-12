@@ -3,7 +3,11 @@
 R454C) and add them to VHP_REFRIGERANTS in dist/vicare-heatpump-card.js.
 
 Needs CoolProp (pip install CoolProp). The blends are mixed from their components by mass. Saturation comes from
-CoolProp's phase envelope (bubble and dew lines), the vapour from gas-phase (p, T) flashes. Enthalpy and entropy are
+(Q, T) flashes, with CoolProp's phase envelope (bubble and dew lines) as the fallback where a flash fails; the vapour
+from gas-phase (p, T) flashes. The sat rows run like those of the other refrigerants (tools/make_sat.py: 2 K steps,
+then a few rows up to Tc - 1 K). Rows up to LEGACY_TOP keep the original method; the rows above it, close to the
+critical point where plain flashes fail and the fallback breaks down, come from (Q, T) flashes started from the
+phase envelope (sat_exact). Enthalpy and entropy are
 shifted to the IIR reference (h = 200 kJ/kg, s = 1 kJ/(kg K) for saturated liquid at 0 C), like the other tables.
 The entry has the same keys as the others: tc, crit, sat, sh, tg, vap, iso, svap, dvap, ise, isd.
 Run from the repository root: python3 tools/make_mixtures.py
@@ -15,10 +19,13 @@ import sys
 
 import numpy as np
 import CoolProp
-from CoolProp.CoolProp import AbstractState
+from CoolProp.CoolProp import AbstractState, PyGuessesStructure
+
+from make_sat import check, sat_temps
 
 PATH = "dist/vicare-heatpump-card.js"
 K = 273.15
+LEGACY_TOP = 74  # the sat rows up to here (the original table) keep sat_point; those above come from sat_exact
 
 BLENDS = {
     "R452B": (["R32", "R125", "R1234yf"], [0.67, 0.07, 0.26]),
@@ -88,6 +95,33 @@ def build(name, comps, mf):
             a.update(CoolProp.PT_INPUTS, pp * 1e5, t + K + (0.01 if q else -0.01))
             return pp, a.hmass() / 1000, a.smass() / 1000, a.rhomass()
 
+    z = list(AS.get_mole_fractions())
+    X, rl, rv = np.array(PE.x), np.array(PE.rhomolar_liq), np.array(PE.rhomolar_vap)
+
+    def sat_exact(t, q):
+        """Like sat_point, by a (Q, T) flash started from the phase envelope interpolated at t: works up to the
+        critical point. On the envelope the *_vap arrays and y belong to the bulk (composition z) on both branches,
+        the *_liq arrays and x to the incipient phase."""
+        br = np.where(((Q > 0.5) if q else (Q < 0.5)) & (p > 0.05) & (p < pc * 1.01))[0]
+        br = br[np.argsort(T[br])]
+        br = br[np.unique(T[br], return_index=True)[1]]
+        if not (T[br][0] <= t < Tc):
+            raise ValueError(f"T {t} outside the {'dew' if q else 'bubble'} branch")
+        ip = lambda arr: float(np.interp(t, T[br], arr[br]))
+        g = PyGuessesStructure()
+        g.T, g.p = t + K, math.exp(ip(np.log(p))) * 1e5
+        inc = [ip(X[j]) for j in range(len(z))]
+        if q:
+            g.y, g.x, g.rhomolar_vap, g.rhomolar_liq = z, inc, ip(rv), ip(rl)
+        else:
+            g.x, g.y, g.rhomolar_liq, g.rhomolar_vap = z, inc, ip(rv), ip(rl)
+        a = fresh()
+        a.update_with_guesses(CoolProp.QT_INPUTS, q, t + K, g)
+        return a.p() / 1e5, a.hmass() / 1000, a.smass() / 1000, a.rhomass()
+
+    def sat_row(t, q):
+        return sat_point(t, q) if t <= LEGACY_TOP else sat_exact(t, q)
+
     l0 = sat_point(0, 0)
     h_off, s_off = 200 - l0[1], 1 - l0[2]
 
@@ -104,12 +138,11 @@ def build(name, comps, mf):
         except ValueError:
             return sat_point(t, 0)[1] + h_off
 
-    t_top = min(74, 2 * math.floor((Tc - 3) / 2))
+    temps = sat_temps(Tc)
+    t_top = temps[-1]
     sat = []
-    satv = {}
-    for t in range(-40, t_top + 1, 2):
-        lq, vp = sat_point(t, 0), sat_point(t, 1)
-        satv[t] = vp
+    for t in temps:
+        lq, vp = sat_row(t, 0), sat_row(t, 1)
         sat.append([t, round(lq[0], 3), round(vp[0], 3), round(lq[1] + h_off, 2), round(vp[1] + h_off, 2)])
     # critical point: its enthalpy from a flash at the critical density
     a = fresh()
@@ -118,6 +151,7 @@ def build(name, comps, mf):
         h_crit = a.hmass() / 1000 + h_off
     except ValueError:
         h_crit = (sat[-1][3] + sat[-1][4]) / 2
+    check(name, sat, [h_crit, pc])
 
     sh = list(range(0, 101, 5))
     tg = [t for t in range(-30, 76, 5) if t <= Tc - 3]
@@ -143,7 +177,7 @@ def build(name, comps, mf):
     for T_iso in range(-20, 121, 20):
         pts = []
         if T_iso <= t_top:
-            lq, vp = sat_point(T_iso, 0), sat_point(T_iso, 1)
+            lq, vp = sat_row(T_iso, 0), sat_row(T_iso, 1)
             pb, pd = lq[0], vp[0]
             for q in np.geomspace(p_top * 1.02, pb, 4)[:-1]:
                 pts.append([round(liq_h(float(q), T_iso), 1), round(float(q), 3)])

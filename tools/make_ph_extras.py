@@ -9,6 +9,7 @@ Needs CoolProp (pip install CoolProp). For each refrigerant it adds, next to the
   ise   isentropes for drawing: [[s, [[h, p], ...]], ...] in the vapour region, h kJ/kg, p bar a
   isd   isochores for drawing:  [[rho, [[h, p], ...]], ...] in the vapour region
 Reference state IIR (h = 200 kJ/kg, s = 1 kJ/(kg K) for saturated liquid at 0 C), as the existing tables.
+The plot range (and so the reach of ise and isd) follows sat: run it after tools/make_sat.py.
 Run from the repository root: python3 tools/make_ph_extras.py
 """
 import json
