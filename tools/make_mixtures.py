@@ -179,13 +179,13 @@ def build(name, comps, mf):
         if T_iso <= t_top:
             lq, vp = sat_row(T_iso, 0), sat_row(T_iso, 1)
             pb, pd = lq[0], vp[0]
-            for q in np.geomspace(p_top * 1.02, pb, 4)[:-1]:
+            for q in np.geomspace(pmax * 1.05, pb, 6)[:-1]:  # from a little above the chart's top
                 pts.append([round(liq_h(float(q), T_iso), 1), round(float(q), 3)])
             pts.append([round(lq[1] + h_off, 1), round(pb, 3)])
             pts.append([round(vp[1] + h_off, 1), round(pd, 3)])
             ps = np.geomspace(pd, 1.0, 15)[1:]
         else:
-            ps = np.geomspace(min(pmax * 0.8, pc * 0.75), 1.0, 14)
+            ps = np.geomspace(pmax * 1.05, 1.0, 24)  # supercritical: flashes that fail are skipped
         for q in ps:
             try:
                 h, _, _ = gas_pt(float(q), T_iso)

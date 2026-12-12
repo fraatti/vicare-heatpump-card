@@ -7,6 +7,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 ### Added
 - log p-h: a saturation temperature scale (dew point, °C) on the right, so the evaporating and condensing temperatures read directly from the chart.
 - log p-h: in the enlarged chart isotherms every 10 K.
+- log p-h: isotherms labelled on both sides of the dome (the nearly vertical liquid part as well); isotherms (`tools/make_iso.py`, blends in `make_mixtures.py`) now tabulated up to the top of the chart, so they, the isentropes and the isochores no longer stop short below it (the chart top is again 1.12 × the highest bubble pressure, the range of these tables).
 - Refrigerant saturation tables reach about 1 K below the critical temperature (CoolProp; `tools/make_sat.py`, blends with a flash started from the phase envelope): the dome is drawn smoothly up to the critical point, and pressures above 74 °C come from the table instead of an extrapolation.
 
 ### Changed
