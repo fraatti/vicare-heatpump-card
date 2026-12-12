@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.16.1";
+const VHP_VERSION = "1.16.2";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -1406,11 +1406,22 @@ class VicareHeatpumpCard extends HTMLElement {
       this._phExplain();
     };
     window.addEventListener("keydown", this._onKey);
+    // the enlarged p-h panel is sized to the window height
+    this._onResize = () => {
+      if (!this._phBig || !this._phOpen || this._rszPending) return;
+      this._rszPending = true;
+      requestAnimationFrame(() => {
+        this._rszPending = false;
+        if (this._phBig && this._phOpen && Math.abs(window.innerHeight - (this._phWinH || 0)) > 20) this._renderPH();
+      });
+    };
+    window.addEventListener("resize", this._onResize);
   }
 
   disconnectedCallback() {
     clearInterval(this._timer);
     if (this._onKey) window.removeEventListener("keydown", this._onKey);
+    if (this._onResize) window.removeEventListener("resize", this._onResize);
     this._stopPlay();
     this._ro?.disconnect();
   }
@@ -1922,9 +1933,15 @@ class VicareHeatpumpCard extends HTMLElement {
         $("top").style.minHeight = "";
         this._topKey = null;
         this._phSel = null;
+        this._phScroll = this._phBig;
       } else if (b.dataset.ph === "help") this._phHelp = !this._phHelp;
       else if (b.dataset.ph === "clear") this._phSel = null;
       this._renderPH();
+      // enlarged: bring the whole panel into view
+      if (this._phScroll) {
+        this._phScroll = false;
+        $("ph")?.scrollIntoView({ block: "start" });
+      }
     });
     const pick = (e) => {
       const svg = e.target.closest?.(".phchart svg.phsvg");
@@ -3508,7 +3525,12 @@ class VicareHeatpumpCard extends HTMLElement {
     // In the wide two-column layout .ph is display: contents and has no width of its own.
     const topW = this.shadowRoot.getElementById("top")?.clientWidth || 0;
     const W = Math.floor(Math.max(280, box.clientWidth || (topW ? (topW - 24) / 2.05 : this._width || 600)));
-    const H = this._phBig ? Math.round(Math.min(640, Math.max(320, W * 0.62))) : Math.round(Math.min(260, Math.max(190, W * 0.5)));
+    // Enlarged: as tall as the window allows with the whole panel (controls, table, balance, assessment) in view:
+    // the height of the rest is measured after the first drawing (_phOther), 64 px is left for HA's top bar.
+    this._phWinH = window.innerHeight || 900;
+    const H = this._phBig
+      ? Math.round(Math.max(300, Math.min(W * 0.62, this._phWinH - 76 - (this._phOther ?? 460))))
+      : Math.round(Math.min(260, Math.max(190, W * 0.5)));
     const fam = this._phFam(W);
     const pad = { l: 44, r: 20, t: 10, b: 34 };
     const hl = d.sat.map((r) => r[3]), hv = d.sat.map((r) => r[4]);
@@ -3734,6 +3756,19 @@ class VicareHeatpumpCard extends HTMLElement {
     // the wide two-column layout shows the point table and the energy balance under the diagram (CSS picks one)
     this.shadowRoot.getElementById("phleft").innerHTML = `<div class="phtab">${table}${bal}</div>`;
     this._phExplain();
+    if (this._phBig && !this._phFitting) {
+      // measure what is around the chart and redraw once at the height that fits
+      // the explanation line changes with every pick: counted at a fixed 4 lines, so the chart does not jump
+      const info = box.querySelector("#phinfo");
+      const other = box.offsetHeight - (box.querySelector("svg.phsvg")?.getBoundingClientRect().height || H) - (info?.offsetHeight || 0) + 74;
+      const old = this._phOther ?? -99;
+      if (other > 0 && (other > old + 6 || other < old - 24)) {
+        this._phOther = other;
+        this._phFitting = true;
+        try { this._renderPH(); } finally { this._phFitting = false; }
+        return;
+      }
+    }
     this._holdTop();
   }
 
@@ -3910,6 +3945,13 @@ const VHP_CSS = `
 :host { --vhp-hot: #e4572e; --vhp-warm: #e8a33d; --vhp-cold: #2f80ed; --vhp-brine: #1d9e75; --vhp-water: #17a2b8; }
 ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-type: inline-size; }
 .phleft { display: none; }
+.ph { scroll-margin-top: 64px; }
+@container (min-width: 900px) {
+  /* enlarged p-h: point table, energy balance and assessment side by side, so the chart gets the height */
+  .top.phbig .phbody { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .top.phbig .phbody .phtab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .top.phbig .phbody .bal { margin-top: 0; }
+}
 .top { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; align-items: start; align-content: start; }
 .diagram svg { max-height: 360px; }
 @container (min-width: 1500px) {

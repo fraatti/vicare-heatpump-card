@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.16.2 – 2026-12-12
+
+### Changed
+- log p-h, enlarged: the panel fits the window. The chart is as tall as the window allows with the controls, the point table, the energy balance and the assessment still in view (the table, the balance and the assessment side by side when the card is at least 900 px wide), follows changes of the window height, and enlarging scrolls the panel into view.
+
 ## 1.16.1 – 2026-12-12
 
 ### Fixed
