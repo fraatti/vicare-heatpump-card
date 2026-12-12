@@ -459,3 +459,37 @@ describe("review fixes (1.13.0)", { concurrency: 3 }, () => {
     }
   });
 });
+
+describe("diagram texts do not overlap", { concurrency: 3 }, () => {
+  const CFG = ["lang=fi&collector=borehole", "lang=de&source=air", "lang=en&buffer=yes&circuits=2&mixer=1&mixer2=1&circuit2=floor", "lang=sv&circuit=radiators&heater=1"];
+  for (const w of [390, 700, 1280])
+    for (const qs of CFG)
+      test(`${w} px ${qs}`, async () => {
+        const { page, errors } = await open(qs, { width: w, height: 1000 });
+        const res = await page.evaluate(() => {
+          const svg = document.querySelector("vicare-heatpump-card").shadowRoot.querySelector("#dsvg");
+          const vis = (el) => { for (let e = el; e && e !== svg; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return false; } return true; };
+          const texts = [...svg.querySelectorAll("text")].filter((t) => t.textContent.trim() && vis(t)).map((t) => {
+            const r = t.getBoundingClientRect();
+            return { t: t.textContent.trim(), r: { l: r.left + 1, r: r.right - 1, t: r.top + 2, b: r.bottom - 2 } };
+          }).filter((x) => x.r.r > x.r.l && x.r.b > x.r.t);
+          const out = [];
+          for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+            const a = texts[i].r, c = texts[j].r;
+            if (a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t) out.push(`"${texts[i].t}" × "${texts[j].t}"`);
+          }
+          for (const p of [...svg.querySelectorAll("path.wl, path.rl, path.coil")].filter(vis)) {
+            const L = p.getTotalLength(), m = p.getScreenCTM(), hit = new Set();
+            for (let s = 0; s <= L; s += 2) {
+              const q = p.getPointAtLength(s), x = m.a * q.x + m.c * q.y + m.e, y = m.b * q.x + m.d * q.y + m.f;
+              for (const tx of texts) if (x > tx.r.l + 1 && x < tx.r.r - 1 && y > tx.r.t + 1 && y < tx.r.b - 1) hit.add(tx.t);
+            }
+            for (const t of hit) out.push(`pipe ${p.id || p.getAttribute("class")} × "${t}"`);
+          }
+          return out;
+        });
+        assert.deepEqual(res, []);
+        assert.deepEqual(errors, []);
+        await page.close();
+      });
+});

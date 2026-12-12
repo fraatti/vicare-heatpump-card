@@ -1965,6 +1965,46 @@ class VicareHeatpumpCard extends HTMLElement {
       r.setAttribute("height", (b.height + 2 * py).toFixed(1));
       r.setAttribute("rx", ((b.height + 2 * py) / 2).toFixed(1));
     }
+    this._fitCircuitName(svg);
+  }
+
+  /* The first heating circuit's name is centred over its loop. A long name (e.g. German "Fußbodenheizung")
+     at large text can reach the supply pipe that runs down beside the loop: move the name (with its value)
+     away from the pipe, within the drawing, and squeeze it a little if it still does not fit. The phone view
+     has its own placement (CSS). */
+  _fitCircuitName(svg) {
+    const g = svg.querySelector("#floorg .circlbl.c1"), wh = svg.querySelector("#w_heat");
+    if (!g || !wh) return;
+    const cap = g.matches("text") ? g : g.querySelector("text.cap");
+    if (!cap) return;
+    const key = `${svg.dataset.view}|${svg.getAttribute("viewBox")}|${getComputedStyle(cap).fontSize}|${cap.textContent}|${wh.getAttribute("d")}`;
+    if (key === this._fitKey) return;
+    this._fitKey = key;
+    g.removeAttribute("transform");
+    cap.removeAttribute("textLength");
+    cap.removeAttribute("lengthAdjust");
+    if (svg.dataset.view === "narrow") return;
+    let b, L;
+    try { b = cap.getBBox(); L = wh.getTotalLength(); } catch (e) { return; }
+    if (!b.width || !L) return;
+    // x of the pipe where it passes the name's height
+    const xs = [];
+    for (let s = 0; s <= L; s += 2) {
+      const p = wh.getPointAtLength(s);
+      if (p.y >= b.y - 2 && p.y <= b.y + b.height + 2) xs.push(p.x);
+    }
+    if (!xs.some((x) => x > b.x - 4 && x < b.x + b.width + 4)) return;
+    const vb = svg.viewBox.baseVal, cx = b.x + b.width / 2;
+    let lo = vb.x + 2, hi = vb.x + vb.width - 2;
+    for (const x of xs) if (x >= cx) hi = Math.min(hi, x - 6); else lo = Math.max(lo, x + 6);
+    if (hi - lo < b.width * 0.6) return; // no room: leave it as it is
+    const w = Math.min(b.width, hi - lo);
+    if (w < b.width) {
+      cap.setAttribute("textLength", w.toFixed(1));
+      cap.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+    const nx = Math.min(Math.max(cx, lo + w / 2), hi - w / 2);
+    g.setAttribute("transform", `translate(${(nx - cx).toFixed(1)} 0)`);
   }
 
   /* Phone view: where the house side goes below the refrigerant circuit. dx, dy move it; the supply comes
@@ -3531,6 +3571,8 @@ svg.v-narrow :is(#t_heat, #t_dhw) { font-size: calc(11px * var(--k, 1)); }
 /* mirrored phone view: the first circuit's name moves right, clear of the supply pipe that comes down at its left
    (the house side is mirrored, so a negative x here is to the right on screen) */
 svg.v-narrow #floorg .circlbl.c1 { transform: translateX(-26px); }
+/* phone: the compressor caption is hidden, so its speed moves up under the compressor, clear of "Subcooling" */
+.diagram.narrow svg.ground #v_comp { transform: translate(10px, -14px); }
 .diagram.narrow #v_heater { display: none; }
 .diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
 /* large text: the evaporator caption gives the brine return label room (the expansion valve caption is hidden) */

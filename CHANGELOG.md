@@ -6,6 +6,9 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 
 ### Fixed
 - Phone view: the name of the (first) heating circuit, e.g. *Floor heating*, no longer sits on the supply pipe that comes down at its left; it moves a little to the right.
+- Phone view: the compressor speed moves up under the compressor, clear of the *Subcooling* caption.
+- A long heating circuit name (e.g. German *Fußbodenheizung*) moves clear of the supply pipe beside the loop, and is squeezed a little if there is still no room.
+- Tests: every diagram text is checked against the other texts and the pipes in several layouts and languages.
 
 ## 1.13.0 – 2026-12-12
 
