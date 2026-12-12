@@ -189,7 +189,7 @@ const VHP_I18N = {
       show_info: "Näytä tietorivi",
       show_logbook: "Näytä tapahtumaloki",
       logbook_entity: "Tapahtumaloki-anturi (valinnainen)",
-      steady_minutes: "Vakiintumisaika arviolle",
+      steady_minutes: "Vakiintumisaika arviolle (tyhjä: maalämpö 5 min, ilma 7 min)",
       pressure_type: "Paineiden tyyppi",
       absolute: "Absoluuttinen (bar a)",
       gauge: "Ylipaine (bar g)",
@@ -401,7 +401,7 @@ const VHP_I18N = {
       show_info: "Show info row",
       show_logbook: "Show logbook",
       logbook_entity: "Logbook sensor (optional)",
-      steady_minutes: "Settling time for assessment",
+      steady_minutes: "Settling time for assessment (empty: ground 5 min, air 7 min)",
       pressure_type: "Pressure type",
       absolute: "Absolute (bar a)",
       gauge: "Gauge (bar g)",
@@ -616,7 +616,7 @@ const VHP_I18N_SV = {
       show_info: "Visa inforad",
       show_logbook: "Visa loggbok",
       logbook_entity: "Loggbokssensor (valfri)",
-      steady_minutes: "Stabiliseringstid för bedömningen",
+      steady_minutes: "Stabiliseringstid för bedömningen (tom: berg 5 min, luft 7 min)",
       pressure_type: "Trycktyp",
       absolute: "Absoluttryck (bar a)",
       gauge: "Övertryck (bar g)",
@@ -828,7 +828,7 @@ const VHP_I18N_DE = {
       show_info: "Infozeile anzeigen",
       show_logbook: "Logbuch anzeigen",
       logbook_entity: "Logbuch-Sensor (optional)",
-      steady_minutes: "Einschwingzeit für die Bewertung",
+      steady_minutes: "Einschwingzeit für die Bewertung (leer: Sole 5 min, Luft 7 min)",
       pressure_type: "Druckangabe",
       absolute: "Absolut (bar a)",
       gauge: "Überdruck (bar g)",
@@ -1201,7 +1201,6 @@ const VHP_DEFAULTS = {
   mixer_2: false,
   heater: "auto",
   cold_water: 10,
-  steady_minutes: 10,
   pressure_type: "absolute",
 };
 
@@ -1310,7 +1309,7 @@ class VicareHeatpumpCard extends HTMLElement {
           type: "grid",
           name: "",
           schema: [
-            { name: "steady_minutes", default: VHP_DEFAULTS.steady_minutes, selector: { number: { min: 0, max: 60, step: 1, mode: "box", unit_of_measurement: "min" } } },
+            { name: "steady_minutes", selector: { number: { min: 0, max: 60, step: 1, mode: "box", unit_of_measurement: "min" } } },
             {
               name: "pressure_type",
               selector: { select: { mode: "dropdown", options: [{ value: "absolute", label: "bar a" }, { value: "gauge", label: "bar g" }] } },
@@ -3412,7 +3411,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const pH = this._roles.hot_gas_p ? this._pressure("hot_gas_p", t) : NaN, pS = this._pressure("suction_p", t);
     const mode = this._mode(t);
     if (mode === "defrost" || mode === "cooling" || mode === "unknown") return res;
-    const steady = Math.max(5, this._config.steady_minutes);
+    const steady = Math.max(5, this._steadyMin());
     // only a settled run: right after start the cloud values lag and the temperatures have not followed
     const run = this._runMinutes(t);
     if (run === null || run < steady) return res;
@@ -3601,6 +3600,15 @@ class VicareHeatpumpCard extends HTMLElement {
 
   /* Time inside the last compressor run before `t` that lasted at least `minutes`
    * (a moment one minute before it stopped), or null. */
+  /* Settling time before the run is assessed: the user's steady_minutes, else by heat source. A ground source
+     unit settles in 3-5 min (brine and water temperatures move slowly); an air source unit ramps its compressor and
+     fan and the evaporator follows the outdoor air, so it gets a little longer. */
+  _steadyMin() {
+    const s = this._config.steady_minutes;
+    if (s !== undefined && s !== null && s !== "" && isFinite(+s)) return Math.max(0, +s);
+    return this._air ? 7 : 5;
+  }
+
   _lastSteadyRun(t, minutes) {
     const h = this._hist?.[this._roles.compressor];
     if (!h) return null;
@@ -3625,7 +3633,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const box = this.shadowRoot.getElementById("ph");
     if (!box || !this._phOpen) return;
     const i = this._i;
-    const steadyMin = this._config.steady_minutes;
+    const steadyMin = this._steadyMin();
     const run = this._runMinutes();
     let at = this._t;
     let past = false;

@@ -769,6 +769,26 @@ describe("phone view: circuit name without a value", () => {
   });
 });
 
+describe("settling time", () => {
+  test("defaults to 5 min for a ground source and 7 min for an air source; a set value wins", async () => {
+    const out = {};
+    for (const src of ["ground", "air"]) {
+      const { page, errors } = await open(`source=${src}`);
+      out[src] = await page.evaluate(() => {
+        const c = document.querySelector("vicare-heatpump-card");
+        const d = c._steadyMin();
+        c.setConfig({ ...c._config, steady_minutes: 12 });
+        const set = c._steadyMin();
+        c.setConfig({ ...c._config, steady_minutes: 0 });
+        return [d, set, c._steadyMin()];
+      });
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    assert.deepEqual(out, { ground: [5, 12, 0], air: [7, 12, 0] });
+  });
+});
+
 describe("explanations and tooltips", { concurrency: 2 }, () => {
   for (const [w, big] of [[1280, false], [1600, true], [390, false]])
     test(`a check row opens its explanation in place (${w} px${big ? ", enlarged" : ""})`, async () => {
