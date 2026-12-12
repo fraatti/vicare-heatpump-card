@@ -618,3 +618,88 @@ describe("blends with a glide", () => {
     await page.close();
   });
 });
+
+describe("log p-h 1.17: labels, scales, isotherms, expected COP", { concurrency: 4 }, () => {
+  // text boxes inside the chart must not overlap each other or the cycle points
+  const overlaps = () => {
+    const svg = document.querySelector("vicare-heatpump-card").shadowRoot.querySelector("svg.phsvg");
+    const txt = [...svg.querySelectorAll("text")].filter((t) => t.textContent.trim() && !t.closest(".phcur")).map((t) => ({ s: t.textContent, r: t.getBoundingClientRect() }));
+    const pts = [...svg.querySelectorAll("circle.pt")].map((c) => c.getBoundingClientRect());
+    const ov = (a, b, m = 1) => a.left + m < b.right && a.right - m > b.left && a.top + m < b.bottom && a.bottom - m > b.top;
+    const bad = [];
+    for (let i = 0; i < txt.length; i++) {
+      for (let j = i + 1; j < txt.length; j++) if (ov(txt[i].r, txt[j].r)) bad.push(`${txt[i].s} × ${txt[j].s}`);
+      if (pts.some((p) => ov(txt[i].r, p, 2))) bad.push(`${txt[i].s} × point`);
+    }
+    return bad;
+  };
+  for (const R of ["R410A", "R32", "R290", "R134a", "R407C", "R452B", "R454B", "R454C"])
+    for (const [w, big] of [[1280, false], [1920, true], [390, false]])
+      test(`${R} ${w} px${big ? " enlarged" : ""}`, async () => {
+        const { page, errors } = await open(`cycle=30&lang=fi&refrigerant=${R}`, { width: w, height: 1000 });
+        await page.evaluate(async (big) => {
+          document.getElementById("host").style.maxWidth = "none";
+          const sr = document.querySelector("vicare-heatpump-card").shadowRoot;
+          sr.getElementById("phbtn").click();
+          await new Promise((r) => setTimeout(r, 300));
+          if (big) { sr.querySelector('[data-ph="big"]').click(); await new Promise((r) => setTimeout(r, 400)); }
+        }, big);
+        assert.deepEqual(await page.evaluate(overlaps), [], "overlapping labels");
+        const r = await page.evaluate(() => {
+          const c = document.querySelector("vicare-heatpump-card"), G = c._phG, d = G.d, th = G.th;
+          const svg = c.shadowRoot.querySelector("svg.phsvg");
+          // saturation temperature scale: each tick sits at the dew pressure of its temperature
+          const ticks = [...svg.querySelectorAll("line.tick")].map((l, k) => {
+            const y = +l.getAttribute("y1"), lab = l.nextElementSibling.textContent.replace("−", "-").replace(",", ".");
+            return Math.abs(th.tDew(G.Yi(y)) - parseFloat(lab));
+          });
+          // tabulated isotherms (below the critical temperature) start at or above the top of the chart
+          const isoTop = d.iso.filter(([T]) => T < d.tc - 1).map(([T, pts]) => [T, Math.max(...pts.map((q) => q[1])) >= G.pMax * 0.999]);
+          return { ticks, isoTop, satTop: d.sat[d.sat.length - 1][0], tc: d.tc, critIn: d.crit[1] <= G.pMax, p2in: G.cy.p2 <= G.pMax, h2in: G.cy.h2 <= G.hMax };
+        });
+        assert.ok(r.ticks.length >= 4 && r.ticks.every((e) => e < 0.3), JSON.stringify(r.ticks));
+        assert.ok(r.isoTop.every(([, ok]) => ok), JSON.stringify(r.isoTop));
+        assert.ok(r.tc - r.satTop <= 1.6, `table ends at ${r.satTop}, Tc ${r.tc}`);
+        assert.ok(r.critIn && r.p2in && r.h2in, JSON.stringify(r));
+        assert.deepEqual(errors, []);
+        await page.close();
+      });
+  test("expected COP = 0.5 x Carnot between supply water and source inlet; chip explanation shows the calculation", async () => {
+    const { page, errors } = await open("cycle=30&lang=en");
+    const r = await page.evaluate(async () => {
+      const c = document.querySelector("vicare-heatpump-card"), sr = c.shadowRoot, t = c._t;
+      const res = c._assess(c._cycle(t), c._mode(t), t, {});
+      const v = (id) => res.find((q) => q.id === id)?.value;
+      const ts = c._val("sec_supply", t), tsrc = c._val("pri_supply", t);
+      sr.getElementById("phbtn").click();
+      await new Promise((r) => setTimeout(r, 300));
+      sr.querySelector('[data-ic="expected"]').click();
+      await new Promise((r) => setTimeout(r, 150));
+      return { carnot: v("carnot"), exp: v("expected"), ts, tsrc, icx: sr.querySelector(".icx")?.textContent || "" };
+    });
+    assert.ok(Math.abs(r.carnot - (r.ts + 273.15) / (r.ts - r.tsrc)) < 1e-9, JSON.stringify(r));
+    assert.ok(Math.abs(r.exp - r.carnot * 0.5) < 1e-9);
+    assert.match(r.icx, /× 0\.5 =/);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("a click locks the pick; moving the mouse away keeps it; Esc clears", async () => {
+    const { page } = await open("cycle=30&lang=en");
+    const g = await page.evaluate(async () => {
+      const c = document.querySelector("vicare-heatpump-card");
+      c.shadowRoot.getElementById("phbtn").click();
+      await new Promise((r) => setTimeout(r, 300));
+      const s = c.shadowRoot.querySelector("svg.phsvg").getBoundingClientRect(), k = s.width / c._phG.W;
+      return { x: s.x + c._phG.pts.p2[0] * k, y: s.y + c._phG.pts.p2[1] * k, bottom: s.bottom };
+    });
+    const info = () => page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.getElementById("phinfo").textContent);
+    await page.mouse.click(g.x, g.y);
+    const a = await info();
+    await page.mouse.move(g.x - 300, g.bottom + 200, { steps: 5 });
+    assert.equal(await info(), a);
+    assert.match(a, /Point 2/);
+    await page.keyboard.press("Escape");
+    assert.doesNotMatch(await info(), /Point 2/);
+    await page.close();
+  });
+});
