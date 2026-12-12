@@ -3746,20 +3746,21 @@ class VicareHeatpumpCard extends HTMLElement {
     const isoLab = [];
     const colPb = thm.col(1), colPd = thm.col(2), colHl = thm.col(3), colHv = thm.col(4), pTop = d.sat[d.sat.length - 1][2];
     for (const [T, pts] of isoList) {
-      const vis = pts.filter(([h, p]) => p >= pMin * 0.8 && p <= pMax * 1.3 && h >= hMin - 20 && h <= hMax + 20);
-      if (vis.length < 2) continue;
+      // the whole line is drawn (the clip path cuts it at the chart's edges, as the pick does); vis only for labels
+      const vis = pts.filter(([h, p]) => p >= pMin && p <= pMax && h >= hMin && h <= hMax);
+      if (pts.length < 2) continue;
       const mix = Math.round(Math.min(1, Math.abs(T - 20) / (T <= 20 ? 40 : 60)) * 45);
       const ic = `color-mix(in srgb, var(${T <= 20 ? "--vhp-cold" : "--vhp-hot"}) ${mix}%, var(--secondary-text-color))`;
       // split into runs outside and inside the dome
-      let run = [vis[0]], inside = null;
+      let run = [pts[0]], inside = null;
       const flush = () => { if (run.length > 1) iso += `<path d="${pl(run)}" class="iso${inside ? " in" : ""}" style="--ic:${ic}"/>`; };
-      for (let n = 1; n < vis.length; n++) {
-        const [ha, pa] = vis[n - 1], [hb, pb] = vis[n];
+      for (let n = 1; n < pts.length; n++) {
+        const [ha, pa] = pts[n - 1], [hb, pb] = pts[n];
         const pm = Math.sqrt(pa * pb), hm = (ha + hb) / 2;
         const two = pm <= pTop && hm > VhpThermo.interp(colPb, colHl, pm) + 0.5 && hm < VhpThermo.interp(colPd, colHv, pm) - 0.5;
-        if (inside !== null && two !== inside) { flush(); run = [vis[n - 1]]; }
+        if (inside !== null && two !== inside) { flush(); run = [pts[n - 1]]; }
         inside = two;
-        run.push(vis[n]);
+        run.push(pts[n]);
       }
       flush();
       isoLab.push([T, vis, ic]);
@@ -3819,8 +3820,8 @@ class VicareHeatpumpCard extends HTMLElement {
       let out = "", first = true;
       for (const [v, raw] of list || []) {
         const pts = raw.filter(([h, p]) => p >= pMin && p <= pMax && h >= hMin && h <= hMax);
-        if (pts.length < 1) continue;
         out += `<path d="${pl(raw)}" class="${cls}"/>`; // the clip path cuts it exactly at the chart's edges
+        if (pts.length < 1) continue; // nothing inside for a label
         const txt = lab0(v) + (first ? ` ${unit}` : ""), w = tw(txt, 0.9);
         const tries = (atEnd ? [...pts].reverse() : pts).slice(0, 8);
         const pick = tries.map(([h, p]) => {

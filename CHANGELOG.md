@@ -7,6 +7,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 ### Fixed
 - log p-h: the isotherms are tabulated every 10 K with their real liquid part (CoolProp), so in the enlarged chart every isotherm can be picked and they all lean as they should (the extra ones were drawn as straight verticals). A picked line's highlight reaches the chart's edges (it stopped at the last tabulated point inside).
 - log p-h: density lines and isentropes start exactly on the dew line and run to the chart's edge (they stopped at the last tabulated point inside, a few kJ/kg short at both ends); vapour quality lines likewise. Generated densely and simplified (`make_ph_extras.py`, `make_mixtures.py`).
+- log p-h: every line is drawn whole and cut by the chart's edges, exactly as it is picked: no more pickable stretches without a drawn line (e.g. the level part of the 0 °C isotherm for R290/R32) or isotherms ending short of the bottom edge. Tested by clicking 1,728 lines in 32 setups (8 refrigerants, 4 widths).
 - log p-h: tooltips on the line-family buttons (isotherms, isentropes, density, vapour quality) say what the lines are.
 - log p-h: the isotherms are sampled densely and simplified (`tools/polyline.py`, within about a pixel of the true curve), so they bend smoothly instead of in visible corners, especially near the critical point.
 
