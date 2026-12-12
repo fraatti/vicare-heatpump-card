@@ -9,6 +9,8 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 - The card's own tooltip replaces the browser's everywhere (buttons, chips, assessment rows, diagram and chart elements): styled like the card, shown quickly on mouse hover and kept inside the card; never on touch, where the explanations open below their row.
 
 ### Fixed
+- Numbers follow the card's language when it is set on the card (`language: fi` gives 34,7, not 34.7 with an English profile).
+- Finnish: clearer explanation of the supply and source level lines in the chart.
 - log p-h: the isotherms are tabulated every 10 K with their real liquid part (CoolProp), so in the enlarged chart every isotherm can be picked and they all lean as they should (the extra ones were drawn as straight verticals). A picked line's highlight reaches the chart's edges (it stopped at the last tabulated point inside).
 - log p-h: density lines and isentropes start exactly on the dew line and run to the chart's edge (they stopped at the last tabulated point inside, a few kJ/kg short at both ends); vapour quality lines likewise. Generated densely and simplified (`make_ph_extras.py`, `make_mixtures.py`).
 - log p-h: every line is drawn whole and cut by the chart's edges, exactly as it is picked: no more pickable stretches without a drawn line (e.g. the level part of the 0 °C isotherm for R290/R32) or isotherms ending short of the bottom edge. Tested by clicking 1,728 lines in 32 setups (8 refrigerants, 4 widths).
