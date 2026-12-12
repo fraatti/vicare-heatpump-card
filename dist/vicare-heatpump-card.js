@@ -893,7 +893,7 @@ const VHP_ROLES = {
   pri_pump: { d: "sensor", k: ["primary_circuit_pump_rotation"] },
   outside: { d: "sensor", k: ["outside_temperature"] },
   compressor: { d: "binary_sensor", k: ["compressor"] },
-  comp_speed: { d: "sensor", k: ["compressor_modulation"] }, // inverter units; your own sensor may give rps instead
+  comp_speed: { d: "sensor", k: ["compressor_speed", "compressor_modulation"] }, // inverter units: speed (Hz = rps) where the integration has it, else modulation %
   circ_pump: { d: "binary_sensor", k: ["circulation_pump"] },
   dhw_circ: { d: "binary_sensor", k: ["domestic_hot_water_circulation_pump"] },
   phase: { d: "sensor", k: ["compressor_phase"] },
