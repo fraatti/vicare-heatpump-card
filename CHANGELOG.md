@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.14.1 – 2026-12-12
+
+### Changed
+- log p-h: the axes cover the range a heat pump works in: from evaporation at −20 °C (ground source) or −35 °C (air source) and liquid at 0 °C, widened if the cycle reaches further. The empty low-pressure band and the cold liquid corner are gone, so the cycle is drawn larger. More pressure labels (3, 4, 6, 8, 15, 30 …) where there is room; the lines are clipped to the chart area.
+
 ## 1.14.0 – 2026-12-12
 
 ### Added

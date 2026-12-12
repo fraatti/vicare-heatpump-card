@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.14.0";
+const VHP_VERSION = "1.14.1";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -3486,17 +3486,29 @@ class VicareHeatpumpCard extends HTMLElement {
     const fam = this._phFam(W);
     const pad = { l: 44, r: 20, t: 10, b: 34 };
     const hl = d.sat.map((r) => r[3]), hv = d.sat.map((r) => r[4]);
-    const hMin = Math.floor((Math.min(...hl) - 10) / 50) * 50;
+    // The chart starts where a heat pump actually works: evaporation down to −20 °C (ground source) or −35 °C
+    // (air source) and liquid from 0 °C, widened if the cycle itself reaches further. Lower pressures and the
+    // cold liquid corner of the dome would only be empty space.
+    const thm = this._thermo;
+    const hLo = Math.min(thm.hLiq(0) - 15, isFinite(cy.h3) ? cy.h3 - 20 : Infinity);
+    const hMin = Math.floor(hLo / 25) * 25;
     const hMax = Math.ceil((Math.max(...hv) + 70) / 50) * 50;
-    const pMin = 1, pMax = Math.max(...d.sat.map((r) => r[1])) * 1.12;
+    const pLo = Math.min(thm.pDew(this._air ? -35 : -20), cy.p1 * 0.85);
+    const pMin = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].filter((v) => v <= pLo).pop() || 1;
+    const pMax = Math.max(...d.sat.map((r) => r[1])) * 1.12;
     const X = (h) => pad.l + ((h - hMin) / (hMax - hMin)) * (W - pad.l - pad.r);
     const Y = (p) => H - pad.b - ((Math.log10(p) - Math.log10(pMin)) / (Math.log10(pMax) - Math.log10(pMin))) * (H - pad.t - pad.b);
     const pl = (pts) => pts.map(([h, p], k) => `${k ? "L" : "M"}${X(h).toFixed(1)} ${Y(p).toFixed(1)}`).join("");
     let g = "";
-    for (const p of [1, 2, 5, 10, 20, 50, 100].filter((p) => p <= pMax)) {
+    let lastY = Infinity;
+    for (const p of [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100].filter((p) => p >= pMin && p <= pMax)) {
+      // a label only where it has room (about 14 px from the one below)
+      if (lastY - Y(p) < 14 && p !== pMin) continue;
+      lastY = Y(p);
       g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(p).toFixed(1)}" y2="${Y(p).toFixed(1)}" class="grid"/><text x="${pad.l - 5}" y="${(Y(p) + 4).toFixed(1)}" text-anchor="end" class="ax">${p}</text>`;
     }
-    for (let h = hMin; h <= hMax; h += 50) {
+    g += `<line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${H - pad.b}" class="grid"/>`;
+    for (let h = Math.ceil(hMin / 50) * 50; h <= hMax; h += 50) {
       g += `<line x1="${X(h).toFixed(1)}" x2="${X(h).toFixed(1)}" y1="${pad.t}" y2="${H - pad.b}" class="grid"/><text x="${X(h).toFixed(1)}" y="${H - pad.b + 14}" text-anchor="middle" class="ax">${h}</text>`;
     }
     g += `<text x="${pad.l}" y="${H - 4}" class="ax ttl">h kJ/kg</text><text x="6" y="${pad.t + 8}" class="ax ttl">bar</text>`;
@@ -3630,7 +3642,8 @@ class VicareHeatpumpCard extends HTMLElement {
     };
     const svg = `<svg class="phsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${i.ph_title}">
       <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
-      ${g}${iso}${isd}${ise}${qual}${dome}${crit}${lv}${cyc}<g class="phcur"></g></svg>`;
+      <clipPath id="phclip"><rect x="${pad.l}" y="${pad.t - 2}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b + 2}"/></clipPath>
+      ${g}<g clip-path="url(#phclip)">${iso}${isd}${ise}${qual}${dome}${crit}${lv}</g>${cyc}<g class="phcur"></g></svg>`;
     // point table
     const f1 = (v, d = 1) => this._fmt(v, d);
     const rows = [
