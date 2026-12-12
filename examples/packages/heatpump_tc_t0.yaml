@@ -2,6 +2,8 @@
 # calculated from the ViCare pressures exactly like vicare-heatpump-card does
 # (dew point, absolute pressure). Add under configuration.yaml or a package,
 # then Developer tools -> YAML -> Template entities (reload).
+# The entity ids are examples (ViCare names them after the device and its area):
+# replace sensor.workroom_cu401b_g_* with your own suction and hot gas pressure sensors.
 template:
   - sensor:
       - name: "HP evaporating temperature t0"

@@ -13,6 +13,19 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 - The card's own tooltip replaces the browser's everywhere (buttons, chips, assessment rows, diagram and chart elements): styled like the card, shown quickly on mouse hover and kept inside the card; never on touch, where the explanations open below their row.
 
 ### Fixed
+- The history is loaded also with the trend hidden (`show_trend: false`): the pressure sensor check and the log p-h "last run" need it and silently did nothing.
+- Run time (settling, assessment) comes from the history, which bridges short "unavailable" gaps; a failed ViCare poll or an HA restart no longer restarts it and hides faults for the settling time.
+- A ground source unit in cooling is no longer assessed as if heating (false "fouled condenser"); a note says why.
+- History requests: an older, slower answer no longer overwrites a newer one (quick 48 h → 6 h clicks); an entity newly set to a role loads its history at once.
+- Trend time axis on local clock hours (00:00, 03:00 …, with the date at midnight) instead of UTC hours; past day windows are calendar days also on DST change days.
+- Numbers follow Home Assistant's number format and language with `language: auto`; dates and times follow the card's language when it is set, and HA's 12/24 h setting.
+- The pressure sensor warning no longer shows twice (the hidden attribute was overridden by CSS).
+- Keyboard focus stays on the check row after Enter and after updates.
+- The energy balance's COP and η use the unrounded enthalpies, as the assessment does (6.0 vs 6.1 side by side).
+- Trend axis labels have the decimals their step needs (27.5, not 28) and a flat series no longer repeats one label.
+- A removed card leaves no window listener behind; the "enabled, reloads in about 30 s" note clears once the sensors appear.
+- The p-h point table fits a 360 px panel in German and Swedish; the mode band legend lists defrost and cooling when they occur; the settling note no longer hides the "≈ estimated high pressure" note.
+- `refrigerant` accepts `r32`, `R-32` and the like; an unknown name is an error instead of a silent R410A. The card picker links to the repository.
 - The value pills are centred on the digits (they were centred on the font's line box, so the number sat low or high depending on the zoom), and the value sits a little lower: captions with a descender (Nestelinja, Lattialämmitys) and the pressure line below no longer touch the pill. Tested at seven widths for ground and air source units.
 - The tooltip no longer flickers while the mouse rests on an assessment row: the card redraws the rows when Home Assistant sends new values, and the tip was hidden and shown again each time.
 - Numbers follow the card's language when it is set on the card (`language: fi` gives 34,7, not 34.7 with an English profile).

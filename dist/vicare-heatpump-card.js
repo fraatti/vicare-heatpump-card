@@ -111,6 +111,7 @@ const VHP_I18N = {
     disclaimer_air: "Ohjeelliset rajat ilma-vesilämpöpumpulle. ViCare päivittää arvot eri hetkinä, joten yksittäinen lukema voi olla muutaman minuutin vanha. Arvio ei korvaa huoltoa.",
     est_high: "Korkeapainetta ei mitata. Lauhtumislämpötila (≈) on arvioitu nestelinjan ja menoveden lämpötilasta, joten siitä riippuvat kohdat jätetään arviosta pois.",
     sf: { scale_hp: "Korkeapaineen (kuumakaasun paine) lukema {a} on yli kylmäaineen kriittisen paineen {b}. Yksikkö tai mittakaava on todennäköisesti väärä (esim. 0,1 bar tai kPa), joten painetta ei käytetä. Tarkista sensorin asetus.", scale_lp: "Matalapaineen (imukaasun paine) lukema {a} on yli kylmäaineen kriittisen paineen {b}. Yksikkö tai mittakaava on todennäköisesti väärä (esim. 0,1 bar tai kPa), joten painetta ei käytetä. Tarkista sensorin asetus.", hp: "Korkeapaineanturin lukema on epäuskottava: {why}. Tarkista anturi ja sen liitin.", lp: "Matalapaineanturin lukema on epäuskottava: {why}. Tarkista anturi ja sen liitin.", hp_skip: "Lauhtumislämpötila ja alijäähdytys lasketaan tästä paineesta, joten niistä riippuvat kohdat jätetään arviosta pois.", lp_skip: "Höyrystymislämpötila ja tulistus lasketaan tästä paineesta, joten niistä riippuvat kohdat jätetään arviosta pois.", hp_below_supply: "lauhtumislämpötila {a} on alle lämmityksen menoveden {b}", hp_below_liquid: "lauhtumislämpötila {a} on alle nestelinjan {b}", hp_above_hot: "lauhtumislämpötila {a} on yli kuumakaasun {b}", lp_above_brine: "höyrystymislämpötila {a} on yli tulevan liuoksen {b}", lp_above_air: "höyrystymislämpötila {a} on yli ulkoilman {b}", lp_above_suction: "höyrystymislämpötila {a} on yli imukaasun {b}" },
+    cooling_note: "Jäähdytyksessä lämmönsiirtimet ovat eri rooleissa kuin lämmityksessä (talon vesi jäähtyy, lämpö viedään maahan), joten arviota ei tehdä. Arvio tehdään vain lämmitykselle ja käyttövedelle.",
     reversed_note: "Kierto on käännetty ({mode}): ulkoyksikön patteri lauhduttaa ja sisäyksikön lämmönsiirrin höyrystää. Arvio tehdään vain lämmitykselle ja käyttövedelle.",
     after_defrost: "Sulatus päättyi {m} min sitten. Arvio tehdään, kun käynti on taas vakiintunut ({s} min).",
     ph_source: "Liuos ulos", ph_brine_in: "Liuos sisään",
@@ -323,6 +324,7 @@ const VHP_I18N = {
     disclaimer_air: "Indicative limits for an air source heat pump. ViCare updates values at different moments, so a single reading may be a few minutes old. This is not a substitute for service.",
     est_high: "The high pressure is not measured. The condensing temperature (≈) is estimated from the liquid line and the supply water, so the checks that depend on it are left out.",
     sf: { scale_hp: "The high pressure (hot gas pressure) reading {a} is above the refrigerant's critical pressure {b}. The unit or scale is probably wrong (e.g. 0.1 bar or kPa), so the pressure is not used. Check the sensor's settings.", scale_lp: "The low pressure (suction gas pressure) reading {a} is above the refrigerant's critical pressure {b}. The unit or scale is probably wrong (e.g. 0.1 bar or kPa), so the pressure is not used. Check the sensor's settings.", hp: "The high pressure sensor reading is implausible: {why}. Check the sensor and its connector.", lp: "The low pressure sensor reading is implausible: {why}. Check the sensor and its connector.", hp_skip: "The condensing temperature and the subcooling are calculated from this pressure, so the checks that depend on them are left out.", lp_skip: "The evaporating temperature and the superheat are calculated from this pressure, so the checks that depend on them are left out.", hp_below_supply: "the condensing temperature {a} is below the heating supply water {b}", hp_below_liquid: "the condensing temperature {a} is below the liquid line {b}", hp_above_hot: "the condensing temperature {a} is above the hot gas {b}", lp_above_brine: "the evaporating temperature {a} is above the incoming brine {b}", lp_above_air: "the evaporating temperature {a} is above the outdoor air {b}", lp_above_suction: "the evaporating temperature {a} is above the suction gas {b}" },
+    cooling_note: "In cooling the heat exchangers have other roles than in heating (the house water is cooled, the heat goes to the ground), so no assessment is made. The assessment is made for heating and hot water only.",
     reversed_note: "The cycle is reversed ({mode}): the outdoor coil condenses and the indoor heat exchanger evaporates. The assessment is made for heating and hot water only.",
     after_defrost: "Defrost ended {m} min ago. The assessment is made once operation has settled again ({s} min).",
     ph_source: "Brine out", ph_brine_in: "Brine in",
@@ -538,6 +540,7 @@ const VHP_I18N_SV = {
     disclaimer_air: "Riktvärden för en luft/vatten-värmepump. ViCare uppdaterar värdena vid olika tidpunkter, så ett enskilt värde kan vara några minuter gammalt. Ersätter inte service.",
     est_high: "Högtrycket mäts inte. Kondenseringstemperaturen (≈) är uppskattad från vätskeledningen och framledningsvattnet, så kontrollerna som beror på den utelämnas.",
     sf: { scale_hp: "Högtrycksvärdet (hetgastryck) {a} är högre än köldmediets kritiska tryck {b}. Enheten eller skalan är troligen fel (t.ex. 0,1 bar eller kPa), så trycket används inte. Kontrollera givarens inställning.", scale_lp: "Lågtrycksvärdet (suggastryck) {a} är högre än köldmediets kritiska tryck {b}. Enheten eller skalan är troligen fel (t.ex. 0,1 bar eller kPa), så trycket används inte. Kontrollera givarens inställning.", hp: "Högtrycksgivarens värde är orimligt: {why}. Kontrollera givaren och dess kontakt.", lp: "Lågtrycksgivarens värde är orimligt: {why}. Kontrollera givaren och dess kontakt.", hp_skip: "Kondenseringstemperaturen och underkylningen beräknas från detta tryck, så kontrollerna som beror på dem utelämnas.", lp_skip: "Förångningstemperaturen och överhettningen beräknas från detta tryck, så kontrollerna som beror på dem utelämnas.", hp_below_supply: "kondenseringstemperaturen {a} är lägre än värmens framledning {b}", hp_below_liquid: "kondenseringstemperaturen {a} är lägre än vätskeledningen {b}", hp_above_hot: "kondenseringstemperaturen {a} är högre än hetgasen {b}", lp_above_brine: "förångningstemperaturen {a} är högre än inkommande köldbärare {b}", lp_above_air: "förångningstemperaturen {a} är högre än uteluften {b}", lp_above_suction: "förångningstemperaturen {a} är högre än suggasen {b}" },
+    cooling_note: "Vid kyla har värmeväxlarna andra roller än vid värme (husets vatten kyls, värmen förs till marken), så ingen bedömning görs. Bedömningen görs endast för värme och varmvatten.",
     reversed_note: "Cykeln är omkastad ({mode}): utedelens lamellbatteri kondenserar och värmeväxlaren inomhus förångar. Bedömningen görs endast för värme och varmvatten.",
     after_defrost: "Avfrostningen slutade för {m} min sedan. Bedömningen görs när driften har stabiliserats igen ({s} min).",
     ph_source: "Köldbärare ut", ph_brine_in: "Köldbärare in",
@@ -750,6 +753,7 @@ const VHP_I18N_DE = {
     disclaimer_air: "Richtwerte für eine Luft/Wasser-Wärmepumpe. ViCare aktualisiert die Werte zu unterschiedlichen Zeitpunkten, ein einzelner Wert kann daher einige Minuten alt sein. Kein Ersatz für eine Wartung.",
     est_high: "Der Hochdruck wird nicht gemessen. Die Kondensationstemperatur (≈) ist aus Flüssiggas- und Vorlauftemperatur geschätzt, daher entfallen die davon abhängigen Prüfungen.",
     sf: { scale_hp: "Der Hochdruckwert (Heißgasdruck) {a} liegt über dem kritischen Druck des Kältemittels {b}. Einheit oder Skalierung ist vermutlich falsch (z. B. 0,1 bar oder kPa), daher wird der Druck nicht verwendet. Sensoreinstellung prüfen.", scale_lp: "Der Niederdruckwert (Sauggasdruck) {a} liegt über dem kritischen Druck des Kältemittels {b}. Einheit oder Skalierung ist vermutlich falsch (z. B. 0,1 bar oder kPa), daher wird der Druck nicht verwendet. Sensoreinstellung prüfen.", hp: "Der Wert des Hochdrucksensors ist unplausibel: {why}. Sensor und Steckverbindung prüfen.", lp: "Der Wert des Niederdrucksensors ist unplausibel: {why}. Sensor und Steckverbindung prüfen.", hp_skip: "Kondensationstemperatur und Unterkühlung werden aus diesem Druck berechnet, daher entfallen die davon abhängigen Prüfungen.", lp_skip: "Verdampfungstemperatur und Überhitzung werden aus diesem Druck berechnet, daher entfallen die davon abhängigen Prüfungen.", hp_below_supply: "Kondensationstemperatur {a} liegt unter dem Heizungsvorlauf {b}", hp_below_liquid: "Kondensationstemperatur {a} liegt unter der Flüssigkeitsleitung {b}", hp_above_hot: "Kondensationstemperatur {a} liegt über dem Heißgas {b}", lp_above_brine: "Verdampfungstemperatur {a} liegt über dem Soleeintritt {b}", lp_above_air: "Verdampfungstemperatur {a} liegt über der Außenluft {b}", lp_above_suction: "Verdampfungstemperatur {a} liegt über dem Sauggas {b}" },
+    cooling_note: "Beim Kühlen haben die Wärmetauscher andere Rollen als beim Heizen (das Hauswasser wird gekühlt, die Wärme geht ins Erdreich), daher erfolgt keine Bewertung. Bewertet werden nur Heizen und Warmwasser.",
     reversed_note: "Der Kreisprozess ist umgekehrt ({mode}): Der Lamellenwärmetauscher der Außeneinheit verflüssigt, der Wärmetauscher innen verdampft. Bewertet werden nur Heizen und Warmwasser.",
     after_defrost: "Abtauung vor {m} min beendet. Die Bewertung erfolgt, sobald der Betrieb wieder eingeschwungen ist ({s} min).",
     ph_source: "Sole aus", ph_brine_in: "Sole ein",
@@ -1377,7 +1381,10 @@ class VicareHeatpumpCard extends HTMLElement {
     if (!config) throw new Error("Invalid configuration");
     const c = { ...VHP_DEFAULTS, entities: {}, ...config };
     c.hours = Math.max(1, Math.min(168, parseInt(c.hours, 10) || 24));
-    if (!VHP_REFRIGERANTS[c.refrigerant]) c.refrigerant = "R410A";
+    const key = (x) => String(x).toUpperCase().replace(/[\s-]/g, "");
+    const rf = Object.keys(VHP_REFRIGERANTS).find((k) => key(k) === key(c.refrigerant ?? "R410A"));
+    if (!rf) throw new Error(`Unknown refrigerant "${c.refrigerant}". Supported: ${Object.keys(VHP_REFRIGERANTS).join(", ")}`);
+    c.refrigerant = rf;
     const prev = this._config;
     this._config = c;
     this._thermo = new VhpThermo(VHP_REFRIGERANTS[c.refrigerant]);
@@ -1389,7 +1396,7 @@ class VicareHeatpumpCard extends HTMLElement {
     if (this._hass) {
       this._resolve();
       if (this._built) this._build();
-      if (!this._hist && c.show_trend && !this._loading) this._loadHistory();
+      if (!this._loading && (!this._hist || this._needHist())) this._loadHistory();
     }
   }
 
@@ -1412,7 +1419,7 @@ class VicareHeatpumpCard extends HTMLElement {
     }
     if (this._hist && this._t === null && this._appendLive() && Date.now() - (this._lastTrend || 0) > 30000) this._renderTrend();
     if (this._t === null) this._update();
-    if ((first || !this._hist) && this._config.show_trend && !this._loading && !this._histFailed) this._loadHistory();
+    if ((first || !this._hist || this._needHist()) && !this._loading && !this._histFailed) this._loadHistory();
   }
 
   get hass() {
@@ -1491,13 +1498,15 @@ class VicareHeatpumpCard extends HTMLElement {
     });
     root.addEventListener("pointerdown", hide);
     // scrolling moves the element under the tip: follow it, or hide when it is gone
-    window.addEventListener("scroll", () => { if (shown && !place()) hide(); else if (!shown && timer && !cur?.isConnected) hide(); }, { passive: true, capture: true });
+    // (added in connectedCallback and removed in disconnectedCallback, so a removed card leaves nothing behind)
+    this._onTipScroll = () => { if (shown && !place()) hide(); else if (!shown && timer && !cur?.isConnected) hide(); };
   }
 
   connectedCallback() {
     this._tipSetup();
+    window.addEventListener("scroll", this._onTipScroll, { passive: true, capture: true });
     this._timer = setInterval(() => {
-      if (this._t === null && !this._end && this._config?.show_trend && this._hass) this._loadHistory();
+      if (this._t === null && !this._end && this._hass && !this._loading) this._loadHistory();
     }, 5 * 60 * 1000);
     if (this._built) this._observe();
     // Esc clears a locked selection in the p-h chart (the chart is redrawn, so it cannot keep the focus)
@@ -1523,6 +1532,7 @@ class VicareHeatpumpCard extends HTMLElement {
     clearInterval(this._timer);
     if (this._onKey) window.removeEventListener("keydown", this._onKey);
     if (this._onResize) window.removeEventListener("resize", this._onResize);
+    if (this._onTipScroll) window.removeEventListener("scroll", this._onTipScroll, { capture: true });
     this._stopPlay();
     this._ro?.disconnect();
   }
@@ -1548,23 +1558,38 @@ class VicareHeatpumpCard extends HTMLElement {
   _fmt(v, d = 1) {
     if (!isFinite(v)) return "–";
     if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0;
-    return new Intl.NumberFormat((this._config?.language && this._lang) || this._hass?.locale?.language || this._lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    // the card's language when it is set on the card, else Home Assistant's number format setting
+    const set = this._config?.language && this._config.language !== "auto";
+    const nf = set ? null : this._hass?.locale?.number_format;
+    const loc = set ? this._lang : nf === "decimal_comma" ? "de" : nf === "comma_decimal" ? "en" : nf === "space_comma" ? "fr" : nf === "none" ? "en" : nf === "system" ? undefined : this._loc();
+    return new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d, ...(nf === "none" ? { useGrouping: false } : {}) }).format(v);
+  }
+  /* Locale for dates and times: the card's language when it is set on the card, else Home Assistant's. */
+  _loc() {
+    const set = this._config?.language && this._config.language !== "auto";
+    return set ? this._lang : this._hass?.locale?.language || this._lang;
+  }
+  /* Home Assistant's 12/24 h setting, if not left to the language. */
+  _hc(dflt) {
+    const tf = this._hass?.locale?.time_format;
+    return tf === "12" ? "h12" : tf === "24" ? "h23" : dflt;
   }
   _fmtTime(t, sec = false) {
-    const loc = this._hass?.locale?.language || this._lang;
+    const loc = this._loc();
     const o = { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" };
     if (sec) o.second = "2-digit";
+    const hc = this._hc();
+    if (hc) o.hourCycle = hc;
     return new Intl.DateTimeFormat(loc, o).format(new Date(t));
   }
   _fmtLogTime(t) {
-    const loc = this._hass?.locale?.language || this._lang;
+    const loc = this._loc();
     const d = new Date(t);
     return new Intl.DateTimeFormat(loc, { weekday: "short", day: "numeric", month: "numeric" }).format(d) + " " +
-      new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(d);
+      new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: this._hc("h23") }).format(d);
   }
   _fmtHour(t) {
-    const loc = this._hass?.locale?.language || this._lang;
-    return new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(t));
+    return new Intl.DateTimeFormat(this._loc(), { hour: "2-digit", minute: "2-digit", hourCycle: this._hc("h23") }).format(new Date(t));
   }
 
   /* ----------------------------------------------- entity resolution */
@@ -1610,6 +1635,7 @@ class VicareHeatpumpCard extends HTMLElement {
         if (r?.reload_delay) delay = r.reload_delay;
       }
       this._footMsg = i.enabled_wait.replace("{s}", delay);
+      this._enabledRoles = list.map((d) => d.role);
       this._reg = null;
       this._disabled = [];
     } catch (err) {
@@ -1627,6 +1653,11 @@ class VicareHeatpumpCard extends HTMLElement {
     const disRoles = new Set(dis.map((d) => d.role));
     const name = (r) => i.cfg["r_" + r] || i.roles[r] || r;
     const missing = VHP_IMPORTANT.filter((r) => !this._roles[r] && !disRoles.has(r) && !(r === "hot_gas_p" && this._roles.liquid_t));
+    // "enabled, reloads in about 30 s" is done once the enabled sensors are there
+    if (this._enabledRoles && this._enabledRoles.every((r) => this._roles[r])) {
+      this._enabledRoles = null;
+      this._footMsg = null;
+    }
     const key = JSON.stringify([dis.map((d) => d.entity_id), missing, this._footMsg]);
     if (key === this._footKey) return;
     this._footKey = key;
@@ -1733,7 +1764,7 @@ class VicareHeatpumpCard extends HTMLElement {
     this._ground = !this._air && (!!roles.pri_return || src === "ground");
     const ids = new Set(Object.values(roles));
     this._trackIds = [...ids];
-    this._logEid = this._config.logbook_entity || Object.keys(hass.states).find((e) => e.startsWith("sensor.") && (Array.isArray(hass.states[e].attributes?.events) && "total" in hass.states[e].attributes) || Array.isArray(hass.states[e].attributes?.tapahtumat));
+    this._logEid = this._config.logbook_entity || Object.keys(hass.states).find((e) => e.startsWith("sensor.") && ((Array.isArray(hass.states[e].attributes?.events) && "total" in hass.states[e].attributes) || Array.isArray(hass.states[e].attributes?.tapahtumat)));
     this._logState = undefined;
   }
 
@@ -1759,7 +1790,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const t = Date.parse(ts);
     if (!isFinite(t)) return "";
     const min = Math.max(0, Math.round((Date.now() - t) / 60000));
-    const rtf = new Intl.RelativeTimeFormat(this._hass?.locale?.language || this._lang, { numeric: "auto" });
+    const rtf = new Intl.RelativeTimeFormat(this._loc(), { numeric: "auto" });
     const txt = min < 60 ? rtf.format(-min, "minute") : rtf.format(-Math.round(min / 60), "hour");
     return this._i.log_fetched.replace("{t}", txt);
   }
@@ -1858,32 +1889,42 @@ class VicareHeatpumpCard extends HTMLElement {
     if (!this._on("compressor", t) && !["heating", "cooling"].includes(this._raw("phase", t))) return null;
     const eid = this._roles.compressor;
     const now = t === null ? Date.now() : t;
-    if (t === null && eid) {
-      const st = this._hass.states[eid];
-      if (st?.last_changed) return (now - Date.parse(st.last_changed)) / 60000;
-    }
+    // The history bridges short "unavailable" gaps (a failed ViCare poll); the live state's last_changed
+    // restarts at every such gap and at every Home Assistant restart, so it is only the fallback.
     const h = eid && this._hist?.[eid];
-    if (h) {
+    if (h && h.t.length) {
       let i = this._idx(h, now);
       while (i > 0 && h.v[i - 1] === "on") i--;
       if (i >= 0) return (now - h.t[i]) / 60000;
+    }
+    if (t === null && eid) {
+      const st = this._hass.states[eid];
+      if (st?.last_changed) return (now - Date.parse(st.last_changed)) / 60000;
     }
     return Infinity;
   }
 
   /* ------------------------------------------------------- history */
+  /* An entity was added to a role (options or editor) after the history was loaded. */
+  _needHist() {
+    return !!this._hist && !!this._histIds && (this._trackIds || []).some((id) => !this._histIds.has(id));
+  }
+
   async _loadHistory() {
     if (!this._hass || !this._trackIds?.length) return;
+    // a newer request (another window, a role change) makes the answer to an older one stale
+    const seq = (this._histSeq = (this._histSeq || 0) + 1);
+    const ids = [...this._trackIds];
     this._loading = true;
     this._renderTrend();
     const end = this._end ?? Date.now();
-    const start = end - this._config.hours * 3600 * 1000;
+    const start = this._winStart(end);
     try {
       const res = await this._hass.callWS({
         type: "history/history_during_period",
         start_time: new Date(start).toISOString(),
         end_time: new Date(end).toISOString(),
-        entity_ids: this._trackIds,
+        entity_ids: ids,
         minimal_response: true,
         no_attributes: true,
         significant_changes_only: false,
@@ -1902,10 +1943,13 @@ class VicareHeatpumpCard extends HTMLElement {
         }
         hist[eid] = vhpBridge(t, v);
       }
+      if (seq !== this._histSeq) return;
       this._hist = hist;
+      this._histIds = new Set(ids);
       this._range = [start, end];
       this._histFailed = false;
     } catch (e) {
+      if (seq !== this._histSeq) return;
       console.warn("vicare-heatpump-card: history", e);
       this._histFailed = true;
       setTimeout(() => (this._histFailed = false), 60000);
@@ -2645,11 +2689,21 @@ class VicareHeatpumpCard extends HTMLElement {
     this._hist = null;
     this._loadHistory();
   }
+  /* Start of the trend window. The live view is the last N hours; a past window is whole local periods
+     (calendar days or 6 h blocks), so on a DST change day it is 23 or 25 hours long. */
+  _winStart(end) {
+    const H = this._config.hours;
+    if (!this._end) return end - H * 3600000;
+    const d = new Date(end);
+    if (H % 24 === 0) d.setDate(d.getDate() - H / 24);
+    else d.setHours(d.getHours() - H);
+    return d.getTime();
+  }
   _winLabel() {
     const i = this._i, H = this._config.hours;
     if (!this._end) return i.win_last.replace("{h}", H);
-    const loc = this._hass?.locale?.language || this._lang;
-    const a = this._end - H * 3600000, b = this._end - 1;
+    const loc = this._loc();
+    const a = this._winStart(this._end), b = this._end - 1;
     const day = (t) => new Intl.DateTimeFormat(loc, { weekday: "short", day: "numeric", month: "numeric" }).format(new Date(t));
     if (day(a) === day(b)) return H < 24 ? `${day(a)} ${new Date(a).getHours()}–${new Date(this._end).getHours() || 24}` : day(a);
     return `${day(a)} – ${day(b)}`;
@@ -2904,7 +2958,7 @@ class VicareHeatpumpCard extends HTMLElement {
       <!-- values -->
       ${lbl(258, 24, "hot_gas_t", i.hot_gas, "middle", "hot", "hot_gas_p")}
       ${lbl(424, 24, "suction_t", i.suction, "middle", "suc", "suction_p")}
-      ${lbl(126, 57, "sec_supply", i.supply)}
+      ${lbl(126, 64, "sec_supply", i.supply)}
       ${lbl(90, 238, "sec_return", i.return)}
       ${lbl(278, 238, "liquid_t", i.liquid)}
       ${air ? "" : `${lbl(584, 64, "pri_supply", this._config.collector === "horizontal" && grd ? i.from_field : grd ? i.from_ground : i.from_source)}
@@ -3240,16 +3294,22 @@ class VicareHeatpumpCard extends HTMLElement {
       let lo = Infinity, hi = -Infinity;
       for (const d of data) for (const [, v] of d.pts) if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
       if (!isFinite(lo)) { lo = 0; hi = 1; }
-      const span = hi - lo || 1;
+      // a flat series gets a minimum span, so its labels do not repeat
+      const minSpan = 2 * Math.pow(10, -dec);
+      if (hi - lo < minSpan) { const m = (hi + lo) / 2; lo = m - minSpan / 2; hi = m + minSpan / 2; }
+      const span = hi - lo;
       lo -= span * 0.06; hi += span * 0.06;
       const top = 20, bot = H - 4;
       const Y = (v) => bot - ((v - lo) / (hi - lo)) * (bot - top);
       const ticks = VicareHeatpumpCard._ticks(lo, hi, H > 160 ? 6 : H > 100 || cls === "press" ? 4 : 3);
       const ci = this._cmeta.push({ lo, hi, top, bot, series: data.map((d) => ({ role: d.role, color: d.color })) }) - 1;
       let g = "";
+      // enough decimals for the step (2.5 needs one), so the labels match their gridlines
+      const tstep = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
+      const tdec = Math.max(dec, Math.min(2, (String(+tstep.toFixed(6)).split(".")[1] || "").length));
       for (const tv of ticks) {
         const y = Y(tv).toFixed(1);
-        g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" class="grid"/><text x="${pad.l - 4}" y="${+y + 4}" text-anchor="end" class="ax">${this._fmt(tv, dec)}</text>`;
+        g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" class="grid"/><text x="${pad.l - 4}" y="${+y + 4}" text-anchor="end" class="ax">${this._fmt(tv, tdec)}</text>`;
       }
       let paths = "", areas = "", defs = "";
       for (const d of data) {
@@ -3281,13 +3341,22 @@ class VicareHeatpumpCard extends HTMLElement {
     // time axis
     let axis = "";
     const spanH = (b - a) / 3600000;
-    let step = (spanH <= 8 ? 1 : spanH <= 26 ? 3 : spanH <= 50 ? 6 : 12) * 3600000;
-    while (X(a + step) - X(a) < 46 && step < 48 * 3600000) step *= 2;
-    const first = Math.ceil(a / step) * step;
-    for (let t = first; t <= b; t += step) {
+    // steps that divide the day, so the ticks fall on local clock hours (00:00, 03:00 …) also across DST changes
+    const steps = [1, 2, 3, 6, 12, 24, 48];
+    let si = steps.indexOf(spanH <= 8 ? 1 : spanH <= 26 ? 3 : spanH <= 50 ? 6 : 12);
+    while (si < steps.length - 1 && X(a + steps[si] * 3600000) - X(a) < 46) si++;
+    const stepH = steps[si];
+    const tk = new Date(a);
+    tk.setHours(0, 0, 0, 0);
+    const ticks = [];
+    while (tk.getTime() <= b) {
+      if (tk.getTime() >= a && (stepH < 24 || Math.round((tk.getTime() - new Date(a).setHours(0, 0, 0, 0)) / 86400000) % (stepH / 24) === 0)) ticks.push(tk.getTime());
+      tk.setHours(tk.getHours() + Math.min(stepH, 24));
+    }
+    for (const t of ticks) {
       const x = X(t).toFixed(1);
       const d = new Date(t);
-      const lab = d.getHours() === 0 ? new Intl.DateTimeFormat(this._hass?.locale?.language || this._lang, { day: "numeric", month: "numeric" }).format(d) : this._fmtHour(t);
+      const lab = d.getHours() === 0 ? new Intl.DateTimeFormat(this._loc(), { day: "numeric", month: "numeric" }).format(d) : this._fmtHour(t);
       axis += `<line x1="${x}" x2="${x}" y1="0" y2="4" class="grid"/><text x="${x}" y="15" text-anchor="middle" class="ax">${lab}</text>`;
     }
     // Refrigerant temperatures (up to ~110 °C) and water/brine temperatures get separate scales,
@@ -3319,14 +3388,17 @@ class VicareHeatpumpCard extends HTMLElement {
     for (const eid of ids) for (const t of this._hist[eid]?.t || []) if (t > a && t < b) times.add(t);
     const ts = [...times].sort((x, y) => x - y);
     let rects = "";
+    const seen = new Set();
     for (let k = 0; k < ts.length; k++) {
       const t0 = ts[k], t1 = k + 1 < ts.length ? ts[k + 1] : b;
       const m = this._mode(t0 + 1);
       const c = VHP_MODE_COLORS[m];
       if (!c || c === "transparent") continue;
+      seen.add(m);
       rects += `<rect x="${X(t0).toFixed(1)}" y="2" width="${Math.max(0.8, X(t1) - X(t0)).toFixed(1)}" height="12" fill="${c}" rx="1"><title>${this._i.mode[m]}</title></rect>`;
     }
-    const legend = ["heating", "dhw", "preparing", "pause"]
+    // the four common phases always; defrost and cooling when the window has them
+    const legend = ["heating", "dhw", "preparing", "pause", ...["defrost", "cooling"].filter((m) => seen.has(m) && VHP_MODE_COLORS[m])]
       .map((m) => `<span class="bl"><span class="sw" style="background:${VHP_MODE_COLORS[m]}"></span>${this._i.mode[m]}</span>`)
       .join("");
     const evLegend =
@@ -3668,7 +3740,7 @@ class VicareHeatpumpCard extends HTMLElement {
   }
 
   /* Time inside the last compressor run before `t` that lasted at least `minutes`
-   * (a moment one minute before it stopped), or null. */
+   * (a moment three minutes before it stopped), or null. */
   /* Settling time before the run is assessed: the user's steady_minutes, else by heat source. A ground source
      unit settles in 3-5 min (brine and water temperatures move slowly); an air source unit ramps its compressor and
      fan and the evaporator follows the outdoor air, so it gets a little longer. */
@@ -4077,9 +4149,10 @@ class VicareHeatpumpCard extends HTMLElement {
       const row = (k, v, d = 0) => `<div class="balr"><span>${i.phx[k]}</span><span class="bv">${this._fmt(v, d)}</span></div>`;
       const ws = rh(cy.h2s) - rh(cy.h1);
       const extra = (isFinite(ws) ? row("w_s", ws) : "") +
-        (isFinite(ws) ? `<div class="balr"><span>${i.phx.eta ?? i.chk.eta_is}</span><span class="bv">${this._fmt((ws / w) * 100, 0)} %</span></div>` : "") +
+        // the ratios from the unrounded enthalpies, as in the assessment and the COP chips
+        (isFinite(ws) ? `<div class="balr"><span>${i.phx.eta ?? i.chk.eta_is}</span><span class="bv">${this._fmt(((cy.h2s - cy.h1) / (cy.h2 - cy.h1)) * 100, 0)} %</span></div>` : "") +
         (isFinite(cy.rho1) ? `<div class="balr"><span>${i.phx.rho1}</span><span class="bv">${this._fmt(cy.rho1, 1)} kg/m³</span></div>` : "");
-      bal = `<div class="bal"><div class="balt">${i.phx.bal} · ${i.phx.per}</div>${row("qc", qc)}${row("q0", q0)}${row("w", w)}${extra}<div class="balr cop" data-tip="${vhpEsc(i.phx.cop_note)}"><span>${i.phx.cop} <small>${i.phx.cop_note}</small></span><span class="bv">${this._fmt(qc / w, 1)}</span></div></div>`;
+      bal = `<div class="bal"><div class="balt">${i.phx.bal} · ${i.phx.per}</div>${row("qc", qc)}${row("q0", q0)}${row("w", w)}${extra}<div class="balr cop" data-tip="${vhpEsc(i.phx.cop_note)}"><span>${i.phx.cop} <small>${i.phx.cop_note}</small></span><span class="bv">${this._fmt((cy.h2 - cy.h3) / (cy.h2 - cy.h1), 1)}</span></div></div>`;
     }
     // assessment
     const mode = this._mode(at);
@@ -4087,7 +4160,8 @@ class VicareHeatpumpCard extends HTMLElement {
     let ass = (past ? `<div class="note">${i.not_running}</div>` : "") + (cy.est ? `<div class="note">${i.est_high}</div>` : "") + this._sensorFaultHtml(sf, true);
     const sinceDef = this._minutesSinceDefrost(at);
     if (this._air && (mode === "defrost" || mode === "cooling")) ass += `<div class="note">${i.reversed_note.replace("{mode}", (i.mode[mode] || mode).toLowerCase())}</div>`;
-    else if (!past && run < steadyMin) ass = `<div class="note">${i.settling.replace("{m}", Math.max(0, Math.floor(run))).replace("{s}", steadyMin)}</div>`;
+    else if (mode === "cooling") ass += `<div class="note">${i.cooling_note}</div>`;
+    else if (!past && run < steadyMin) ass += `<div class="note">${i.settling.replace("{m}", Math.max(0, Math.floor(run))).replace("{s}", steadyMin)}</div>`;
     else if (sinceDef !== null && sinceDef < steadyMin) ass += `<div class="note">${i.after_defrost.replace("{m}", Math.max(0, Math.floor(sinceDef))).replace("{s}", steadyMin)}</div>`;
     else {
       const res = this._assess(cy, mode, at, sf);
@@ -4115,8 +4189,11 @@ class VicareHeatpumpCard extends HTMLElement {
       `<button class="btn icon" data-ph="big" data-tip="${this._phBig ? i.phh.small : i.phh.big}" aria-label="${this._phBig ? i.phh.small : i.phh.big}">${this._phBig ? VHP_ICON.shrink : VHP_ICON.expand}</button></div>`;
     const help = this._phHelp ? `<div class="phhelp"><b>${i.phh.help_title}</b><ul>${i.phh.help.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : "";
     const scrollX = box.querySelector(".phscroll")?.scrollLeft;
+    // keyboard focus on a check row or chip survives the redraw (Enter opens it, every update redraws)
+    const focIc = box.contains(this.shadowRoot.activeElement) ? this.shadowRoot.activeElement?.dataset?.ic : null;
     box.innerHTML = `<div class="phhead">${i.ph_title} · ${this._config.refrigerant} · <span class="m" style="--mc:${VHP_MODE_COLORS[mode] === "transparent" ? "var(--secondary-text-color)" : VHP_MODE_COLORS[mode]}">${i.mode[mode]}</span>${when}</div>
       <div class="phchart">${ctl}${help}${phScroll ? `<div class="phscroll">${svg}</div>` : svg}<div class="phinfo" id="phinfo" aria-live="polite"></div></div><div class="phbody"><div class="phtab">${table}${bal}</div><div class="phass"><h4>${i.assessment}</h4>${ass}</div></div><div class="disc">${this._air ? i.disclaimer_air : i.disclaimer}</div>`;
+    if (focIc) box.querySelector(`[data-ic="${focIc}"]`)?.focus({ preventScroll: true });
     // the wide two-column layout shows the point table and the energy balance under the diagram (CSS picks one)
     this.shadowRoot.getElementById("phleft").innerHTML = `<div class="phtab">${table}${bal}</div>`;
     const scr2 = box.querySelector(".phscroll");
@@ -4328,6 +4405,7 @@ const VHP_ICON = {
 };
 
 const VHP_CSS = `
+[hidden] { display: none !important; }
 :host { --vhp-hot: #e4572e; --vhp-warm: #e8a33d; --vhp-cold: #2f80ed; --vhp-brine: #1d9e75; --vhp-water: #17a2b8; }
 ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-type: inline-size; color: var(--primary-text-color); }
 .phleft { display: none; }
@@ -4686,6 +4764,12 @@ table.pts { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8
 table.pts th { text-align: left; font-weight: 500; color: var(--secondary-text-color); border-bottom: 1px solid var(--divider-color, rgba(127,127,127,.25)); padding: 3px 4px; }
 table.pts td { padding: 3px 4px; border-bottom: 1px solid var(--divider-color, rgba(127,127,127,.12)); white-space: nowrap; }
 table.pts td:nth-child(2) { white-space: normal; color: var(--secondary-text-color); }
+/* a narrow panel (phone, long German or Swedish headings): the unit may go under its number */
+.phtab { container-type: inline-size; }
+@container (max-width: 400px) {
+  table.pts td { white-space: normal; }
+  table.pts th, table.pts td { padding: 3px 2px; }
+}
 h4 { margin: 12px 0 6px; font-size: 14px; font-weight: 500; color: var(--primary-text-color); }
 .note { font-size: 13px; color: var(--secondary-text-color); display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
 .note.ok { color: var(--success-color, #43a047); }
@@ -4742,6 +4826,6 @@ if (!window.customCards.find((c) => c.type === "vicare-heatpump-card"))
     name: "ViCare Heat Pump Card",
     description: "Refrigerant circuit, history scrubbing and log p-h diagram for Viessmann heat pumps (ViCare integration).",
     preview: false,
-    documentationURL: "https://github.com/",
+    documentationURL: "https://github.com/fraatti/vicare-heatpump-card",
   });
 console.info(`%c VICARE-HEATPUMP-CARD %c ${VHP_VERSION} `, "color:#fff;background:#e4572e;font-weight:600", "color:#e4572e;background:transparent");

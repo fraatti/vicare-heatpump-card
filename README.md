@@ -20,7 +20,7 @@ A Home Assistant Lovelace card for Viessmann heat pumps (ground and air source) 
 - **Heat exchangers**: the condenser shows desuperheating, condensing and subcooled liquid, the evaporator boiling and superheating. The zone heights follow the measured superheat and subcooling.
 - **Heating circuit, hot water cylinder and brine loop** on wide cards: floor heating loop (or radiators), a second heating circuit when the device has one, the cylinder with its coil and a stratification estimate from the single top sensor, the brine pump and loop. A DHW circulation pump is drawn only if its history shows that it has run.
 - **Air source heat pumps**: an outdoor unit with the finned coil and the fan instead of the brine loop, and a 4-way valve. In defrost (and active cooling) the valve reverses the cycle: the hot gas goes to the outdoor coil, the fan stops and the heat is taken from the water. Preparing defrost and passive defrost (fan only) are shown too.
-- **Speeds**: compressor % or rps, expansion valve opening, fan, brine and circulation pump speeds are shown when available, and the flow animations and pumps run faster or slower with them.
+- **Speeds**: compressor speed (%, rps, Hz or rpm; also drawn in the trend), expansion valve opening, fan, brine and circulation pump speeds are shown when available, and the flow animations and pumps run faster or slower with them.
 - **Operating state**: heating, hot water, preparing, pause, defrost or off.
 - **Trends**: temperatures and pressures with a band for every run. Drag across the chart or use the slider to see the circuit at any moment, step a day back or forward, play the history (1, 2 or 5 min/s) or enlarge the charts to read every value at the cursor.
 - **Units without a high pressure sensor** (e.g. Vitocal 250-A, 252-A, 200-A, 222-S): the condensing temperature is estimated from the liquid line and the supply water and marked with ≈; the checks that depend on it are left out.
@@ -55,7 +55,7 @@ A Home Assistant Lovelace card for Viessmann heat pumps (ground and air source) 
 ```yaml
 type: custom:vicare-heatpump-card
 refrigerant: R410A       # R410A, R32, R290, R134a, R407C, R452B, R454B, R454C
-hours: 24                # 6, 24 or 48; the buttons change it on the fly
+hours: 24                # 1–168; the 6 h / 24 h / 48 h buttons change it on the fly
 ```
 
 **Where the settings are:** open the dashboard, choose ✏️ *Edit dashboard* (top right), then click the card (or *Edit* in its ⋮ menu). The visual editor shows every option below with its default; *Sensors* lets you pick an entity for any role, and *Show code editor* switches to YAML. The card's language follows your Home Assistant profile (Profile → Language) unless *Language* is set on the card.
@@ -66,7 +66,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `extra_devices` | – | More ViCare devices whose sensors are used, e.g. the outdoor unit of a split system. Other heat pump devices of the same ViCare account are used automatically for sensors the main device lacks |
 | `title` | "Heat pump" | Card title |
 | `refrigerant` | `R410A` | `R410A`, `R32`, `R290`, `R134a`, `R407C`, `R452B`, `R454B` or `R454C`. Used for tc, t0 and the log p-h diagram; check the rating plate |
-| `pressure_type` | `absolute` | How the pressure sensors read: `absolute` (bar a, as ViCare reports) or `gauge` (bar g, above atmospheric pressure; most pressure transmitters of other makes). Wrong choice shifts tc and t0 by about 1 K |
+| `pressure_type` | `absolute` | How the pressure sensors read: `absolute` (bar a, as ViCare reports) or `gauge` (bar g, above atmospheric pressure; most pressure transmitters of other makes). A wrong choice shifts tc and t0, and with them superheat and subcooling, by several kelvin (R410A: about 2 K at 35 °C and 4 K at −2 °C; R290 and R134a even more) |
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
 | `collector` | `auto` | Ground source collector drawn right of the evaporator: `auto` (a neutral brine loop; ViCare does not report the collector type), `borehole` (a borehole with a U-tube below the ground line) or `horizontal` (a horizontal loop meandering in the ground; the brine labels read *from / to ground*). No effect for air source units. |
@@ -81,7 +81,8 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `heater` | `auto` | Electric flow-through heater after the condenser: `auto` (drawn if the `heater` sensor is set), `yes`, `no` |
 | `show_logbook` / `log_markers` | `true` | Logbook text list / logbook markers on the timeline |
 | `cold_water` | `10` | Cold mains water temperature for the cylinder estimate |
-| `show_trend`, `show_info`, `show_logbook` | `true` | Parts of the card |
+| `show_trend`, `show_info` | `true` | Parts of the card (the history is loaded also with the trend hidden: the log p-h "last run" and the pressure sensor check need it) |
+| `logbook_entity` | auto | The logbook sensor of `examples/vicare_logbook.py`; found automatically when there is one |
 | `steady_minutes` | `5` / `7` | Minutes from compressor start (or from the end of a defrost) before the health check. Default 5 min for a ground source unit and 7 min for an air source unit |
 | `entities` | – | Use your own entity for any role, e.g. `entities: { hot_gas_p: sensor.my_pressure }`. Also in the visual editor under *Sensors*. The card works without the ViCare integration when the roles are set here. |
 
@@ -105,7 +106,7 @@ The card is made for Viessmann heat pumps, but it can draw any ground or air sou
 | Hot water runs | `dhw_charging` (diverter valve position or hot water charging state), `dhw_top` |
 | Optional | `comp_speed`, `eev`, `pri_pump`, `circ_pump`, `power`, `starts`, `buffer_t`, `circ_supply`, `heater`, `cop_heating`, … |
 
-Without `hot_gas_p` the condensing temperature is estimated from the liquid line and the supply water and marked with ≈; without `suction_p` the evaporating temperature, superheat and the log p-h diagram are left out. If tc and t0 look about 1 K off, switch `pressure_type`.
+Without `hot_gas_p` the condensing temperature is estimated from the liquid line and the supply water and marked with ≈; without `suction_p` the evaporating temperature, superheat and the log p-h diagram are left out. If tc and t0 look several kelvin off (t0 above the brine or below it by much more than usual), check `pressure_type`.
 
 ```yaml
 type: custom:vicare-heatpump-card
@@ -182,7 +183,7 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 
 **Ilma-vesilämpöpumppu.** Asetuksella `source: air` (tai automaattisesti, jos liuoksen paluuanturia ja liuospumppua ei ole) liuospiirin tilalle piirretään ulkoyksikkö, lamellipatteri, puhallin ja 4-tieventtiili. Sulatuksessa venttiili kääntää kierron: kuumakaasu menee ulkoyksikön patteriin, puhallin pysähtyy ja lämpö otetaan vedestä.
 
-**Nopeudet.** Kompressorin nopeus (% tai rps), paisuntaventtiilin avaus, puhaltimen sekä liuos- ja kiertovesipumpun nopeus näytetään, jos anturi on, ja virtausanimaatiot nopeutuvat tai hidastuvat niiden mukaan.
+**Nopeudet.** Kompressorin nopeus (%, rps, Hz tai rpm; myös trendissä), paisuntaventtiilin avaus, puhaltimen sekä liuos- ja kiertovesipumpun nopeus näytetään, jos anturi on, ja virtausanimaatiot nopeutuvat tai hidastuvat niiden mukaan.
 
 **Lämmönjako.** Asetuksissa valitaan lattialämmitys tai patterit, puskurivaraaja (`buffer`), shuntti (`mixer`) ja sähkövastus (`heater`). Toinen lämmityspiiri (`heating_circuit_2`, `mixer_2`) piirretään ensimmäisen alle, kun laitteella on toinen menovesianturi tai kiertovesipumppu (`_2`-loppuiset entiteetit), tai kun piirin tyyppi valitaan asetuksista. Kumpikin piiri värittyy oman menovetensä mukaan, ja piireille voi antaa nimet (`circuit_name`, `circuit_name_2`). Osiosta *Anturit* jokaisen arvon voi vaihtaa omaan entiteettiin, myös ilman ViCare-integraatiota.
 
@@ -197,7 +198,7 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 2. Valitse asetuksista kylmäaine, lähde (maa/ilma), paineiden tyyppi (absoluuttinen tai ylipaine; useimmat paineanturit näyttävät ylipainetta, bar g) sekä lämmönjako ja keruu.
 3. Valitse osiossa *Anturit* (tai YAMLissa `entities:`) entiteetti jokaiselle kohdalle, jonka pumppu antaa.
 
-Vähintään tarvitaan kompressori päällä/pois, menovesi ja paluuvesi sekä liuos sisään ja ulos (maalämpö) tai ulkolämpötila (ilmalämpö). Kylmäainepiiriin tarvitaan kuumakaasu, imukaasu ja nestelinja. Log p-h -piirros, tulistus, alijäähdytys, arvio ja paineanturin tarkistus vaativat lisäksi matala- ja korkeapaineen. Käyttövesijaksot tunnistetaan vaihtoventtiilin tai käyttövesilatauksen tilasta. Ilman korkeapainetta lauhtumislämpötila arvioidaan (≈), ilman matalapainetta tulistus ja log p-h jäävät pois. Jos tc ja t0 näyttävät noin 1 K väärää, vaihda paineiden tyyppi. YAML-esimerkki on englanninkielisessä osiossa.
+Vähintään tarvitaan kompressori päällä/pois, menovesi ja paluuvesi sekä liuos sisään ja ulos (maalämpö) tai ulkolämpötila (ilmalämpö). Kylmäainepiiriin tarvitaan kuumakaasu, imukaasu ja nestelinja. Log p-h -piirros, tulistus, alijäähdytys, arvio ja paineanturin tarkistus vaativat lisäksi matala- ja korkeapaineen. Käyttövesijaksot tunnistetaan vaihtoventtiilin tai käyttövesilatauksen tilasta. Ilman korkeapainetta lauhtumislämpötila arvioidaan (≈), ilman matalapainetta tulistus ja log p-h jäävät pois. Jos tc ja t0 näyttävät usean asteen väärää, tarkista paineiden tyyppi (`pressure_type`). YAML-esimerkki on englanninkielisessä osiossa.
 
 Vain ViCarella toimivat anturien automaattinen tunnistus, käytöstä poistettujen anturien lista, käyntivaiheet (esivalmistelu, tauko, sulatus, jäähdytys) ja tapahtumaloki. Oma vaiheanturi toimii, jos se antaa samat arvot (`preparing`, `heating`, `pause`, `cooling`, `preparing-defrost`, `defrost`, `passive-defrost`, `off`); muuten kortti seuraa pelkkää kompressoria, eikä ilmalämpöpumpun sulatus näy.
 

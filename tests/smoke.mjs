@@ -832,6 +832,84 @@ describe("compressor speed in the trend", () => {
   });
 });
 
+describe("review fixes", { concurrency: 3 }, () => {
+  test("history and pressure sensor check also with the trend hidden", async () => {
+    const { page, errors } = await open("cycle=30&fault=hp");
+    const r = await page.evaluate(async () => {
+      const old = document.querySelector("vicare-heatpump-card");
+      const c = document.createElement("vicare-heatpump-card");
+      c.setConfig({ ...old._config, show_trend: false });
+      c.hass = old._hass;
+      old.after(c);
+      await new Promise((f) => setTimeout(f, 1500));
+      return { hist: !!c._hist, hp: !!c._sensorFault().hp };
+    });
+    assert.deepEqual(r, { hist: true, hp: true });
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("an unavailable blip does not restart the run time", async () => {
+    const { page, errors } = await open("cycle=30");
+    const r = await page.evaluate(async () => {
+      const c = document.querySelector("vicare-heatpump-card"), eid = c._roles.compressor, h0 = c._hass;
+      const before = c._runMinutes();
+      const set = (state) => { const now = new Date().toISOString(); c.hass = { ...c._hass, states: { ...c._hass.states, [eid]: { ...h0.states[eid], state, last_changed: now, last_updated: now } } }; };
+      set("unavailable");
+      await new Promise((f) => setTimeout(f, 50));
+      set("on");
+      return { before: Math.round(before), after: Math.round(c._runMinutes()) };
+    });
+    assert.ok(r.before >= 20 && r.after >= r.before, JSON.stringify(r));
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("a ground source unit in cooling is not assessed as heating", async () => {
+    const { page, errors } = await open("phase=cooling&cycle=30&lang=en");
+    const r = await sr(page, async (root) => {
+      root.getElementById("phbtn").click();
+      await new Promise((f) => setTimeout(f, 300));
+      const a = root.querySelector(".phass");
+      return { note: /In cooling the heat exchangers/.test(a?.textContent || ""), bad: a?.querySelectorAll("li.bad, li.warn").length ?? -1 };
+    });
+    assert.deepEqual(r, { note: true, bad: 0 });
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("pressure warning shown once; axis on local clock hours; labels not repeated", async () => {
+    const { page, errors } = await open("cycle=30&fault=hp");
+    const r = await sr(page, async (root) => {
+      root.getElementById("phbtn").click();
+      await new Promise((f) => setTimeout(f, 300));
+      const sf = root.getElementById("sfault");
+      const shown = [...root.querySelectorAll(".sfaults, .sfault")].filter((e) => e.getClientRects().length).length;
+      const axis = [...root.querySelectorAll("#charts svg.axis text")].map((t) => t.textContent);
+      const dup = [...root.querySelectorAll("#charts svg:not(.axis):not(.band)")].map((svg) => { const l = [...svg.querySelectorAll("text.ax:not(.ttl)")].map((t) => t.textContent); return new Set(l).size === l.length; });
+      return { hiddenOk: !sf || !sf.hidden || getComputedStyle(sf).display === "none", shown, axis, dup };
+    });
+    assert.ok(r.hiddenOk);
+    assert.ok(r.shown <= 1, JSON.stringify(r));
+    // every tick a whole local hour divisible by three, or a date at midnight
+    for (const l of r.axis) assert.match(l, /^(?:(?:0[0369]|1[258]|2[1])[.:]00|\d{1,2}\.\d{1,2}\.?|\d{1,2}\/\d{1,2})$/, l);
+    assert.ok(r.dup.every(Boolean), JSON.stringify(r.dup));
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+  test("refrigerant names are normalised, unknown ones are an error", async () => {
+    const { page, errors } = await open("");
+    const r = await page.evaluate(() => {
+      const c = document.querySelector("vicare-heatpump-card"), base = { ...c._config };
+      const out = [];
+      for (const n of ["r-32", "R 410a", "r134A", "R454b"]) { c.setConfig({ ...base, refrigerant: n }); out.push(c._config.refrigerant); }
+      try { c.setConfig({ ...base, refrigerant: "R999" }); out.push("no error"); } catch (e) { out.push("error"); }
+      c.setConfig(base);
+      return out;
+    });
+    assert.deepEqual(r, ["R32", "R410A", "R134a", "R454B", "error"]);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
+
 describe("settling time", () => {
   test("defaults to 5 min for a ground source and 7 min for an air source; a set value wins", async () => {
     const out = {};
