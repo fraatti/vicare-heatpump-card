@@ -769,6 +769,46 @@ describe("phone view: circuit name without a value", () => {
   });
 });
 
+describe("value pills", { concurrency: 2 }, () => {
+  for (const [src, w] of [["ground", 390], ["ground", 700], ["ground", 1000], ["ground", 1800], ["air", 390], ["air", 700], ["air", 1800]])
+    test(`numbers centred, no text on a pill (${src}, ${w} px)`, async () => {
+      const { page, errors } = await open(`source=${src}&lang=fi&cycle=30`, { width: w, height: 900 });
+      const r = await page.evaluate(async () => {
+        document.getElementById("host").style.maxWidth = "none";
+        await new Promise((f) => setTimeout(f, 600));
+        const c = document.querySelector("vicare-heatpump-card"), svg = c.shadowRoot.querySelector("#diagram svg");
+        const cv = document.createElement("canvas").getContext("2d");
+        const bad = [];
+        const vis = (e) => e.getClientRects().length && getComputedStyle(e).display !== "none" && getComputedStyle(e).visibility !== "hidden";
+        // ink of a text in screen px from the font metrics (descenders included, line spacing not)
+        const ink = (t) => {
+          const cs = getComputedStyle(t), k = t.getScreenCTM().a, fs = parseFloat(cs.fontSize);
+          cv.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
+          const m = cv.measureText(t.textContent), q = t.getBoundingClientRect();
+          const base = svg.createSVGPoint(); const p0 = t.getStartPositionOfChar(0); base.x = p0.x; base.y = p0.y;
+          const y = base.matrixTransform(t.getScreenCTM()).y;
+          return { l: q.left, r: q.right, top: y - (m.actualBoundingBoxAscent / 100) * fs * k, bot: y + (m.actualBoundingBoxDescent / 100) * fs * k, digTop: y - (cv.measureText("0123456789").actualBoundingBoxAscent / 100) * fs * k, base: y };
+        };
+        const texts = [...svg.querySelectorAll("text")].filter((t) => t.textContent.trim() && t.textContent !== "–" && vis(t));
+        for (const pill of svg.querySelectorAll("rect.pill")) {
+          if (!+pill.getAttribute("width") || !vis(pill)) continue;
+          const p = pill.getBoundingClientRect(), num = pill.nextElementSibling, n = ink(num);
+          const off = (n.digTop + n.base) / 2 - (p.top + p.bottom) / 2;
+          if (Math.abs(off) > 0.6) bad.push(`${num.textContent} off ${off.toFixed(2)}`);
+          for (const t of texts) {
+            if (t === num) continue;
+            const q = ink(t);
+            if (q.l < p.right - 1 && q.r > p.left + 1 && q.top < p.bottom + 1 && q.bot > p.top - 1) bad.push(`${t.textContent} on ${num.textContent}`);
+          }
+        }
+        return bad;
+      });
+      assert.deepEqual(r, []);
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+});
+
 describe("settling time", () => {
   test("defaults to 5 min for a ground source and 7 min for an air source; a set value wins", async () => {
     const out = {};

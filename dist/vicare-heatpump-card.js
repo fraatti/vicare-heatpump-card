@@ -2202,6 +2202,22 @@ class VicareHeatpumpCard extends HTMLElement {
       for (const a of ["d", "x1", "x2", "y1", "y2"]) if (o.hasAttribute(a)) c.setAttribute(a, o.getAttribute(a));
     }
   }
+  /* Height of the digits above the baseline, as a fraction of the font size, for the font the text is drawn in.
+     Measured at a large size: at the real size the browser rounds, and the text box (getBBox) changes with the zoom. */
+  _digitHeight(t) {
+    const cs = getComputedStyle(t);
+    const font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
+    this._dmc ??= {};
+    if (this._dmc[font] !== undefined) return this._dmc[font];
+    const cx = (this._dmCtx ??= document.createElement("canvas").getContext("2d"));
+    let h = null;
+    if (cx) {
+      cx.font = font;
+      const a = cx.measureText("0123456789").actualBoundingBoxAscent;
+      if (a > 30 && a < 100) h = a / 100;
+    }
+    return (this._dmc[font] = h);
+  }
   _layoutPills() {
     const svg = this.shadowRoot.getElementById("diagram")?.querySelector("svg");
     if (!svg) return;
@@ -2210,12 +2226,24 @@ class VicareHeatpumpCard extends HTMLElement {
       let b;
       try { b = t.getBBox(); } catch (e) { continue; }
       if (!b || !b.width || t.textContent === "–") { r.setAttribute("width", 0); continue; }
-      const px = 6, py = 1.5;
+      // The text's box is the font's line box (ascent + descent), and digits fill only its upper middle: a pill
+      // around that box shows the number off centre. Centre the pill on the digits: from the baseline to their top.
+      const dig = this._digitHeight(t), fs = parseFloat(getComputedStyle(t).fontSize), px = 6;
+      let top, h, base = NaN;
+      try { base = t.getStartPositionOfChar(0).y; } catch (e) { /* not laid out */ }
+      if (dig && fs && isFinite(base)) {
+        const pad = fs * 0.27;
+        top = base - dig * fs - pad;
+        h = dig * fs + 2 * pad;
+      } else {
+        top = b.y - 1.5;
+        h = b.height + 3;
+      }
       r.setAttribute("x", (b.x - px).toFixed(1));
-      r.setAttribute("y", (b.y - py).toFixed(1));
+      r.setAttribute("y", top.toFixed(1));
       r.setAttribute("width", (b.width + 2 * px).toFixed(1));
-      r.setAttribute("height", (b.height + 2 * py).toFixed(1));
-      r.setAttribute("rx", ((b.height + 2 * py) / 2).toFixed(1));
+      r.setAttribute("height", h.toFixed(1));
+      r.setAttribute("rx", (h / 2).toFixed(1));
     }
     this._fitCircuitName(svg);
   }
@@ -2670,8 +2698,8 @@ class VicareHeatpumpCard extends HTMLElement {
     const col = (this._coll = !air && grd ? VHP_COLLECTOR[this._config.collector] || null : null);
     const lbl = (this._lbl = (x, y, role, cap, anchor = "middle", id = role, role2 = null) => `
       <g class="val" data-role="${role}"><text x="${x}" y="${y}" text-anchor="${anchor}" class="cap">${cap}</text>
-      <text x="${x}" y="${y}" dy="1.3em" text-anchor="${anchor}" class="num" id="v_${id}">–</text></g>${
-        role2 ? `<g class="val" data-role="${role2}"><text x="${x}" y="${y}" dy="2.55em" text-anchor="${anchor}" class="num sub" id="v_${id}_p">–</text></g>` : ""
+      <text x="${x}" y="${y}" dy="1.36em" text-anchor="${anchor}" class="num" id="v_${id}">–</text></g>${
+        role2 ? `<g class="val" data-role="${role2}"><text x="${x}" y="${y}" dy="2.63em" text-anchor="${anchor}" class="num sub" id="v_${id}_p">–</text></g>` : ""
       }`);
     const HL = (this._hl = this._heatLayout());
     return `
