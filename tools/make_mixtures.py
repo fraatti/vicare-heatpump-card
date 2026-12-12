@@ -174,7 +174,7 @@ def build(name, comps, mf):
 
     # isotherms: liquid (above the bubble pressure), the two-phase step, vapour down to 1 bar
     iso = []
-    for T_iso in range(-20, 121, 20):
+    for T_iso in range(-30, 121, 10):  # every 10 K, like tools/make_iso.py
         pts = []
         if T_iso <= t_top:
             lq, vp = sat_row(T_iso, 0), sat_row(T_iso, 1)
