@@ -58,6 +58,8 @@ refrigerant: R410A       # R410A, R32, R290, R134a, R407C, R452B, R454B, R454C
 hours: 24                # 6, 24 or 48; the buttons change it on the fly
 ```
 
+**Where the settings are:** open the dashboard, choose ✏️ *Edit dashboard* (top right), then click the card (or *Edit* in its ⋮ menu). The visual editor shows every option below with its default; *Sensors* lets you pick an entity for any role, and *Show code editor* switches to YAML. The card's language follows your Home Assistant profile (Profile → Language) unless *Language* is set on the card.
+
 | Option | Default | Description |
 |---|---|---|
 | `device_id` | first ViCare heat pump | Device to show |
@@ -168,6 +170,8 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 2. Ota käyttöön kylmäainepiirin anturit (kuumakaasu, imukaasu, nestelinja, alijäähdytys, tulistus). Kortti luettelee käytöstä poistetut anturit, ja ylläpitäjä voi ottaa ne käyttöön kortin *Ota käyttöön* -napista. Laitteelta puuttuvat anturit kortti listaa erikseen.
 3. Lisää kortti kortinvalitsimesta (*ViCare Heat Pump Card*).
 
+**Asetukset** löytyvät kortin omasta editorista: avaa kojelauta, valitse oikeasta yläkulmasta ✏️ *Muokkaa kojelautaa* ja napsauta korttia (tai kortin ⋮-valikosta *Muokkaa*). Visuaalinen editori näyttää kaikki asetukset oletusarvoineen (asetusten selitykset ovat englanninkielisessä taulukossa); *Anturit*-kohdasta voi valita minkä tahansa roolin entiteetin, ja *Näytä koodieditori* vaihtaa YAML-muotoon. Kortin kieli seuraa Home Assistantin profiilin kieltä (Profiili → Kieli), ellei kortille ole valittu *Kieli*-asetusta (`language: fi`).
+
 **Käyttö**
 - Raahaa kuvaajaa tai liukusäädintä, niin kaavio näyttää valitun hetken. ‹ ja › vaihtavat päivää, ▶ toistaa historiaa, ⤢ suurentaa kuvaajat ja näyttää lukemat kohdistimen kohdalla, *Nyt* palaa nykyhetkeen.
 - *log p-h* avaa kiertoprosessin piirroksen ja arvion, kun kompressori on käynyt vähintään 10 minuuttia. Piirroksessa on isotermit, isentroopit, tiheys- ja höyrypitoisuuskäyrät (valittavissa), ihannepuristuksen piste 2s, energiatase, kierron COP ja kompressorin hyötysuhde. Kun viet hiiren tai napautat kohtaa, alle tulee selitys ja kohdan arvot; ⓘ avaa lyhyen lukuohjeen, ja piirroksen voi suurentaa.
@@ -216,6 +220,8 @@ Kortet visar Viessmann-värmepumpens köldmediekrets på samma sätt som aggrega
 2. Aktivera köldmediekretsens givare (hetgas, suggas, vätskeledning, underkylning, överhettning); de flesta är inaktiverade från början. Kortet listar de inaktiverade givarna och en administratör kan aktivera dem med knappen *Aktivera*. Givare som aggregatet saknar listas separat.
 3. Lägg till kortet från kortväljaren (*ViCare Heat Pump Card*).
 
+**Inställningar** finns i kortets egen editor: öppna instrumentpanelen, välj ✏️ *Redigera instrumentpanel* uppe till höger och klicka på kortet (eller *Redigera* i kortets ⋮-meny). Den visuella editorn visar alla inställningar med sina standardvärden; under *Givare* kan du välja en entitet för varje roll, och *Visa kodredigerare* växlar till YAML. Kortets språk följer språket i Home Assistant-profilen (Profil → Språk) om inte *Språk* är valt på kortet (`language: sv`).
+
 **Loggbok** (`examples/`): skriptet `vicare_logbook.py` sparar aggregatets loggbok, eller på nyare modeller dess status-, info-, service- och felmeddelanden. Lägg till `--lang sv` i kommandot för svenska texter.
 
 **Tryckgivarfel.** En drivande tryckgivare ger rimliga men felaktiga värden och oftast ingen felkod. Kortet varnar när hög- eller lågtrycket är fysikaliskt omöjligt under en stabil körning, anger vilken givare som är misstänkt och utelämnar kontrollerna som beror på den.
@@ -236,6 +242,8 @@ Die Karte zeigt den Kältekreis einer Viessmann-Wärmepumpe so wie das Servicedi
 1. Einstellungen → *Marketplace* → *Add from link* → Adresse dieses Repositorys (ab Home Assistant 2026.11; in älteren Versionen HACS → ⋮ → *Custom repositories*, Typ *Dashboard*). Oder `dist/vicare-heatpump-card.js` nach `/config/www/` kopieren und die Ressource `/local/vicare-heatpump-card.js?v=1` (JavaScript-Modul) hinzufügen.
 2. Die Sensoren des Kältekreises aktivieren (Heißgas, Sauggas, Flüssiggas, Unterkühlung, Überhitzung); die meisten sind standardmäßig deaktiviert. Die Karte listet die deaktivierten Sensoren auf, ein Administrator kann sie mit *Aktivieren* einschalten. Sensoren, die das Gerät nicht hat, werden getrennt aufgeführt.
 3. Die Karte über die Kartenauswahl hinzufügen (*ViCare Heat Pump Card*).
+
+**Einstellungen** stehen im Editor der Karte: Dashboard öffnen, oben rechts ✏️ *Dashboard bearbeiten* wählen und die Karte anklicken (oder *Bearbeiten* im ⋮-Menü der Karte). Der visuelle Editor zeigt alle Optionen mit ihren Standardwerten; unter *Sensoren* lässt sich jeder Rolle eine Entität zuweisen, *Code-Editor anzeigen* wechselt zu YAML. Die Sprache der Karte folgt dem Home-Assistant-Profil (Profil → Sprache), außer *Sprache* ist an der Karte gesetzt (`language: de`).
 
 **Logbuch** (`examples/`): Das Skript `vicare_logbook.py` speichert das Logbuch des Geräts bzw. bei neueren Modellen die Status-, Info-, Service- und Störungsmeldungen. Für deutsche Texte `--lang de` an den Befehl anhängen.
 
