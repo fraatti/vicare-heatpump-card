@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.16.0";
+const VHP_VERSION = "1.16.1";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -94,7 +94,8 @@ const VHP_I18N = {
     logbook: "Tapahtumaloki",
     log_short: "Loki",
     ev: { prep: "Liuospumppu käynnistyi", start: "Kompressori käynnistyi", stop: "Kompressori pysähtyi", valve: "Vaihtoventtiili", valve_on: "Vaihtoventtiili käyttövedelle", valve_off: "Vaihtoventtiili lämmitykselle", info: "Liuospumppu pysähtyi", defrost: "Sulatus", other: "Muu tapahtuma" },
-    ev_reason: { on_hyst: "päällekytkentähystereesi saavutettu", demand: "tehokäsky", off_hyst: "poiskytkentähystereesi saavutettu", temp_rise: "lämpötila saavutettu", circuit_change: "hydr. piirin vaihto", heating: "lämmitys", dhw: "käyttövesi" },
+    ev_reason: { on_hyst: "päällekytkentähystereesi saavutettu", demand: "tehokäsky", off_hyst: "poiskytkentähystereesi saavutettu", temp_rise: "lämpötila saavutettu", circuit_change: "hydr. piirin vaihto", lift_limit: "käyttövesi; höyrystimen ja lauhduttimen lämpötilaeron raja, kylmäainepiirin ilmoitus 07", dhw_done: "käyttövesi lämmitetty", heating: "lämmitys", dhw: "käyttövesi" },
+    ev_unknown: "syy ei tiedossa, ViCare-koodi {c}",
     ev_legend: { start: "käynnistys", stop: "pysähdys", prep: "liuospumppu", prerun: "esikäynti", valve: "venttiili", defrost: "sulatus", info: "tila", other: "muu" },
     log_error: "Viimeisin lokin haku epäonnistui: {msg}",
     log_none: "Ei tapahtumia valitulta ajalta.",
@@ -302,7 +303,8 @@ const VHP_I18N = {
     logbook: "Logbook",
     log_short: "Log",
     ev: { prep: "Brine pump started", start: "Compressor started", stop: "Compressor stopped", valve: "3-way valve", valve_on: "3-way valve to hot water", valve_off: "3-way valve to heating", info: "Brine pump stopped", defrost: "Defrost", other: "Other event" },
-    ev_reason: { on_hyst: "switch-on hysteresis reached", demand: "output demand", off_hyst: "switch-off hysteresis reached", temp_rise: "temperature reached", circuit_change: "hydraulic circuit change", heating: "heating", dhw: "hot water" },
+    ev_reason: { on_hyst: "switch-on hysteresis reached", demand: "output demand", off_hyst: "switch-off hysteresis reached", temp_rise: "temperature reached", circuit_change: "hydraulic circuit change", lift_limit: "hot water; evaporator–condenser temperature difference limit, refrigerant circuit message 07", dhw_done: "hot water done", heating: "heating", dhw: "hot water" },
+    ev_unknown: "reason not known, ViCare code {c}",
     ev_legend: { start: "start", stop: "stop", prep: "brine pump", prerun: "pre-run", valve: "valve", defrost: "defrost", info: "status", other: "other" },
     log_error: "Last logbook fetch failed: {msg}",
     log_none: "No events in the selected period.",
@@ -513,7 +515,8 @@ const VHP_I18N_SV = {
     logbook: "Loggbok",
     log_short: "Logg",
     ev: { prep: "Köldbärarpump startade", start: "Kompressor startade", stop: "Kompressor stoppade", valve: "Växelventil", valve_on: "Växelventil till varmvatten", valve_off: "Växelventil till värme", info: "Köldbärarpump stoppade", defrost: "Avfrostning", other: "Övrig händelse" },
-    ev_reason: { on_hyst: "tillslagshysteres nådd", demand: "effektbegäran", off_hyst: "frånslagshysteres nådd", temp_rise: "temperatur uppnådd", circuit_change: "byte av hydraulisk krets", heating: "värme", dhw: "varmvatten" },
+    ev_reason: { on_hyst: "tillslagshysteres nådd", demand: "effektbegäran", off_hyst: "frånslagshysteres nådd", temp_rise: "temperatur uppnådd", circuit_change: "byte av hydraulisk krets", lift_limit: "varmvatten; gräns för temperaturskillnaden förångare–kondensor, köldmediekretsens meddelande 07", dhw_done: "varmvatten klart", heating: "värme", dhw: "varmvatten" },
+    ev_unknown: "orsak okänd, ViCare-kod {c}",
     ev_legend: { start: "start", stop: "stopp", prep: "köldbärarpump", prerun: "förkörning", valve: "ventil", defrost: "avfrostning", info: "status", other: "övrigt" },
     log_error: "Senaste hämtningen av loggboken misslyckades: {msg}",
     log_none: "Inga händelser under vald period.",
@@ -721,7 +724,8 @@ const VHP_I18N_DE = {
     logbook: "Logbuch",
     log_short: "Log",
     ev: { prep: "Solepumpe ein", start: "Verdichter ein", stop: "Verdichter aus", valve: "Umschaltventil", valve_on: "Umschaltventil auf Warmwasser", valve_off: "Umschaltventil auf Heizen", info: "Solepumpe aus", defrost: "Abtauung", other: "Sonstiges Ereignis" },
-    ev_reason: { on_hyst: "Einschalthysterese erreicht", demand: "Leistungsanforderung", off_hyst: "Ausschalthysterese erreicht", temp_rise: "Temperatur erreicht", circuit_change: "Wechsel Hydraulikkreis", heating: "Heizen", dhw: "Warmwasser" },
+    ev_reason: { on_hyst: "Einschalthysterese erreicht", demand: "Leistungsanforderung", off_hyst: "Ausschalthysterese erreicht", temp_rise: "Temperatur erreicht", circuit_change: "Wechsel Hydraulikkreis", lift_limit: "Warmwasser; Grenze der Temperaturdifferenz Verdampfer–Verflüssiger, Kältekreismeldung 07", dhw_done: "Warmwasser fertig", heating: "Heizen", dhw: "Warmwasser" },
+    ev_unknown: "Grund unbekannt, ViCare-Code {c}",
     ev_legend: { start: "Start", stop: "Stopp", prep: "Solepumpe", prerun: "Vorlaufphase", valve: "Ventil", defrost: "Abtauung", info: "Status", other: "Sonstiges" },
     log_error: "Letzter Logbuchabruf fehlgeschlagen: {msg}",
     log_none: "Keine Ereignisse im gewählten Zeitraum.",
@@ -1652,7 +1656,9 @@ class VicareHeatpumpCard extends HTMLElement {
     if (e.k === "other" && e.x) return e.x;
     if (e.r === undefined) return e.x || i.ev[e.k] + (e.w ? ` (${e.w})` : ""); // older script versions
     const base = e.k === "valve" ? i.ev[e.o ? "valve_on" : "valve_off"] : i.ev[e.k];
-    const parts = [e.r, e.c].filter(Boolean).map((p) => i.ev_reason[p] || p);
+    // a reason the script could not name is the raw ViCare code: say so instead of showing it as a cause
+    const reason = e.r && (i.ev_reason[e.r] || i.ev_unknown.replace("{c}", e.r));
+    const parts = [reason, e.c && (i.ev_reason[e.c] || e.c)].filter(Boolean);
     return base + (parts.length ? ` (${parts.join(", ")})` : "");
   }
   _renderLog() {

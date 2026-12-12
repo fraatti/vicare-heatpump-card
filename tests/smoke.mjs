@@ -441,6 +441,25 @@ describe("review fixes (1.13.0)", { concurrency: 3 }, () => {
     assert.deepEqual(errors, []);
     await page.close();
   });
+  test("logbook reasons: known keys translated, raw ViCare codes shown as unknown", async () => {
+    const { page, errors } = await open("logbook=1&lang=fi");
+    const r = await page.evaluate(() => {
+      const c = document.querySelector("vicare-heatpump-card");
+      const T = (e) => c._evText(e);
+      return {
+        raw: T({ k: "stop", r: "Inverter_Under_voltage", c: "heating" }),
+        done: T({ k: "stop", r: "dhw_done" }),
+        lift: T({ k: "stop", r: "lift_limit" }),
+        hyst: T({ k: "stop", r: "off_hyst", c: "heating" }),
+      };
+    });
+    assert.equal(r.raw, "Kompressori pysähtyi (syy ei tiedossa, ViCare-koodi Inverter_Under_voltage, lämmitys)");
+    assert.equal(r.done, "Kompressori pysähtyi (käyttövesi lämmitetty)");
+    assert.match(r.lift, /lämpötilaeron raja, kylmäainepiirin ilmoitus 07\)$/);
+    assert.equal(r.hyst, "Kompressori pysähtyi (poiskytkentähystereesi saavutettu, lämmitys)");
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
   test("p-h level labels keep clear of the cycle points", async () => {
     for (const w of [390, 900]) {
       const { page, errors } = await open("lang=en", { width: w, height: 900 });

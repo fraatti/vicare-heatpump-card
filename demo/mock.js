@@ -185,7 +185,7 @@
       const c = at(t).compressor;
       if (c !== prev) {
         if (c === "on") evs.push({ t: wall(t - 60000), k: "prep", r: "heating" }, { t: wall(t), k: "start", r: "heating" });
-        else evs.push({ t: wall(t), k: "stop", r: evs.length === 7 ? "Inverter_Under_voltage" : "hysteresis", c: "heating" });
+        else evs.push({ t: wall(t), k: "stop", r: evs.length === 7 ? "Inverter_Under_voltage" : "off_hyst", c: "heating" });
         prev = c;
       }
     }

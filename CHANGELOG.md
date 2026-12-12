@@ -2,6 +2,12 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.16.1 – 2026-12-12
+
+### Fixed
+- Logbook: a stop reason the script could not name is no longer shown as if it were the cause. ViCare's raw code names are misleading (e.g. `Inverter_Under_voltage` at an ordinary end of a hot water charge, with normal mains voltage), so the card and the script now say "reason not known, ViCare code …".
+- `vicare_logbook.py`: model-specific meanings, used only on the Vitocal 333-G (modelId `CU401B_G…`), checked against the unit's own event memory: `Inverter_Under_voltage` = hot water done, `Inverter_Heatsink_fan_fault` = hot water stop at the evaporator–condenser temperature difference limit (refrigerant circuit message 07), `Liquid_Temp_1` = 3-way valve back to heating. Other models keep the generic texts, because their codes and limits can differ. The script caches the modelId (one extra API call once) and rewrites the interpretation column of the CSV when a text changes.
+
 ## 1.16.0 – 2026-12-12
 
 ### Changed

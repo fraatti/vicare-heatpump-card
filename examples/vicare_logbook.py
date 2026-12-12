@@ -46,6 +46,24 @@ REASONS = {  # API event name -> reason key (card and texts below)
     "Inverter_Heatsink_fan_fault": "temp_rise",
     "Liquid_Temp_2": "circuit_change",
 }
+# Model-specific meanings, used only on the listed models (modelId prefix, e.g. CU401B_G_15).
+# Vitocal 333-G (CU401B_G), compared with the unit's own event memory on 12.12.2026:
+# - Inverter_Heatsink_fan_fault (hot water stop) came every time together with the
+#   refrigerant circuit message 07 "Instruction" (evaporator-condenser temperature
+#   difference at the limit of coding 5080); the message clears by itself.
+# - Inverter_Under_voltage is an ordinary end of a hot water charge (the valve turns
+#   back 1 s before the stop, mains voltage normal); no message on the unit.
+# - Liquid_Temp_1 = 3-way valve back to heating.
+# Other models can have other meanings and limits: there the raw code is shown as unknown.
+MODEL_REASONS = {
+    "CU401B_G": {
+        "Inverter_Heatsink_fan_fault": "lift_limit",
+        "Inverter_Under_voltage": "dhw_done",
+        "Liquid_Temp_1": "circuit_change",
+    },
+}
+NO_CIRCUIT = ("dhw_done", "lift_limit")  # the reason already says it; the API circuit can be stale
+MODEL = ""  # modelId of the unit, from the cached ids
 CIRCUIT_KEYS = {"Heizkreis": "heating", "Warmwasser": "dhw", "WW": "dhw"}
 ON, OFF = ("100", "1"), ("0",)
 
@@ -60,6 +78,8 @@ TEXT = {
         "on_hyst": "switch-on hysteresis reached", "demand": "output demand",
         "off_hyst": "switch-off hysteresis reached", "temp_rise": "temperature reached",
         "circuit_change": "hydraulic circuit change",
+        "lift_limit": "hot water; evaporator–condenser temperature difference limit, refrigerant circuit message 07", "dhw_done": "hot water done",
+        "unknown": "reason not known, ViCare code {c}",
         "heating": "heating", "dhw": "hot water",
         "names": {"VERDICHTER1": "Compressor", "PRIMAERQUELLE1": "Brine pump", "WAERMEPUMPE1": "Heat pump"},
         "none": "no events",
@@ -71,6 +91,8 @@ TEXT = {
         "on_hyst": "päällekytkentähystereesi saavutettu", "demand": "tehokäsky",
         "off_hyst": "poiskytkentähystereesi saavutettu", "temp_rise": "lämpötila saavutettu",
         "circuit_change": "hydr. piirin vaihto",
+        "lift_limit": "käyttövesi; höyrystimen ja lauhduttimen lämpötilaeron raja, kylmäainepiirin ilmoitus 07", "dhw_done": "käyttövesi lämmitetty",
+        "unknown": "syy ei tiedossa, ViCare-koodi {c}",
         "heating": "lämmitys", "dhw": "käyttövesi",
         "names": {"VERDICHTER1": "Kompressori", "PRIMAERQUELLE1": "Liuospumppu", "WAERMEPUMPE1": "Lämpöpumppu"},
         "none": "ei tapahtumia",
@@ -82,6 +104,8 @@ TEXT = {
         "on_hyst": "tillslagshysteres nådd", "demand": "effektbegäran",
         "off_hyst": "frånslagshysteres nådd", "temp_rise": "temperatur uppnådd",
         "circuit_change": "byte av hydraulisk krets",
+        "lift_limit": "varmvatten; gräns för temperaturskillnaden förångare–kondensor, köldmediekretsens meddelande 07", "dhw_done": "varmvatten klart",
+        "unknown": "orsak okänd, ViCare-kod {c}",
         "heating": "värme", "dhw": "varmvatten",
         "names": {"VERDICHTER1": "Kompressor", "PRIMAERQUELLE1": "Köldbärarpump", "WAERMEPUMPE1": "Värmepump"},
         "none": "inga händelser",
@@ -93,6 +117,8 @@ TEXT = {
         "on_hyst": "Einschalthysterese erreicht", "demand": "Leistungsanforderung",
         "off_hyst": "Ausschalthysterese erreicht", "temp_rise": "Temperatur erreicht",
         "circuit_change": "Wechsel Hydraulikkreis",
+        "lift_limit": "Warmwasser; Grenze der Temperaturdifferenz Verdampfer–Verflüssiger, Kältekreismeldung 07", "dhw_done": "Warmwasser fertig",
+        "unknown": "Grund unbekannt, ViCare-Code {c}",
         "heating": "Heizen", "dhw": "Warmwasser",
         "names": {"VERDICHTER1": "Verdichter", "PRIMAERQUELLE1": "Solepumpe", "WAERMEPUMPE1": "Wärmepumpe"},
         "none": "keine Ereignisse",
@@ -221,6 +247,15 @@ def msg_interpret(r, lang=None):
     return k, text, circ, o
 
 
+def model_reasons(model):
+    m = (model or "").upper().replace(" ", "_")
+    return next((v for k, v in MODEL_REASONS.items() if m.startswith(k)), {})
+
+
+def reason_of(ev):
+    return model_reasons(MODEL).get(ev) or REASONS.get(ev, ev)
+
+
 def classify(r):
     """(kind, reason key or raw event, circuit key or raw, on) for a row."""
     if is_msg(r):
@@ -229,8 +264,8 @@ def classify(r):
     a, st, ev = r["actor"], r["status"], r["event"]
     valve = "VENTIL" in a.upper() or "UMSCHALT" in a.upper()
     ons = ON if valve else ("100",)  # the valve reports 1/0, others 100/0
-    reason = REASONS.get(ev, ev)
-    circ = CIRCUIT_KEYS.get(r["circuit"], r["circuit"])
+    reason = reason_of(ev)
+    circ = None if reason in NO_CIRCUIT else CIRCUIT_KEYS.get(r["circuit"], r["circuit"])
     if a.startswith("VERDICHTER") and st.isdigit() and 0 < int(st) < 100:
         # 99 is seen when the compressor restarts right after the 10-min pause that follows a hot water run
         return ("start", reason, circ, True)
@@ -257,7 +292,7 @@ def interpret(r, lang=None):
         name = T["names"].get(r["actor"], r["actor"])
         return k, f"{name}: {r['event']} ({r['status']}/{r['info']})"
     base = T["valve_on" if on else "valve_off"] if k == "valve" else T[k]
-    parts = [T.get(reason, reason)] + ([T.get(circ, circ)] if circ else [])
+    parts = [T[reason] if reason in T else T["unknown"].format(c=reason)] + ([T.get(circ, circ)] if circ else [])
     return k, f"{base} ({', '.join(parts)})"
 
 
@@ -291,21 +326,23 @@ def get(path, token, params=None):
 
 
 def device_ids(token):
-    """Installation id, gateway serial and device id, cached in a small file."""
+    """Installation id, gateway serial, device id and model, cached in a small file."""
     try:
         with open(IDS_FILE) as f:
             ids = json.load(f)
-        if all(ids.get(k) is not None for k in ("installation", "gateway", "device")):
+        if all(ids.get(k) is not None for k in ("installation", "gateway", "device", "model")):
             return ids
+        old = ids
     except (OSError, ValueError):
-        pass
+        old = {}
     data = get("/iot/v2/equipment/installations", token, {"includeGateways": "true"}).get("data", [])
     for ins in data:
         for gw in ins.get("gateways", []):
             devices = gw.get("devices", [])
             heat = [d for d in devices if d.get("deviceType") == "heating"]
-            ids = {"installation": ins["id"], "gateway": gw["serial"],
-                   "device": (heat[0]["id"] if heat else "0")}
+            ids = {**old, "installation": ins["id"], "gateway": gw["serial"],
+                   "device": (heat[0]["id"] if heat else "0"),
+                   "model": (heat[0].get("modelId") or "") if heat else ""}
             with open(IDS_FILE, "w") as f:
                 json.dump(ids, f)
             return ids
@@ -323,7 +360,9 @@ def save_ids(ids):
 
 def fetch_rows(token):
     """New-format rows from the logbook, or from the active messages on units without one."""
+    global MODEL
     ids = device_ids(token)
+    MODEL = ids.get("model") or ""
     if ids.get("mode") == "logbook":  # once found, a failing call is an error, not a reason to switch
         feat = get(device_path(ids) + "/device.messages.logbook", token)
         feat = feat.get("data", feat)
@@ -488,8 +527,33 @@ def describe(r):
     return f"{short_time(r['time'])} {what}"
 
 
+def load_model():
+    """modelId from the cached ids, so that the texts are right also when the API call fails."""
+    global MODEL
+    try:
+        with open(IDS_FILE) as f:
+            MODEL = json.load(f).get("model") or ""
+    except (OSError, ValueError):
+        pass
+
+
+def refresh_csv(rows):
+    """Rewrites the interpretation column when the texts have changed (e.g. a code got its meaning)."""
+    changed = False
+    for r in rows:
+        t = interpret(r)[1]
+        if r.get("interpretation") != t:
+            r["interpretation"], changed = t, True
+    if changed:
+        with open(CSV_FILE, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, delimiter=";", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+
+
 def main():
     out = {"new": 0, "error": None, "unknown": []}
+    load_model()
     try:
         rows_now = fetch_rows(read_token())
         known = {key(r) for r in load_csv()}
@@ -501,7 +565,12 @@ def main():
         out["unknown"] = [describe(r) for r in new if kind(r) == "other"]
     except Exception as exc:  # the sensor still shows the stored history
         out["error"] = str(exc)[:200]
-    rows = sorted(load_csv(), key=lambda r: r["time"])
+    rows = load_csv()
+    try:
+        refresh_csv(rows)
+    except OSError:
+        pass
+    rows = sorted(rows, key=lambda r: r["time"])
     last = rows[-SHOW:][::-1]
     out["state"] = describe(last[0])[:250] if last else TEXT[LANG]["none"]
     out["latest_time"] = last[0]["time"] if last else None
