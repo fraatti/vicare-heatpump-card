@@ -543,10 +543,10 @@ describe("log p-h chart: explanations, families, enlarge", { concurrency: 2 }, (
         sr.querySelector('[data-ph="help"]').click(); await wait();
         return { h0, h1, n0, n1, help: sr.querySelectorAll(".phhelp li").length };
       });
-      assert.ok(r.h1 > r.h0 * 1.2, JSON.stringify(r));
+      assert.ok(r.h1 > r.h0, JSON.stringify(r));
       assert.equal(r.n0, 0);
       assert.ok(r.n1 > 3);
-      assert.equal(r.help, 8);
+      assert.equal(r.help, 10);
       assert.deepEqual(errors, []);
       await page.close();
     });

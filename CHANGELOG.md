@@ -2,6 +2,24 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.17.0 – 2026-12-12
+
+### Added
+- log p-h: a saturation temperature scale (dew point, °C) on the right, so the evaporating and condensing temperatures read directly from the chart.
+- log p-h: in the enlarged chart isotherms every 10 K.
+
+### Changed
+- log p-h readability (after a review at phone, tablet, desktop and wide widths, light and dark):
+  - all labels are drawn last and keep clear of the dome, the cycle lines and the level lines (e.g. "−20 °C" no longer reads "20 °C"); isotherm labels are placed on the line itself; the critical point's label sits inside the dome.
+  - the axes reach past the hot gas point and the critical point (point 2 and the top of the dome were cut off for R290, R134a, R407C and R454C or a cold air source cycle).
+  - taller chart (up to 420 px; enlarged at least half the window height); passing checks shown as compact chips when enlarged; on a phone the enlarged chart is wider and scrolls sideways.
+  - pressure ticks chosen by priority (1-2-5 first), none crowding the first enthalpy label; axis titles "p bar", "°C" and "h kJ/kg" at the ends of the axes.
+  - text grows with the chart; isentropes and density lines with more contrast in dark themes; units on the first isentrope and density labels and in the read-out.
+  - isotherms colour-capped so they do not compete with the cycle, and dotted inside the dome where they would look like grid lines.
+  - colour-blind friendlier: the expansion line is dashed, isentropes long dashes, density lines short dashes; arrows in the middle of the cycle lines, clear of the points.
+  - no phase tint above the critical pressure (supercritical).
+  - with a mouse a click locks the pick (moving only previews while nothing is locked); the help button's tooltip is its title; the explanation no longer repeats the point number; the help explains the cycle colours, the °C scale and the units.
+
 ## 1.16.2 – 2026-12-12
 
 ### Changed
