@@ -4,6 +4,10 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 
 ## Unreleased
 
+### Added
+- Every assessment row (superheat, subcooling, hot gas, approaches, ΔT, isentropic efficiency) opens an explanation below it on a tap or click: what the value is, its guide range here and the calculation with the values shown. The clicked row stays where it is (the page scrolls by any shift above it).
+- The card's own tooltip replaces the browser's everywhere (buttons, chips, assessment rows, diagram and chart elements): styled like the card, shown quickly on mouse hover and kept inside the card; never on touch, where the explanations open below their row.
+
 ### Fixed
 - log p-h: the isotherms are tabulated every 10 K with their real liquid part (CoolProp), so in the enlarged chart every isotherm can be picked and they all lean as they should (the extra ones were drawn as straight verticals). A picked line's highlight reaches the chart's edges (it stopped at the last tabulated point inside).
 - log p-h: density lines and isentropes start exactly on the dew line and run to the chart's edge (they stopped at the last tabulated point inside, a few kJ/kg short at both ends); vapour quality lines likewise. Generated densely and simplified (`make_ph_extras.py`, `make_mixtures.py`).

@@ -155,6 +155,7 @@ const VHP_I18N = {
       evap_approach_high: "Suuri ero keruuliuoksen ja höyrystymisen välillä: keruupiirin virtaus voi olla pieni tai höyrystin likainen.",
       cond_approach_high: "Suuri ero lauhtumisen ja menoveden välillä: lämmityspuolen virtaus voi olla pieni tai lauhdutin likainen.",
       cond_approach_neg: "Menovesi on lauhtumislämpötilaa lämpimämpi, mikä ei ole mahdollista: meno- tai korkeapaineanturin lukema on todennäköisesti virheellinen.",
+      guide: "Ohjealue {r}.", from_vicare: "Arvo ViCaren omasta anturista.", from_sensor: "Arvo kuumakaasuanturista.", ret_name: "paluu", d_superheat: "Kuinka paljon imukaasu on höyrystymislämpötilaa t0 lämpimämpää ennen kompressoria (T1). Liian pieni tulistus voi päästää nestettä kompressoriin, liian suuri heikentää höyrystimen tehoa.", d_subcooling: "Kuinka paljon nestelinja (T3) on lauhtumisen kuplapistettä tc′ kylmempää. Kertoo täytöksestä ja siitä, että paisuntaventtiilille tulee pelkkää nestettä.", d_discharge: "Kuumakaasun lämpötila kompressorin jälkeen (T2). Liian korkea lämpötila rasittaa kompressoria ja öljyä.", d_discharge_sh: "Kuumakaasun lämpötila T2 lauhtumislämpötilan tc yläpuolella. Pieni arvo voi tarkoittaa, että kompressori imee nestettä.", d_evap_approach: "Höyrystimestä lähtevän liuoksen ja höyrystymislämpötilan t0 ero. Suuri ero kertoo likaantumisesta, pienestä liuosvirrasta tai vähäisestä täytöksestä.", d_brine_dt: "Liuoksen jäähtyminen höyrystimessä. Kertoo liuosvirrasta suhteessa tehoon: suuri ero tarkoittaa pientä virtaa.", d_air_approach: "Ulkoilman ja höyrystymislämpötilan t0 ero. Suuri ero kertoo jäätymisestä, likaisesta lamellista tai puhaltimen ongelmasta.", d_cond_approach: "Lauhtumislämpötilan tc (kastepiste) ja menoveden ero. Suuri ero kertoo likaantumisesta tai pienestä vesivirrasta.", d_water_dt: "Menoveden ja paluuveden ero. Kertoo vesivirrasta suhteessa tehoon: suuri ero tarkoittaa pientä virtaa.", d_eta_is: "Kuinka lähellä häviötöntä puristusta kompressori toimii: ideaalinen puristustyö h2s − h1 jaettuna todellisella h2 − h1.",
       tc_name: "lauhtuminen", t0_name: "höyrystyminen",
       brine_dt_high: "Suuri keruupiirin ΔT: virtaus voi olla pieni (ilma, suodatin, pumppu).",
       brine_dt_low: "Pieni keruupiirin ΔT: tarkista anturit ja virtaus.",
@@ -366,6 +367,7 @@ const VHP_I18N = {
       evap_approach_high: "Large difference between brine and evaporation: low brine flow or a fouled evaporator.",
       cond_approach_high: "Large difference between condensation and supply water: low water flow or a fouled condenser.",
       cond_approach_neg: "The supply water reads warmer than the condensing temperature, which is not possible: the supply or high pressure reading is probably wrong.",
+      guide: "Guide range {r}.", from_vicare: "Value from ViCare's own sensor.", from_sensor: "Value from the hot gas sensor.", ret_name: "return", d_superheat: "How much warmer the suction gas before the compressor (T1) is than the evaporating temperature t0. Too little superheat can let liquid into the compressor, too much reduces the evaporator's output.", d_subcooling: "How much colder the liquid line (T3) is than the condensing bubble point tc′. Tells about the charge and that only liquid reaches the expansion valve.", d_discharge: "Hot gas temperature after the compressor (T2). Too high a temperature strains the compressor and the oil.", d_discharge_sh: "The hot gas temperature T2 above the condensing temperature tc. A small value can mean the compressor takes in liquid.", d_evap_approach: "Difference between the brine leaving the evaporator and the evaporating temperature t0. A large difference points to fouling, low brine flow or a low charge.", d_brine_dt: "How much the brine cools in the evaporator. Tells the brine flow relative to the output: a large difference means a small flow.", d_air_approach: "Difference between the outdoor air and the evaporating temperature t0. A large difference points to icing, a dirty coil or a fan problem.", d_cond_approach: "Difference between the condensing temperature tc (dew point) and the supply water. A large difference points to fouling or low water flow.", d_water_dt: "Difference between supply and return water. Tells the water flow relative to the output: a large difference means a small flow.", d_eta_is: "How close the compressor comes to a loss-free compression: the ideal work h2s − h1 divided by the real h2 − h1.",
       tc_name: "condensing", t0_name: "evaporating",
       brine_dt_high: "High brine ΔT: flow may be low (air, filter, pump).",
       brine_dt_low: "Low brine ΔT: check sensors and flow.",
@@ -580,6 +582,7 @@ const VHP_I18N_SV = {
       evap_approach_high: "Stor skillnad mellan köldbärare och förångning: lågt köldbärarflöde eller smutsig förångare.",
       cond_approach_high: "Stor skillnad mellan kondensering och framledning: lågt flöde i värmekretsen eller smutsig kondensor.",
       cond_approach_neg: "Framledningen visar varmare än kondenseringstemperaturen, vilket inte är möjligt: framlednings- eller högtrycksgivaren visar troligen fel.",
+      guide: "Riktvärde {r}.", from_vicare: "Värdet från ViCares egen givare.", from_sensor: "Värdet från hetgasgivaren.", ret_name: "retur", d_superheat: "Hur mycket varmare suggasen före kompressorn (T1) är än förångningstemperaturen t0. För liten överhettning kan släppa in vätska i kompressorn, för stor minskar förångarens effekt.", d_subcooling: "Hur mycket kallare vätskeledningen (T3) är än kondenseringens bubbelpunkt tc′. Visar fyllningen och att bara vätska når expansionsventilen.", d_discharge: "Hetgasens temperatur efter kompressorn (T2). För hög temperatur belastar kompressorn och oljan.", d_discharge_sh: "Hetgastemperaturen T2 över kondenseringstemperaturen tc. Ett litet värde kan betyda att kompressorn suger vätska.", d_evap_approach: "Skillnaden mellan köldbäraren som lämnar förångaren och förångningstemperaturen t0. En stor skillnad tyder på beläggning, litet flöde eller liten fyllning.", d_brine_dt: "Hur mycket köldbäraren kyls i förångaren. Visar flödet i förhållande till effekten: en stor skillnad betyder litet flöde.", d_air_approach: "Skillnaden mellan uteluften och förångningstemperaturen t0. En stor skillnad tyder på isbildning, smutsigt batteri eller fläktfel.", d_cond_approach: "Skillnaden mellan kondenseringstemperaturen tc (daggpunkt) och framledningen. En stor skillnad tyder på beläggning eller litet vattenflöde.", d_water_dt: "Skillnaden mellan framledning och retur. Visar vattenflödet i förhållande till effekten: en stor skillnad betyder litet flöde.", d_eta_is: "Hur nära en förlustfri kompression kompressorn kommer: det ideala arbetet h2s − h1 delat med det verkliga h2 − h1.",
       tc_name: "kondensering", t0_name: "förångning",
       brine_dt_high: "Hög ΔT på köldbäraren: flödet kan vara lågt (luft, filter, pump).",
       brine_dt_low: "Låg ΔT på köldbäraren: kontrollera givare och flöde.",
@@ -791,6 +794,7 @@ const VHP_I18N_DE = {
       evap_approach_high: "Große Differenz zwischen Sole und Verdampfung: geringer Soledurchfluss oder verschmutzter Verdampfer.",
       cond_approach_high: "Große Differenz zwischen Kondensation und Vorlauf: geringer Heizwasserdurchfluss oder verschmutzter Verflüssiger.",
       cond_approach_neg: "Der Vorlauf zeigt wärmer als die Kondensationstemperatur, was nicht möglich ist: Vorlauf- oder Hochdrucksensor zeigt wahrscheinlich falsch.",
+      guide: "Richtbereich {r}.", from_vicare: "Wert vom ViCare-Sensor.", from_sensor: "Wert vom Heißgassensor.", ret_name: "Rücklauf", d_superheat: "Wie viel wärmer das Sauggas vor dem Verdichter (T1) ist als die Verdampfungstemperatur t0. Zu wenig Überhitzung kann Flüssigkeit in den Verdichter lassen, zu viel mindert die Verdampferleistung.", d_subcooling: "Wie viel kälter die Flüssigkeitsleitung (T3) ist als der Siedepunkt der Kondensation tc′. Zeigt die Füllmenge und dass nur Flüssigkeit zum Expansionsventil kommt.", d_discharge: "Heißgastemperatur nach dem Verdichter (T2). Zu hohe Temperatur belastet Verdichter und Öl.", d_discharge_sh: "Heißgastemperatur T2 über der Kondensationstemperatur tc. Ein kleiner Wert kann bedeuten, dass der Verdichter Flüssigkeit ansaugt.", d_evap_approach: "Differenz zwischen der Sole am Verdampferaustritt und der Verdampfungstemperatur t0. Eine große Differenz deutet auf Verschmutzung, geringen Soledurchfluss oder geringe Füllung.", d_brine_dt: "Wie stark die Sole im Verdampfer abkühlt. Zeigt den Durchfluss im Verhältnis zur Leistung: große Differenz heißt kleiner Durchfluss.", d_air_approach: "Differenz zwischen Außenluft und Verdampfungstemperatur t0. Eine große Differenz deutet auf Vereisung, verschmutzten Wärmetauscher oder Ventilatorfehler.", d_cond_approach: "Differenz zwischen Kondensationstemperatur tc (Taupunkt) und Vorlauf. Eine große Differenz deutet auf Verschmutzung oder geringen Wasserdurchfluss.", d_water_dt: "Differenz zwischen Vor- und Rücklauf. Zeigt den Wasserdurchfluss im Verhältnis zur Leistung: große Differenz heißt kleiner Durchfluss.", d_eta_is: "Wie nahe der Verdichter einer verlustfreien Verdichtung kommt: die ideale Arbeit h2s − h1 geteilt durch die wirkliche h2 − h1.",
       tc_name: "Kondensation", t0_name: "Verdampfung",
       brine_dt_high: "Hohes Sole-ΔT: Durchfluss möglicherweise zu gering (Luft, Filter, Pumpe).",
       brine_dt_low: "Geringes Sole-ΔT: Sensoren und Durchfluss prüfen.",
@@ -1402,7 +1406,58 @@ class VicareHeatpumpCard extends HTMLElement {
     return this._hass;
   }
 
+  /* Tooltips: any element with data-tip (or an SVG element with a <title>) shows the card's own styled tooltip on
+     mouse hover, above the element (below it at the card's top), kept inside the card. Taps never show it: on a
+     phone the explanations open below their row instead. */
+  _tipSetup() {
+    if (this._tipOn) return;
+    this._tipOn = true;
+    const root = this.shadowRoot;
+    let timer = null, cur = null;
+    const hide = () => {
+      clearTimeout(timer);
+      cur = null;
+      root.querySelector(".vhptip")?.classList.remove("show");
+    };
+    const tipOf = (el) => {
+      // an SVG element's <title>: taken into data-tip before the browser shows its own
+      const t = [...el.children].find((c) => c.tagName?.toLowerCase() === "title");
+      if (t) { el.dataset.tip = t.textContent; t.remove(); }
+      return el.dataset.tip || "";
+    };
+    root.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const el = e.composedPath().find((n) => n instanceof Element && (n.dataset?.tip !== undefined || [...n.children].some((c) => c.tagName?.toLowerCase() === "title")));
+      if (!el || el === cur) return;
+      hide();
+      const txt = tipOf(el);
+      if (!txt.trim() || el.classList.contains("on")) return; // an open explanation already shows it
+      cur = el;
+      timer = setTimeout(() => {
+        const card = root.querySelector("ha-card");
+        if (!card || !el.isConnected) return;
+        let tip = card.querySelector(":scope > .vhptip");
+        if (!tip) { tip = document.createElement("div"); tip.className = "vhptip"; tip.setAttribute("role", "tooltip"); card.appendChild(tip); }
+        tip.textContent = txt;
+        const c = card.getBoundingClientRect(), r = el.getBoundingClientRect();
+        tip.style.left = "0px"; tip.style.top = "0px";
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        const x = Math.max(8, Math.min(c.width - w - 8, r.left - c.left + r.width / 2 - w / 2));
+        let y = r.top - c.top - h - 6;
+        if (y < 4) y = r.bottom - c.top + 6;
+        tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+        tip.classList.add("show");
+      }, 300);
+    });
+    root.addEventListener("pointerout", (e) => {
+      if (cur && !cur.contains(e.relatedTarget)) hide();
+    });
+    root.addEventListener("pointerdown", hide);
+    window.addEventListener("scroll", hide, { passive: true, capture: true });
+  }
+
   connectedCallback() {
+    this._tipSetup();
     this._timer = setInterval(() => {
       if (this._t === null && !this._end && this._config?.show_trend && this._hass) this._loadHistory();
     }, 5 * 60 * 1000);
@@ -1887,7 +1942,7 @@ class VicareHeatpumpCard extends HTMLElement {
           <div class="title">${vhpEsc(title)}</div>
           <span class="chip mode" id="mode"></span>
           <span class="when" id="when"></span>
-          <button class="btn" id="phbtn" aria-pressed="false" title="${i.ph_title}">${i.ph_button}</button>
+          <button class="btn" id="phbtn" aria-pressed="false" data-tip="${i.ph_title}">${i.ph_button}</button>
         </div>
         <div class="info" id="info"></div>
         <div class="top" id="top">
@@ -1898,12 +1953,12 @@ class VicareHeatpumpCard extends HTMLElement {
         <div class="trend" id="trend" ${this._config.show_trend ? "" : "hidden"}>
           <div class="trow">
             <div class="seg" id="hours">${[6, 24, 48].map((h) => `<button class="btn ${h === this._config.hours ? "on" : ""}" data-h="${h}">${h} h</button>`).join("")}</div>
-            <div class="seg daynav"><button class="btn icon" id="wprev" title="${i.win_prev}" aria-label="${i.win_prev}">${VHP_ICON.chl}</button><span class="wlabel" id="wlabel"></span><button class="btn icon" id="wnext" title="${i.win_next}" aria-label="${i.win_next}">${VHP_ICON.chr}</button></div>
+            <div class="seg daynav"><button class="btn icon" id="wprev" data-tip="${i.win_prev}" aria-label="${i.win_prev}">${VHP_ICON.chl}</button><span class="wlabel" id="wlabel"></span><button class="btn icon" id="wnext" data-tip="${i.win_next}" aria-label="${i.win_next}">${VHP_ICON.chr}</button></div>
             <div class="legend" id="legend"></div>
-            <button class="btn icon" id="play" title="${i.play}" aria-label="${i.play}">${VHP_ICON.play}</button>
-            <button class="btn spd" id="speed" title="${i.speed}">${VHP_SPEEDS[this._speedIx ?? 2].label}</button>
-            <button class="btn icon" id="big" title="${i.bigger}" aria-label="${i.bigger}">${VHP_ICON.expand}</button>
-            <button class="btn" id="live" title="${i.to_live}">${i.live}</button>
+            <button class="btn icon" id="play" data-tip="${i.play}" aria-label="${i.play}">${VHP_ICON.play}</button>
+            <button class="btn spd" id="speed" data-tip="${i.speed}">${VHP_SPEEDS[this._speedIx ?? 2].label}</button>
+            <button class="btn icon" id="big" data-tip="${i.bigger}" aria-label="${i.bigger}">${VHP_ICON.expand}</button>
+            <button class="btn" id="live" data-tip="${i.to_live}">${i.live}</button>
           </div>
           <div class="charts" id="charts"></div>
           <input type="range" id="slider" aria-label="${i.scrub}" min="0" max="1000" value="1000" step="1">
@@ -1930,7 +1985,11 @@ class VicareHeatpumpCard extends HTMLElement {
     ph.addEventListener("click", (e) => {
       const b = e.target.closest("[data-fam], [data-ph], [data-ic]");
       if (!b) return;
-      if (b.dataset.ic) this._icOpen = this._icOpen === b.dataset.ic ? null : b.dataset.ic; // the explanation of a COP chip
+      if (b.dataset.ic) {
+        // the explanation of a check or a COP chip opens below it; the clicked row stays where it was
+        this._icOpen = this._icOpen === b.dataset.ic ? null : b.dataset.ic;
+        this._icAnchor = { id: b.dataset.ic, top: b.getBoundingClientRect().top };
+      }
       else if (b.dataset.fam) {
         const f = { ...this._phFam() };
         f[b.dataset.fam] = !f[b.dataset.fam];
@@ -1972,6 +2031,10 @@ class VicareHeatpumpCard extends HTMLElement {
       if (e.pointerType !== "mouse" && d0 && Math.hypot(e.clientX - d0.x, e.clientY - d0.y) < 8) pick(e, true);
     });
     ph.addEventListener("pointercancel", () => { this._phDown = null; });
+    ph.addEventListener("keydown", (e) => {
+      const r = e.target.closest?.("li[data-ic]");
+      if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); }
+    });
     ph.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse" || this._phSel?.lock) return;
       this._phSel = null;
@@ -2005,7 +2068,7 @@ class VicareHeatpumpCard extends HTMLElement {
       this._big = !this._big;
       const b = $("big");
       b.innerHTML = this._big ? VHP_ICON.shrink : VHP_ICON.expand;
-      b.title = this._big ? i.smaller : i.bigger;
+      b.dataset.tip = this._big ? i.smaller : i.bigger;
       b.classList.toggle("on", this._big);
       this._renderTrend();
     });
@@ -2535,7 +2598,7 @@ class VicareHeatpumpCard extends HTMLElement {
     let last = performance.now(), acc = 0;
     const btn = this.shadowRoot.getElementById("play");
     btn.innerHTML = VHP_ICON.pause;
-    btn.title = this._i.pause;
+    btn.dataset.tip = this._i.pause;
     btn.classList.add("on");
     const step = (now) => {
       const dt = now - last;
@@ -2562,7 +2625,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const btn = this.shadowRoot.getElementById("play");
     if (btn) {
       btn.innerHTML = VHP_ICON.play;
-      btn.title = this._i.play;
+      btn.dataset.tip = this._i.play;
       btn.classList.remove("on");
     }
   }
@@ -2879,7 +2942,7 @@ class VicareHeatpumpCard extends HTMLElement {
     zone("c_gas", 89, hD); zone("cg_r", 89, hD); zone("c_liq", 231 - hL, hL); zone("cz_r", 89 + hD, 142 - hD - hL);
     zone("e_vap", 89, hS); zone("ev_r", 89, hS); zone("e_liq", 197, 34); zone("ez_r", 89 + hS, 142 - hS);
     $("diagram").firstElementChild.classList.toggle("stopped", !compOn);
-    $("diagram").title = compOn ? "" : i.stopped;
+    $("diagram").dataset.tip = compOn ? "" : i.stopped;
     const mode = this._mode();
     // Brine pump: always drawn; it runs in the preparation phase and while the compressor runs
     // (or whenever the rotation sensor, if available, reports a speed).
@@ -3420,6 +3483,12 @@ class VicareHeatpumpCard extends HTMLElement {
     const out = [];
     const i = this._i;
     const add = (id, value, unit, status, msg, dec = 1, calc = "") => out.push({ id, value, unit, status, msg, dec, calc });
+    // what a check is, its guide range here and how it was worked out (shown when the row is tapped)
+    const explain = (id, rng, calc) => {
+      const r = out.find((q) => q.id === id);
+      if (r) Object.assign(r, { desc: i.msg["d_" + id] || "", rng: rng ? i.msg.guide.replace("{r}", rng) : "", calc });
+    };
+    const dif = (a, b, u = "K") => `${f(r1(a))} − ${fp(r1(b))} = ${f(r1(a) - r1(b))} ${u}`;
     const f = (v, d = 1) => this._fmt(v, d);
     const fp = (v, d = 1) => (v < 0 ? `(${f(v, d)})` : f(v, d)); // a negative number inside a formula
     const r1 = (v) => Math.round(v * 10) / 10; // a value as shown with one decimal, for calculations that add up
@@ -3434,6 +3503,7 @@ class VicareHeatpumpCard extends HTMLElement {
     // that superheat is naturally larger than the evaporator's own.
     let st = calc && this._air ? range(sh, 2, 18, 1, 25) : range(sh, 2, 8, 1, 12);
     add("superheat", sh, "K", st, st && st !== "ok" ? (sh < 2 ? i.msg.superheat_low : i.msg.superheat_high) : "");
+    explain("superheat", calc && this._air ? "2–18 K" : "2–8 K", calc ? `T1 − t0 = ${dif(cy.T1, cy.t0)}` : i.msg.from_vicare);
     let sc = this._val("subcooling", t);
     if (!isFinite(sc) && !cy.est) sc = cy.tcB - cy.T3;
     // The liquid cannot get colder than the water returning to the condenser. When the liquid line is within
@@ -3443,20 +3513,25 @@ class VicareHeatpumpCard extends HTMLElement {
     const scLim = isFinite(ret) && isFinite(cy.T3) && isFinite(cy.tcB) && cy.T3 - ret <= 3 ? Math.max(10, cy.tcB - ret) : 10;
     st = range(sc, 2, scLim, 0.5, scLim + 4);
     add("subcooling", sc, "K", st, st && st !== "ok" ? (sc < 2 ? i.msg.subcooling_low : i.msg.subcooling_high) : "");
+    explain("subcooling", `2–${f(scLim, 0)} K`, isFinite(this._val("subcooling", t)) ? i.msg.from_vicare : `tc′ − T3 = ${dif(cy.tcB, cy.T3)}`);
     // air source units run at a larger lift in cold weather, R32 runs hotter than R410A
     const dLim = (dhw ? [115, 125] : this._air ? [100, 115] : [90, 105]).map((v) => v + (this._config.refrigerant === "R32" ? 5 : 0));
     st = !isFinite(cy.T2) ? null : cy.T2 <= dLim[0] ? "ok" : cy.T2 <= dLim[1] ? "warn" : "bad";
     add("discharge", cy.T2, "°C", st, st && st !== "ok" ? i.msg.discharge_high : "");
+    explain("discharge", `≤ ${dLim[0]} °C`, i.msg.from_sensor);
     const dsh = cy.est ? NaN : cy.T2 - cy.tc;
     st = !isFinite(dsh) ? null : dsh >= 10 ? "ok" : dsh >= 5 ? "warn" : "bad";
     add("discharge_sh", dsh, "K", st, st && st !== "ok" ? i.msg.discharge_sh_low : "");
+    explain("discharge_sh", "≥ 10 K", `T2 − tc = ${dif(cy.T2, cy.tc)}`);
     if (this._ground) {
       const ea = this._val("pri_return", t) - cy.t0;
       st = !isFinite(ea) ? null : ea <= 6 ? "ok" : ea <= 9 ? "warn" : "bad";
       add("evap_approach", ea, "K", st, st && st !== "ok" ? i.msg.evap_approach_high : "");
+      explain("evap_approach", "≤ 6 K", `${i.ph_source} − t0 = ${dif(this._val("pri_return", t), cy.t0)}`);
       const bdt = this._val("pri_supply", t) - this._val("pri_return", t);
       st = range(bdt, 1.5, 5, 1, 6);
       add("brine_dt", bdt, "K", st, st && st !== "ok" ? (bdt < 1.5 ? i.msg.brine_dt_low : i.msg.brine_dt_high) : "");
+      explain("brine_dt", "1,5–5 K".replace(",", f(1.5).includes(",") ? "," : "."), `${i.ph_brine_in} − ${i.ph_source} = ${dif(this._val("pri_supply", t), this._val("pri_return", t))}`);
     }
     if (this._air) {
       // outdoor air (intake sensor, else the outdoor temperature) against the evaporating temperature
@@ -3465,6 +3540,7 @@ class VicareHeatpumpCard extends HTMLElement {
       const aa = ta - cy.t0;
       st = !isFinite(aa) ? null : aa <= 12 ? "ok" : aa <= 16 ? "warn" : "bad";
       add("air_approach", aa, "K", st, st && st !== "ok" ? i.msg.air_approach_high : "");
+      explain("air_approach", "≤ 12 K", `${isFinite(this._val("pri_supply", t)) ? i.air_in : i.outdoor_air} − t0 = ${dif(ta, cy.t0)}`);
     }
     // condenser approach against the dew point: in counterflow the leaving supply water meets the entering
     // refrigerant, which for a blend with a glide starts condensing at its dew point (the warm end)
@@ -3472,10 +3548,12 @@ class VicareHeatpumpCard extends HTMLElement {
     // below about -1 K the supply water would be warmer than the condensing refrigerant: a suspect reading
     st = !isFinite(ca) ? null : ca < -1 ? "warn" : ca <= 5 ? "ok" : ca <= 8 ? "warn" : "bad";
     add("cond_approach", ca, "K", st, st && st !== "ok" ? (ca < -1 ? i.msg.cond_approach_neg : i.msg.cond_approach_high) : "");
+    explain("cond_approach", `−1…5 K`, `tc − ${i.ph_sink} = ${dif(cy.tc, this._val("sec_supply", t))}`);
     if (!dhw) {
       const wdt = this._val("sec_supply", t) - this._val("sec_return", t);
       st = range(wdt, 2, 10, 1, 12);
       add("water_dt", wdt, "K", st, st && st !== "ok" ? (wdt < 2 ? i.msg.water_dt_low : i.msg.water_dt_high) : "");
+      explain("water_dt", "2–10 K", `${i.ph_sink} − ${i.msg.ret_name} = ${dif(this._val("sec_supply", t), this._val("sec_return", t))}`);
     }
     if (!cy.est) {
       add("ratio", cy.p2 / cy.p1, "", "info", i.msg.ratio_info, 2, `${f(cy.p2)} bar / ${f(cy.p1)} bar = ${f(r1(cy.p2) / r1(cy.p1), 2)}`);
@@ -3506,8 +3584,8 @@ class VicareHeatpumpCard extends HTMLElement {
       if (isFinite(cy.h2s) && cy.h2 > cy.h1) {
         const eta = ((cy.h2s - cy.h1) / (cy.h2 - cy.h1)) * 100;
         const est = eta > 100 ? "bad" : eta >= 50 ? "ok" : eta >= 40 ? "warn" : "bad";
-        add("eta_is", eta, "%", est, est === "ok" ? i.msg.eta_is_info : eta > 100 ? i.msg.eta_is_high : i.msg.eta_is_low, 0,
-          `(${f(r1(cy.h2s))} − ${f(r1(cy.h1))}) / (${f(r1(cy.h2))} − ${f(r1(cy.h1))}) = ${f(((r1(cy.h2s) - r1(cy.h1)) / (r1(cy.h2) - r1(cy.h1))) * 100, 0)} %`);
+        add("eta_is", eta, "%", est, est === "ok" ? "" : eta > 100 ? i.msg.eta_is_high : i.msg.eta_is_low, 0);
+        explain("eta_is", "50–100 %", `(h2s − h1) / (h2 − h1) = (${f(r1(cy.h2s))} − ${f(r1(cy.h1))}) / (${f(r1(cy.h2))} − ${f(r1(cy.h1))}) = ${f(((r1(cy.h2s) - r1(cy.h1)) / (r1(cy.h2) - r1(cy.h1))) * 100, 0)} %`);
       }
     }
     const cs = this._val(dhw ? "cop_dhw" : "cop_heating", t);
@@ -3924,7 +4002,7 @@ class VicareHeatpumpCard extends HTMLElement {
       const extra = (isFinite(ws) ? row("w_s", ws) : "") +
         (isFinite(ws) ? `<div class="balr"><span>${i.phx.eta ?? i.chk.eta_is}</span><span class="bv">${this._fmt((ws / w) * 100, 0)} %</span></div>` : "") +
         (isFinite(cy.rho1) ? `<div class="balr"><span>${i.phx.rho1}</span><span class="bv">${this._fmt(cy.rho1, 1)} kg/m³</span></div>` : "");
-      bal = `<div class="bal"><div class="balt">${i.phx.bal} · ${i.phx.per}</div>${row("qc", qc)}${row("q0", q0)}${row("w", w)}${extra}<div class="balr cop" title="${vhpEsc(i.phx.cop_note)}"><span>${i.phx.cop} <small>${i.phx.cop_note}</small></span><span class="bv">${this._fmt(qc / w, 1)}</span></div></div>`;
+      bal = `<div class="bal"><div class="balt">${i.phx.bal} · ${i.phx.per}</div>${row("qc", qc)}${row("q0", q0)}${row("w", w)}${extra}<div class="balr cop" data-tip="${vhpEsc(i.phx.cop_note)}"><span>${i.phx.cop} <small>${i.phx.cop_note}</small></span><span class="bv">${this._fmt(qc / w, 1)}</span></div></div>`;
     }
     // assessment
     const mode = this._mode(at);
@@ -3938,21 +4016,26 @@ class VicareHeatpumpCard extends HTMLElement {
       const res = this._assess(cy, mode, at, sf);
       const bad = res.filter((r) => r.status === "warn" || r.status === "bad");
       const val = (r) => `${this._fmt(r.value, r.dec)}${r.unit ? " " + r.unit : ""}`;
-      const li = (r) => `<li class="${r.status}"><span class="st">${VHP_ICON[r.status] || ""}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}</span>${r.msg ? `<span class="ms">${r.msg}</span>` : ""}</li>`;
+      // the explanation of a check: what it is, its guide range, the calculation with the values shown
+      const tipOf = (r) => [r.desc, r.rng, r.calc, r.status === "ok" ? "" : ""].filter(Boolean).join("\n");
+      const exp = (r) => (this._icOpen === r.id
+        ? `<li class="icxrow"><div class="icx">${r.desc ? `${r.desc} ` : ""}${r.rng ? `<b>${r.rng}</b>` : ""}${r.calc ? `<div class="iccalc">${vhpEsc(r.calc)}</div>` : ""}</div></li>`
+        : "");
+      const li = (r) => `<li class="${r.status} cl${this._icOpen === r.id ? " on" : ""}" data-ic="${r.id}" tabindex="0" role="button" aria-expanded="${this._icOpen === r.id}" data-tip="${vhpEsc(tipOf(r))}"><span class="st">${VHP_ICON[r.status] || ""}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}<span class="icq">ⓘ</span></span>${r.msg ? `<span class="ms">${r.msg}</span>` : ""}</li>${exp(r)}`;
       const oks = res.filter((r) => r.status === "ok");
       const infos = res.filter((r) => r.status !== "ok" && !bad.includes(r));
       ass +=
         (bad.length ? `<ul class="chk">${bad.map(li).join("")}</ul>` : sf.hp || sf.lp ? "" : `<div class="note ok">${VHP_ICON.ok}<span>${i.all_ok}</span></div>`) +
-        (oks.length ? `<ul class="chk okg">${oks.map((r) => `<li class="ok" title="${vhpEsc([r.msg, r.calc].filter(Boolean).join("\n"))}"><span class="st">${VHP_ICON.ok}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}</span></li>`).join("")}</ul>` : "") +
+        (oks.length ? `<ul class="chk okg">${oks.map((r) => `<li class="ok cl${this._icOpen === r.id ? " on" : ""}" data-ic="${r.id}" tabindex="0" role="button" aria-expanded="${this._icOpen === r.id}" data-tip="${vhpEsc(tipOf(r))}"><span class="st">${VHP_ICON.ok}</span><span class="nm">${i.chk[r.id]}</span><span class="vv">${val(r)}<span class="icq">ⓘ</span></span></li>${exp(r)}`).join("")}</ul>` : "") +
         (infos.length
-          ? `<div class="infos">${infos.map((r) => `<button class="ic${this._icOpen === r.id ? " on" : ""}" data-ic="${r.id}" aria-expanded="${this._icOpen === r.id}" title="${vhpEsc([r.msg, r.calc].filter(Boolean).join("\n"))}">${i.chk[r.id]} <b>${val(r)}</b><span class="icq">ⓘ</span></button>`).join("")}</div>` +
+          ? `<div class="infos">${infos.map((r) => `<button class="ic${this._icOpen === r.id ? " on" : ""}" data-ic="${r.id}" aria-expanded="${this._icOpen === r.id}" data-tip="${vhpEsc([r.msg, r.calc].filter(Boolean).join("\n"))}">${i.chk[r.id]} <b>${val(r)}</b><span class="icq">ⓘ</span></button>`).join("")}</div>` +
             (() => { const r = infos.find((q) => q.id === this._icOpen); return r ? `<div class="icx"><b>${i.chk[r.id]}</b> ${r.msg || ""}${r.calc ? `<div class="iccalc">${vhpEsc(r.calc)}</div>` : ""}</div>` : ""; })()
           : "");
     }
     const when = past ? ` · <span class="pastrun">${i.last_run} ${this._fmtTime(at)}</span>` : "";
-    const ctl = `<div class="phctl">${["iso", "ise", "isd", "qual"].map((k) => `<button class="btn chip f-${k}${fam[k] ? " on" : ""}" data-fam="${k}" aria-pressed="${!!fam[k]}" title="${vhpEsc(i.phh["tip_" + k] || "")}">${i.phh["fam_" + k]}</button>`).join("")}<span class="sp"></span>` +
-      `<button class="btn icon${this._phHelp ? " on" : ""}" data-ph="help" aria-pressed="${this._phHelp}" title="${i.phh.help_title}" aria-label="${i.phh.help_title}">${VHP_ICON.info}</button>` +
-      `<button class="btn icon" data-ph="big" title="${this._phBig ? i.phh.small : i.phh.big}" aria-label="${this._phBig ? i.phh.small : i.phh.big}">${this._phBig ? VHP_ICON.shrink : VHP_ICON.expand}</button></div>`;
+    const ctl = `<div class="phctl">${["iso", "ise", "isd", "qual"].map((k) => `<button class="btn chip f-${k}${fam[k] ? " on" : ""}" data-fam="${k}" aria-pressed="${!!fam[k]}" data-tip="${vhpEsc(i.phh["tip_" + k] || "")}">${i.phh["fam_" + k]}</button>`).join("")}<span class="sp"></span>` +
+      `<button class="btn icon${this._phHelp ? " on" : ""}" data-ph="help" aria-pressed="${this._phHelp}" data-tip="${i.phh.help_title}" aria-label="${i.phh.help_title}">${VHP_ICON.info}</button>` +
+      `<button class="btn icon" data-ph="big" data-tip="${this._phBig ? i.phh.small : i.phh.big}" aria-label="${this._phBig ? i.phh.small : i.phh.big}">${this._phBig ? VHP_ICON.shrink : VHP_ICON.expand}</button></div>`;
     const help = this._phHelp ? `<div class="phhelp"><b>${i.phh.help_title}</b><ul>${i.phh.help.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : "";
     const scrollX = box.querySelector(".phscroll")?.scrollLeft;
     box.innerHTML = `<div class="phhead">${i.ph_title} · ${this._config.refrigerant} · <span class="m" style="--mc:${VHP_MODE_COLORS[mode] === "transparent" ? "var(--secondary-text-color)" : VHP_MODE_COLORS[mode]}">${i.mode[mode]}</span>${when}</div>
@@ -3970,7 +4053,8 @@ class VicareHeatpumpCard extends HTMLElement {
       // measure what is around the chart and redraw once at the height that fits
       // the explanation line changes with every pick: counted at a fixed 4 lines, so the chart does not jump
       const info = box.querySelector("#phinfo");
-      const other = box.offsetHeight - (box.querySelector("svg.phsvg")?.getBoundingClientRect().height || H) - (info?.offsetHeight || 0) + 74;
+      const opened = [...box.querySelectorAll(".icxrow, .icx")].filter((e) => !e.closest(".icxrow") || e.classList.contains("icxrow")).reduce((a, e) => a + e.offsetHeight, 0);
+      const other = box.offsetHeight - (box.querySelector("svg.phsvg")?.getBoundingClientRect().height || H) - (info?.offsetHeight || 0) + 74 - opened;
       const old = this._phOther ?? -99;
       if (other > 0 && (other > old + 6 || other < old - 24)) {
         this._phOther = other;
@@ -3980,6 +4064,23 @@ class VicareHeatpumpCard extends HTMLElement {
       }
     }
     this._holdTop();
+    // (after the fit redraw) after opening or closing an explanation: scroll by any shift, so the clicked row stays under the pointer
+    if (this._icAnchor) {
+      const a = this._icAnchor;
+      this._icAnchor = null;
+      const el = this.shadowRoot.querySelector(`[data-ic="${a.id}"]`);
+      const dy = el ? el.getBoundingClientRect().top - a.top : 0;
+      if (Math.abs(dy) > 0.5) {
+        // the nearest scrolling ancestor, through shadow roots (Home Assistant may scroll inside its view)
+        let sc = null;
+        for (let n = this.parentNode || this.getRootNode().host; n && !sc; n = n.parentNode || n.host) {
+          if (!(n instanceof Element)) continue;
+          const o = getComputedStyle(n).overflowY;
+          if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight) sc = n;
+        }
+        (sc || window).scrollBy(0, dy);
+      }
+    }
   }
 
   /* Families of lines shown in the p-h chart: the user's choice (kept in the browser), else by width. */
@@ -4097,7 +4198,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const read = [`p ${f(p)} bar`, `h ${f(h, 0)} kJ/kg`, isFinite(stt.T) ? `T ${f(stt.T)} °C` : "", stt.ph === "two" ? `x ${f(stt.x, 2)}` : "",
       stt.ph === "vap" && isFinite(stt.s) ? `s ${f(stt.s, 3)} kJ/(kg·K)` : "", stt.ph === "vap" && isFinite(stt.rho) ? `ρ ${f(stt.rho, 1)} kg/m³` : ""].filter(Boolean).join(" · ");
     cur.innerHTML = `${mark}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pad.t}" y2="${H - pad.b}" class="phx"/><line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="phx"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" class="phxd"/>`;
-    box.innerHTML = `${sel.lock ? `<button class="btn icon phclr" data-ph="clear" title="${t.clear}" aria-label="${t.clear}">×</button>` : ""}${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
+    box.innerHTML = `${sel.lock ? `<button class="btn icon phclr" data-ph="clear" data-tip="${t.clear}" aria-label="${t.clear}">×</button>` : ""}${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
   }
 
 
@@ -4158,6 +4259,7 @@ ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-t
 .top.phbig ul.chk.okg { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .top.phbig ul.chk.okg li { display: inline-flex; gap: 4px; align-items: center; border: none; padding: 2px 8px 2px 4px; border-radius: 10px; background: color-mix(in srgb, var(--success-color, #43a047) 10%, transparent); }
 .top.phbig ul.chk.okg li .st svg { width: 14px; height: 14px; }
+.top.phbig ul.chk.okg li.icxrow { flex-basis: 100%; background: none; padding: 0; border-radius: 0; }
 @container (min-width: 900px) {
   /* enlarged p-h: point table, energy balance and assessment side by side, so the chart gets the height */
   .top.phbig .phbody { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
@@ -4528,6 +4630,18 @@ ul.chk li.info .nm, ul.chk li.info .vv { color: var(--secondary-text-color); fon
 ul.chk.okg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 14px; }
 ul.chk.okg li { grid-template-columns: 18px 1fr auto; padding: 3px 0; font-size: 12.5px; }
 ul.chk.okg li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ul.chk li.cl { cursor: pointer; position: relative; }
+ul.chk li.cl:hover, ul.chk li.cl.on { background: color-mix(in srgb, var(--primary-color, #03a9f4) 7%, transparent); }
+ul.chk li.cl:focus-visible { outline: 1px solid var(--primary-color, #03a9f4); }
+ul.chk li.icxrow { display: block; grid-column: 1 / -1; border-bottom: none; padding: 2px 0 6px; }
+ul.chk li.icxrow .icx { margin-top: 0; }
+/* the card's own tooltip (instead of the browser's): styled like the card, shown quickly, kept inside the card */
+.vhptip { position: absolute; z-index: 20; max-width: min(340px, calc(100% - 16px)); pointer-events: none;
+  white-space: pre-line; font-size: 12px; line-height: 1.4; font-weight: 400; color: var(--primary-text-color); text-align: left;
+  background: var(--card-background-color, var(--ha-card-background, #fff)); border: 1px solid var(--divider-color, rgba(127,127,127,.3));
+  border-radius: 8px; padding: 6px 9px; box-shadow: 0 4px 14px rgba(0,0,0,.18); opacity: 0; transform: translateY(3px);
+  transition: opacity .12s ease, transform .12s ease; }
+.vhptip.show { opacity: 1; transform: none; }
 @container (max-width: 559px) {
   ul.chk.okg { display: flex; flex-wrap: wrap; gap: 4px 6px; }
   ul.chk.okg li { display: inline-flex; gap: 4px; align-items: center; border: none; padding: 2px 8px 2px 4px; border-radius: 10px; background: color-mix(in srgb, var(--success-color, #43a047) 10%, transparent); }
@@ -4536,9 +4650,9 @@ ul.chk.okg li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowr
 .infos { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
 .infos .ic { font-size: 12px; color: var(--secondary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.1)); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
 .infos .ic b { font-weight: 500; color: var(--primary-text-color); }
-.infos button.ic { border: none; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; gap: 4px; align-items: baseline; }
+.infos button.ic { border: none; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; gap: 4px; align-items: baseline; position: relative; }
 .infos button.ic.on { outline: 1px solid var(--primary-color, #03a9f4); }
-.infos .icq { font-size: 10px; opacity: .6; }
+.infos .icq, ul.chk .icq { font-size: 10px; opacity: .5; font-weight: 400; margin-left: 4px; }
 .icx { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.08)); border-radius: 8px; padding: 6px 10px; }
 .icx .iccalc { margin-top: 2px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
 `;

@@ -768,3 +768,50 @@ describe("phone view: circuit name without a value", () => {
     await page.close();
   });
 });
+
+describe("explanations and tooltips", { concurrency: 2 }, () => {
+  for (const [w, big] of [[1280, false], [1600, true], [390, false]])
+    test(`a check row opens its explanation in place (${w} px${big ? ", enlarged" : ""})`, async () => {
+      const { page, errors } = await open("cycle=30&lang=fi", { width: w, height: 900 });
+      await page.evaluate(async (big) => {
+        document.getElementById("host").style.maxWidth = "none";
+        const sr = document.querySelector("vicare-heatpump-card").shadowRoot;
+        sr.getElementById("phbtn").click();
+        await new Promise((f) => setTimeout(f, 300));
+        if (big) { sr.querySelector('[data-ph="big"]').click(); await new Promise((f) => setTimeout(f, 500)); }
+        sr.querySelector('[data-ic="superheat"]').scrollIntoView({ block: "center" });
+      }, big);
+      const at = (id) => page.evaluate((id) => { const r = document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(`[data-ic="${id}"]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, id);
+      for (const id of ["superheat", "water_dt", "cop_cycle"]) {
+        const a = await at(id);
+        await page.mouse.click(a[0], a[1]);
+        await page.waitForTimeout(200);
+        const txt = await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(".icx")?.textContent || "");
+        const b = await at(id);
+        assert.ok(Math.abs(b[1] - a[1]) < 1, `${id} moved ${b[1] - a[1]} px`);
+        assert.ok(txt.length > 20, `${id}: ${txt}`);
+        await page.mouse.click(b[0], b[1]);
+        await page.waitForTimeout(200);
+        assert.ok(Math.abs((await at(id))[1] - b[1]) < 1, `${id} moved on closing`);
+      }
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+  test("hover shows the card's own tooltip, no browser title tooltips", async () => {
+    const { page } = await open("cycle=30&lang=fi");
+    const c = await page.evaluate(async () => {
+      const sr = document.querySelector("vicare-heatpump-card").shadowRoot;
+      sr.getElementById("phbtn").click();
+      await new Promise((f) => setTimeout(f, 300));
+      const r = sr.querySelector('[data-fam="isd"]').getBoundingClientRect();
+      return { x: r.x + 10, y: r.y + 8, titles: sr.querySelectorAll("[title]").length };
+    });
+    assert.equal(c.titles, 0);
+    await page.mouse.move(c.x - 40, c.y + 40);
+    await page.mouse.move(c.x, c.y, { steps: 4 });
+    await page.waitForTimeout(600);
+    const tip = await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.querySelector(".vhptip.show")?.textContent || "");
+    assert.match(tip, /^Tiheys/);
+    await page.close();
+  });
+});
