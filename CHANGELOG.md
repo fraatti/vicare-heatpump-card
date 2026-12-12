@@ -7,6 +7,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 ### Changed
 - log p-h, enlarged: the panel fits the window. The chart is as tall as the window allows with the controls, the point table, the energy balance and the assessment still in view (the table, the balance and the assessment side by side when the card is at least 900 px wide), follows changes of the window height, and enlarging scrolls the panel into view.
 - log p-h: the axes start just left of the liquid line and below the evaporating pressure, so the cycle fills the chart (no empty band of low pressures or cold liquid). The range is kept while the cycle still fits it, so scrubbing does not make the axes jump.
+- log p-h: faint phase tints (subcooled liquid bluish, superheated vapour reddish, the two-phase dome uncoloured) and isotherms coloured from cold blue through grey to hot red; the help explains both.
 
 ## 1.16.1 – 2026-12-12
 

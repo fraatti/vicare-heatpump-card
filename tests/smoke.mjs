@@ -546,7 +546,7 @@ describe("log p-h chart: explanations, families, enlarge", { concurrency: 2 }, (
       assert.ok(r.h1 > r.h0 * 1.2, JSON.stringify(r));
       assert.equal(r.n0, 0);
       assert.ok(r.n1 > 3);
-      assert.equal(r.help, 7);
+      assert.equal(r.help, 8);
       assert.deepEqual(errors, []);
       await page.close();
     });
