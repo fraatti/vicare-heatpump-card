@@ -809,6 +809,29 @@ describe("value pills", { concurrency: 2 }, () => {
     });
 });
 
+describe("compressor speed in the trend", () => {
+  test("drawn with the sensor's unit, normalised", async () => {
+    const { page, errors } = await open("source=ground&lang=fi");
+    const r = await page.evaluate(() => {
+      const c = document.querySelector("vicare-heatpump-card"), sr = c.shadowRoot, eid = c._roles.comp_speed;
+      const ttl = () => sr.querySelector("#charts svg.speed .ttl")?.textContent || "";
+      const out = [ttl()];
+      for (const u of ["revolutionsPerSecond", "Hz", "rpm", "1/min"]) {
+        c._hass.states[eid] = { ...c._hass.states[eid], attributes: { ...c._hass.states[eid].attributes, unit_of_measurement: u } };
+        c._renderTrend();
+        out.push(ttl());
+      }
+      c._roles.comp_speed = undefined;
+      c._renderTrend();
+      out.push(String(!!sr.querySelector("#charts svg.speed")));
+      return out;
+    });
+    assert.deepEqual(r, ["% · kompressorin nopeus", "rps · kompressorin nopeus", "Hz · kompressorin nopeus", "rpm · kompressorin nopeus", "rpm · kompressorin nopeus", "false"]);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
+
 describe("settling time", () => {
   test("defaults to 5 min for a ground source and 7 min for an air source; a set value wins", async () => {
     const out = {};

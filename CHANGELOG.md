@@ -8,6 +8,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 - The settling time before a run is assessed (`steady_minutes`) now defaults by heat source: 5 min for a ground source unit, 7 min for an air source unit (was 10 min for both). Measured on a Vitocal 333-G, pressures, superheat and subcooling had settled by 3–5 min; an air source unit ramps its compressor and fan and gets a little longer. A value set in the options still wins.
 
 ### Added
+- Trend: the compressor speed (`comp_speed`) gets its own chart below the pressures when the role is set, in the sensor's unit (%, rps, Hz or rpm; `revolutionsPerSecond`, `1/min` and the like are shown as rps and rpm).
 - Every assessment row (superheat, subcooling, hot gas, approaches, ΔT, isentropic efficiency) opens an explanation below it on a tap or click: what the value is, its guide range here and the calculation with the values shown. The clicked row stays where it is (the page scrolls by any shift above it).
 - The card's own tooltip replaces the browser's everywhere (buttons, chips, assessment rows, diagram and chart elements): styled like the card, shown quickly on mouse hover and kept inside the card; never on touch, where the explanations open below their row.
 

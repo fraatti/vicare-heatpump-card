@@ -86,7 +86,7 @@ const VHP_I18N = {
     loading: "Ladataan historiaa…",
     no_history: "Historiaa ei saatu ladattua",
     scrub: "Ajankohta",
-    trend_refr: "kylmäaine",
+    trend_refr: "kylmäaine", trend_comp: "kompressorin nopeus",
     trend_water: "vesi ja liuos", trend_water_only: "vesi", trend_brine: "liuos",
     trend_water_air: "vesi ja ilma",
     stopped: "Kompressori seis: arvot ovat tasaantuneita, eivät käyntiarvoja.",
@@ -223,7 +223,7 @@ const VHP_I18N = {
       cold_water: "Kylmän veden lämpötila",
       entities: "Anturit (tyhjä = automaattinen)",
       r_power: "Ottoteho (oma mittari, W tai kW)",
-      r_hot_gas_t: "Kuumakaasun lämpötila", r_hot_gas_p: "Kuumakaasun paine", r_suction_t: "Imukaasun lämpötila", r_suction_p: "Imukaasun paine", r_liquid_t: "Nestelinjan lämpötila", r_subcooling: "Alijäähdytys", r_superheat: "Tulistus", r_compressor: "Kompressori (päällä/pois)", r_comp_speed: "Kompressorin nopeus (% tai rps)", r_eev: "Paisuntaventtiilin avaus %", r_phase: "Kompressorin vaihe", r_starts: "Käynnistykset", r_sec_supply: "Menovesi (lämpöpumppu)", r_sec_return: "Paluuvesi (lämpöpumppu)", r_circ_pump: "Kiertovesipumppu", r_circ_pump_speed: "Kiertovesipumpun nopeus %", r_dhw_charging: "Käyttövesilataus (vaihtoventtiili)", r_dhw_top: "Käyttövesivaraajan lämpötila", r_dhw_circ: "Käyttöveden kiertopumppu", r_buffer_t: "Puskurivaraajan lämpötila", r_circ_supply: "Lämmityspiirin menovesi", r_mixer: "Shuntin avaus %", r_heater: "Sähkövastus (päällä tai teho)", r_pri_supply: "Liuos kaivolta / ilma sisään", r_pri_return: "Liuos kaivoon", r_pri_pump: "Liuospumpun nopeus %", r_fan: "Puhaltimen nopeus %", r_outside: "Ulkolämpötila", r_cop_heating: "COP lämmitys", r_cop_dhw: "COP käyttövesi", r_cop_total: "COP yhteensä", r_circ_supply_2: "Lämmityspiirin 2 menovesi", r_circ_pump_2: "Lämmityspiirin 2 kiertovesipumppu", r_circ_pump_speed_2: "Lämmityspiirin 2 pumpun nopeus %", r_mixer_2: "Shuntin 2 avaus %",
+      r_hot_gas_t: "Kuumakaasun lämpötila", r_hot_gas_p: "Kuumakaasun paine", r_suction_t: "Imukaasun lämpötila", r_suction_p: "Imukaasun paine", r_liquid_t: "Nestelinjan lämpötila", r_subcooling: "Alijäähdytys", r_superheat: "Tulistus", r_compressor: "Kompressori (päällä/pois)", r_comp_speed: "Kompressorin nopeus (%, rps, Hz tai rpm)", r_eev: "Paisuntaventtiilin avaus %", r_phase: "Kompressorin vaihe", r_starts: "Käynnistykset", r_sec_supply: "Menovesi (lämpöpumppu)", r_sec_return: "Paluuvesi (lämpöpumppu)", r_circ_pump: "Kiertovesipumppu", r_circ_pump_speed: "Kiertovesipumpun nopeus %", r_dhw_charging: "Käyttövesilataus (vaihtoventtiili)", r_dhw_top: "Käyttövesivaraajan lämpötila", r_dhw_circ: "Käyttöveden kiertopumppu", r_buffer_t: "Puskurivaraajan lämpötila", r_circ_supply: "Lämmityspiirin menovesi", r_mixer: "Shuntin avaus %", r_heater: "Sähkövastus (päällä tai teho)", r_pri_supply: "Liuos kaivolta / ilma sisään", r_pri_return: "Liuos kaivoon", r_pri_pump: "Liuospumpun nopeus %", r_fan: "Puhaltimen nopeus %", r_outside: "Ulkolämpötila", r_cop_heating: "COP lämmitys", r_cop_dhw: "COP käyttövesi", r_cop_total: "COP yhteensä", r_circ_supply_2: "Lämmityspiirin 2 menovesi", r_circ_pump_2: "Lämmityspiirin 2 kiertovesipumppu", r_circ_pump_speed_2: "Lämmityspiirin 2 pumpun nopeus %", r_mixer_2: "Shuntin 2 avaus %",
     },
   },
   en: {
@@ -298,7 +298,7 @@ const VHP_I18N = {
     loading: "Loading history…",
     no_history: "History could not be loaded",
     scrub: "Point in time",
-    trend_refr: "refrigerant",
+    trend_refr: "refrigerant", trend_comp: "compressor speed",
     trend_water: "water and brine", trend_water_only: "water", trend_brine: "brine",
     trend_water_air: "water and air",
     stopped: "Compressor off: values have equalised and are not operating values.",
@@ -435,7 +435,7 @@ const VHP_I18N = {
       cold_water: "Cold water temperature",
       entities: "Sensors (empty = automatic)",
       r_power: "Input power (own meter, W or kW)",
-      r_hot_gas_t: "Hot gas temperature", r_hot_gas_p: "Hot gas pressure", r_suction_t: "Suction gas temperature", r_suction_p: "Suction gas pressure", r_liquid_t: "Liquid line temperature", r_subcooling: "Subcooling", r_superheat: "Superheat", r_compressor: "Compressor (on/off)", r_comp_speed: "Compressor speed (% or rps)", r_eev: "Expansion valve opening %", r_phase: "Compressor phase", r_starts: "Compressor starts", r_sec_supply: "Supply water (heat pump)", r_sec_return: "Return water (heat pump)", r_circ_pump: "Circulation pump", r_circ_pump_speed: "Circulation pump speed %", r_dhw_charging: "Hot water charging (diverter valve)", r_dhw_top: "Hot water cylinder temperature", r_dhw_circ: "DHW circulation pump", r_buffer_t: "Buffer cylinder temperature", r_circ_supply: "Heating circuit supply", r_mixer: "Mixing valve opening %", r_heater: "Electric heater (on or power)", r_pri_supply: "Brine from ground / air in", r_pri_return: "Brine to ground", r_pri_pump: "Brine pump speed %", r_fan: "Fan speed %", r_outside: "Outdoor temperature", r_cop_heating: "COP heating", r_cop_dhw: "COP hot water", r_cop_total: "COP total", r_circ_supply_2: "Heating circuit 2 supply", r_circ_pump_2: "Heating circuit 2 pump", r_circ_pump_speed_2: "Heating circuit 2 pump speed %", r_mixer_2: "Mixing valve 2 opening %",
+      r_hot_gas_t: "Hot gas temperature", r_hot_gas_p: "Hot gas pressure", r_suction_t: "Suction gas temperature", r_suction_p: "Suction gas pressure", r_liquid_t: "Liquid line temperature", r_subcooling: "Subcooling", r_superheat: "Superheat", r_compressor: "Compressor (on/off)", r_comp_speed: "Compressor speed (%, rps, Hz or rpm)", r_eev: "Expansion valve opening %", r_phase: "Compressor phase", r_starts: "Compressor starts", r_sec_supply: "Supply water (heat pump)", r_sec_return: "Return water (heat pump)", r_circ_pump: "Circulation pump", r_circ_pump_speed: "Circulation pump speed %", r_dhw_charging: "Hot water charging (diverter valve)", r_dhw_top: "Hot water cylinder temperature", r_dhw_circ: "DHW circulation pump", r_buffer_t: "Buffer cylinder temperature", r_circ_supply: "Heating circuit supply", r_mixer: "Mixing valve opening %", r_heater: "Electric heater (on or power)", r_pri_supply: "Brine from ground / air in", r_pri_return: "Brine to ground", r_pri_pump: "Brine pump speed %", r_fan: "Fan speed %", r_outside: "Outdoor temperature", r_cop_heating: "COP heating", r_cop_dhw: "COP hot water", r_cop_total: "COP total", r_circ_supply_2: "Heating circuit 2 supply", r_circ_pump_2: "Heating circuit 2 pump", r_circ_pump_speed_2: "Heating circuit 2 pump speed %", r_mixer_2: "Mixing valve 2 opening %",
     },
   },
 };
@@ -513,7 +513,7 @@ const VHP_I18N_SV = {
     loading: "Läser in historik…",
     no_history: "Historiken kunde inte läsas in",
     scrub: "Tidpunkt",
-    trend_refr: "köldmedium",
+    trend_refr: "köldmedium", trend_comp: "kompressorvarvtal",
     trend_water: "vatten och köldbärare", trend_water_only: "vatten", trend_brine: "köldbärare",
     trend_water_air: "vatten och luft",
     stopped: "Kompressorn av: värdena har utjämnats och är inte driftvärden.",
@@ -650,7 +650,7 @@ const VHP_I18N_SV = {
       cold_water: "Kallvattentemperatur",
       entities: "Givare (tomt = automatiskt)",
       r_power: "Tillförd effekt (egen mätare, W eller kW)",
-      r_hot_gas_t: "Hetgastemperatur", r_hot_gas_p: "Hetgastryck", r_suction_t: "Suggastemperatur", r_suction_p: "Suggastryck", r_liquid_t: "Vätskeledningens temperatur", r_subcooling: "Underkylning", r_superheat: "Överhettning", r_compressor: "Kompressor (till/från)", r_comp_speed: "Kompressorvarvtal (% eller rps)", r_eev: "Expansionsventilens öppning %", r_phase: "Kompressorfas", r_starts: "Kompressorstarter", r_sec_supply: "Framledning (värmepump)", r_sec_return: "Retur (värmepump)", r_circ_pump: "Cirkulationspump", r_circ_pump_speed: "Cirkulationspumpens varvtal %", r_dhw_charging: "Varmvattenladdning (växelventil)", r_dhw_top: "Varmvattenberedarens temperatur", r_dhw_circ: "VVC-pump", r_buffer_t: "Ackumulatortankens temperatur", r_circ_supply: "Värmekretsens framledning", r_mixer: "Shuntens öppning %", r_heater: "Elpatron (till eller effekt)", r_pri_supply: "Köldbärare från marken / luft in", r_pri_return: "Köldbärare till marken", r_pri_pump: "Köldbärarpumpens varvtal %", r_fan: "Fläktvarvtal %", r_outside: "Utetemperatur", r_cop_heating: "COP värme", r_cop_dhw: "COP varmvatten", r_cop_total: "COP totalt", r_circ_supply_2: "Värmekrets 2 framledning", r_circ_pump_2: "Värmekrets 2 cirkulationspump", r_circ_pump_speed_2: "Värmekrets 2 pumpvarvtal %", r_mixer_2: "Shunt 2 öppning %",
+      r_hot_gas_t: "Hetgastemperatur", r_hot_gas_p: "Hetgastryck", r_suction_t: "Suggastemperatur", r_suction_p: "Suggastryck", r_liquid_t: "Vätskeledningens temperatur", r_subcooling: "Underkylning", r_superheat: "Överhettning", r_compressor: "Kompressor (till/från)", r_comp_speed: "Kompressorvarvtal (%, rps, Hz eller rpm)", r_eev: "Expansionsventilens öppning %", r_phase: "Kompressorfas", r_starts: "Kompressorstarter", r_sec_supply: "Framledning (värmepump)", r_sec_return: "Retur (värmepump)", r_circ_pump: "Cirkulationspump", r_circ_pump_speed: "Cirkulationspumpens varvtal %", r_dhw_charging: "Varmvattenladdning (växelventil)", r_dhw_top: "Varmvattenberedarens temperatur", r_dhw_circ: "VVC-pump", r_buffer_t: "Ackumulatortankens temperatur", r_circ_supply: "Värmekretsens framledning", r_mixer: "Shuntens öppning %", r_heater: "Elpatron (till eller effekt)", r_pri_supply: "Köldbärare från marken / luft in", r_pri_return: "Köldbärare till marken", r_pri_pump: "Köldbärarpumpens varvtal %", r_fan: "Fläktvarvtal %", r_outside: "Utetemperatur", r_cop_heating: "COP värme", r_cop_dhw: "COP varmvatten", r_cop_total: "COP totalt", r_circ_supply_2: "Värmekrets 2 framledning", r_circ_pump_2: "Värmekrets 2 cirkulationspump", r_circ_pump_speed_2: "Värmekrets 2 pumpvarvtal %", r_mixer_2: "Shunt 2 öppning %",
     },
 };
 const VHP_I18N_DE = {
@@ -725,7 +725,7 @@ const VHP_I18N_DE = {
     loading: "Verlauf wird geladen…",
     no_history: "Verlauf konnte nicht geladen werden",
     scrub: "Zeitpunkt",
-    trend_refr: "Kältemittel",
+    trend_refr: "Kältemittel", trend_comp: "Verdichterdrehzahl",
     trend_water: "Wasser und Sole", trend_water_only: "Wasser", trend_brine: "Sole",
     trend_water_air: "Wasser und Luft",
     stopped: "Verdichter aus: Die Werte haben sich angeglichen und sind keine Betriebswerte.",
@@ -862,7 +862,7 @@ const VHP_I18N_DE = {
       cold_water: "Kaltwassertemperatur",
       entities: "Sensoren (leer = automatisch)",
       r_power: "Leistungsaufnahme (eigener Zähler, W oder kW)",
-      r_hot_gas_t: "Heißgastemperatur", r_hot_gas_p: "Heißgasdruck", r_suction_t: "Sauggastemperatur", r_suction_p: "Sauggasdruck", r_liquid_t: "Flüssiggastemperatur", r_subcooling: "Unterkühlung", r_superheat: "Überhitzung", r_compressor: "Verdichter (ein/aus)", r_comp_speed: "Verdichterdrehzahl (% oder rps)", r_eev: "Öffnung Expansionsventil %", r_phase: "Verdichterphase", r_starts: "Verdichterstarts", r_sec_supply: "Vorlauf (Wärmepumpe)", r_sec_return: "Rücklauf (Wärmepumpe)", r_circ_pump: "Sekundärpumpe", r_circ_pump_speed: "Drehzahl Sekundärpumpe %", r_dhw_charging: "Warmwasserbereitung (Umschaltventil)", r_dhw_top: "Warmwasserspeichertemperatur", r_dhw_circ: "Zirkulationspumpe", r_buffer_t: "Pufferspeichertemperatur", r_circ_supply: "Heizkreis Vorlauf", r_mixer: "Mischeröffnung %", r_heater: "Heizwasser-Durchlauferhitzer (ein oder Leistung)", r_pri_supply: "Sole vom Erdreich / Lufteintritt", r_pri_return: "Sole zum Erdreich", r_pri_pump: "Drehzahl Solepumpe %", r_fan: "Ventilatordrehzahl %", r_outside: "Außentemperatur", r_cop_heating: "COP Heizen", r_cop_dhw: "COP Warmwasser", r_cop_total: "COP gesamt", r_circ_supply_2: "Heizkreis 2 Vorlauf", r_circ_pump_2: "Heizkreis 2 Pumpe", r_circ_pump_speed_2: "Drehzahl Heizkreispumpe 2 %", r_mixer_2: "Mischer 2 Öffnung %",
+      r_hot_gas_t: "Heißgastemperatur", r_hot_gas_p: "Heißgasdruck", r_suction_t: "Sauggastemperatur", r_suction_p: "Sauggasdruck", r_liquid_t: "Flüssiggastemperatur", r_subcooling: "Unterkühlung", r_superheat: "Überhitzung", r_compressor: "Verdichter (ein/aus)", r_comp_speed: "Verdichterdrehzahl (%, rps, Hz oder U/min)", r_eev: "Öffnung Expansionsventil %", r_phase: "Verdichterphase", r_starts: "Verdichterstarts", r_sec_supply: "Vorlauf (Wärmepumpe)", r_sec_return: "Rücklauf (Wärmepumpe)", r_circ_pump: "Sekundärpumpe", r_circ_pump_speed: "Drehzahl Sekundärpumpe %", r_dhw_charging: "Warmwasserbereitung (Umschaltventil)", r_dhw_top: "Warmwasserspeichertemperatur", r_dhw_circ: "Zirkulationspumpe", r_buffer_t: "Pufferspeichertemperatur", r_circ_supply: "Heizkreis Vorlauf", r_mixer: "Mischeröffnung %", r_heater: "Heizwasser-Durchlauferhitzer (ein oder Leistung)", r_pri_supply: "Sole vom Erdreich / Lufteintritt", r_pri_return: "Sole zum Erdreich", r_pri_pump: "Drehzahl Solepumpe %", r_fan: "Ventilatordrehzahl %", r_outside: "Außentemperatur", r_cop_heating: "COP Heizen", r_cop_dhw: "COP Warmwasser", r_cop_total: "COP gesamt", r_circ_supply_2: "Heizkreis 2 Vorlauf", r_circ_pump_2: "Heizkreis 2 Pumpe", r_circ_pump_speed_2: "Drehzahl Heizkreispumpe 2 %", r_mixer_2: "Mischer 2 Öffnung %",
     },
 };
 
@@ -957,6 +957,20 @@ const VHP_GEOM = {
 };
 /* Cylinder colours: cold mains water is blue, charged hot water red. */
 const VHP_TANK_SCALE = [[8, 70, 130, 220], [18, 120, 180, 235], [28, 240, 200, 130], [38, 240, 150, 70], [48, 226, 90, 48], [58, 196, 40, 40]];
+/* Compressor speed comes in different units: ViCare's modulation in %, the newer Viessmann units (ViCare
+   heating.compressors.0.speed.current) and Vaillant (ebusd) in revolutions per second, NIBE, Panasonic and
+   Mitsubishi as the inverter frequency in Hz, some sensors in rpm. Shown as given, the name normalised. */
+function vhpSpeedUnit(u) {
+  const s = String(u ?? "").trim();
+  if (!s) return "";
+  const l = s.toLowerCase().replace(/\s/g, "");
+  if (["revolutionspersecond", "rps", "1/s", "r/s", "u/s", "rev/s"].includes(l)) return "rps";
+  if (["rpm", "r/min", "1/min", "u/min", "rev/min", "min-1", "min⁻¹"].includes(l)) return "rpm";
+  if (l === "hz") return "Hz";
+  if (l === "%" || l === "percent") return "%";
+  return s;
+}
+const VHP_SPEED_COLOR = "#546e7a";
 const VHP_PRESS_SERIES = [
   { role: "hot_gas_p", color: "#d6337a" },
   { role: "suction_p", color: "#2f80ed" },
@@ -3033,15 +3047,16 @@ class VicareHeatpumpCard extends HTMLElement {
     this._set("v_pri_pump", isFinite(pump) ? `${this._fmt(pump, 0)} %` : "");
     // Speeds: compressor (% or rps), expansion valve opening, the heating circuit pump next to the
     // diverter valve when there is no buffer or mixing valve. They also set the animation speeds.
-    const cs = this._val("comp_speed"), csU = this._hass.states[this._roles.comp_speed]?.attributes?.unit_of_measurement || "%";
-    this._set("v_comp", compOn && isFinite(cs) ? `${this._fmt(cs, 0)} ${csU === "%" ? "%" : csU}` : "");
+    const cs = this._val("comp_speed"), csU = vhpSpeedUnit(this._hass.states[this._roles.comp_speed]?.attributes?.unit_of_measurement) || "%";
+    this._set("v_comp", compOn && isFinite(cs) ? `${this._fmt(cs, 0)} ${csU}` : "");
     const ev = this._val("eev");
     this._set("v_eev", compOn && isFinite(ev) ? `${this._fmt(ev, 0)} %` : "");
     const ownPump = !buf && !this._config.mixer;
     this._set("v_cpump", ownPump && isFinite(spd) && this._on("circ_pump") ? pct(spd) : "");
     // animation time factor: 1 = the default speed (about 70 %), slower below, faster above
     const fac = (v, ref = 70) => (isFinite(v) && v > 0 ? Math.max(0.6, Math.min(4, ref / Math.max(v, 10))) : 1);
-    const csPct = csU === "%" ? cs : isFinite(cs) ? (cs / 120) * 100 : NaN; // rps: roughly 120 rps = 100 %
+    // rps or Hz: roughly 120 = 100 %; rpm: 7200 = 100 %
+    const csPct = csU === "%" ? cs : isFinite(cs) ? ((csU === "rpm" ? cs / 60 : cs) / 120) * 100 : NaN;
     const dsvg = $("diagram").firstElementChild;
     dsvg.style.setProperty("--rk", fac(csPct).toFixed(2));
     dsvg.style.setProperty("--bk", fac(pump).toFixed(2));
@@ -3290,6 +3305,7 @@ class VicareHeatpumpCard extends HTMLElement {
     charts.innerHTML =
       tempCharts +
       (press.length ? chart(press.map((s) => ({ ...s, color: s.color })), 60, "bar", "press", 0, true) : "") +
+      (this._roles.comp_speed ? chart([{ role: "comp_speed", color: VHP_SPEED_COLOR }], 48, `${vhpSpeedUnit(this._hass?.states[this._roles.comp_speed]?.attributes?.unit_of_measurement) || "%"} · ${i.trend_comp}`, "speed", 0) : "") +
       band.svg +
       (this._config.log_markers && (evs.length || this._logEid) ? this._evRow(evs, X, W, pad) : "") +
       band.legend +
