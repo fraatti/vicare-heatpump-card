@@ -2,6 +2,11 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.12.0 – 2026-12-12
+
+### Changed
+- Phone layout: the house side below the refrigerant circuit is drawn mirrored, so the 3-way valve sits at the left edge. The supply comes straight down into the valve and the return leaves the tee straight to the left; the long pipes round the house side are gone. Texts stay readable. The wider layouts are unchanged.
+
 ## 1.11.1 – 2026-12-12
 
 ### Changed

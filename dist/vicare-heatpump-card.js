@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.11.1";
+const VHP_VERSION = "1.12.0";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -1916,13 +1916,13 @@ class VicareHeatpumpCard extends HTMLElement {
 
   /* Phone view: where the house side goes below the refrigerant circuit. dx, dy move it; the supply comes
      down at the left edge and enters the valve from the right (at house x 200, clear of its labels). */
+  /* Phone view: the house side is mirrored below the refrigerant circuit, so the 3-way valve sits at the left
+     edge where the supply comes down and the return leaves the tee straight to the left. dx is where the house's
+     x = 0 (the tee) lands; the valve's inlet (house x 82) is then at dx - 82. */
   _stack() {
     const W0 = this._air ? 720 : this._coll ? 756 : 668, L = -Math.min(-318, Math.floor(this._hl?.left ?? -318)), h = this._hl?.h || 0;
-    const span = L + 210; // house left edge .. supply riser + margin
-    const W = Math.max(W0, span + 40);
-    const dx = Math.max(L + 30, Math.round((W - span) / 2 + L));
-    const dy = 292;
-    return { W, dx, dy, bottom: dy + 298 + h, H: dy + 310 + h };
+    const dx = 112, dy = 292;
+    return { W: Math.max(W0, dx + L + 16), dx, dy, H: dy + 290 + h };
   }
 
   _vb(view) {
@@ -2160,11 +2160,12 @@ class VicareHeatpumpCard extends HTMLElement {
     if ((view === "full" || view === "narrow") && this._hl) Object.assign(g, { w_heat: this._hl.w_heat, w_fret: this._hl.w_fret });
     const q = (id) => svg.querySelector("#" + id);
     const st = view === "narrow" ? this._stack() : null;
-    q("house").setAttribute("transform", st ? `translate(${st.dx} ${st.dy})` : "");
-    const sc = st ? `M78 100 H16 V${st.dy - 6} H${st.dx + 200} V${st.dy + 100} H${st.dx + 78}` : "M0 0";
-    q("w_sc").setAttribute("d", sc);
+    q("house").setAttribute("transform", st ? `translate(${st.dx} ${st.dy}) scale(-1 1)` : "");
+    // supply down the left edge (x 16) straight into the valve; return from the tee left to x 6 and up.
+    // They swap order between the layers, so the supply crosses the return line once (with a gap).
+    q("w_sc").setAttribute("d", st ? `M78 100 H16 V${st.dy + 100} H${st.dx - 78}` : "M0 0");
     q("w_sc_h").setAttribute("d", st ? "M16 208 V232" : "M0 0");
-    q("w_rc").setAttribute("d", st ? `M${st.dx} ${st.dy + 220} H${st.dx + 24} V${st.bottom} H6 V220` : "M0 0");
+    q("w_rc").setAttribute("d", st ? `M${st.dx} ${st.dy + 220} H6 V220` : "M0 0");
     svg.setAttribute("viewBox", this._vb(view));
     svg.dataset.view = view;
     ["full", "mid", "narrow"].forEach((v) => svg.classList.toggle("v-" + v, v === view));
@@ -2180,9 +2181,28 @@ class VicareHeatpumpCard extends HTMLElement {
     this._syncFx(svg);
     requestAnimationFrame(() => this._layoutPills());
     const t = q("t_dhw");
-    t.setAttribute("x", g.t_dhw[0]);
+    t.setAttribute("x", st ? 60 : g.t_dhw[0]); // mirrored phone view: a little clear of the cylinder
     t.setAttribute("y", g.t_dhw[1]);
     t.setAttribute("text-anchor", g.t_dhw[2]);
+    t.dataset.anchor0 = g.t_dhw[2];
+    // "Heating" by the valve's riser: in the mirrored phone view it goes below the hot water outlet
+    const th = q("t_heat");
+    th.setAttribute("x", st ? 62 : 80);
+    th.setAttribute("y", st ? 62 : 34);
+    th.dataset.anchor0 = st ? "end" : "start";
+    // the mirrored house keeps its texts readable: each is mirrored back about its own x, and start/end swap
+    for (const t of q("house").querySelectorAll("text")) {
+      if (t.dataset.anchor0 === undefined) t.dataset.anchor0 = t.getAttribute("text-anchor") || "start";
+      const a0 = t.dataset.anchor0;
+      if (st) {
+        const x = +t.getAttribute("x") || 0;
+        t.setAttribute("transform", `translate(${2 * x} 0) scale(-1 1)`);
+        t.setAttribute("text-anchor", a0 === "start" ? "end" : a0 === "end" ? "start" : a0);
+      } else {
+        t.removeAttribute("transform");
+        t.setAttribute("text-anchor", a0);
+      }
+    }
     // on a phone the outdoor unit box starts lower and further right to leave room for the suction labels
     const odu = svg.querySelector("rect.odu");
     if (odu) {

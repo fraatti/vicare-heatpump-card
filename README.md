@@ -63,7 +63,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
 | `collector` | `auto` | Ground source collector drawn right of the evaporator: `auto` (a neutral brine loop; ViCare does not report the collector type), `borehole` (a borehole with a U-tube below the ground line) or `horizontal` (a horizontal loop meandering in the ground; the brine labels read *from / to ground*). No effect for air source units. |
-| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone, below about 520 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits below it), `mid` (one row, cylinder in part) or `full`. The card still uses a larger layout when it is wide enough. |
+| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone, below about 520 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits mirrored below it), `mid` (one row, cylinder in part) or `full`. The card still uses a larger layout when it is wide enough. |
 | `source` | `auto` | Heat source: `ground` (brine loop) or `air` (outdoor unit). `auto` picks air when there is no brine return sensor and no brine pump |
 | `heating_circuit` | `floor` | `floor` (floor heating loop) or `radiators` |
 | `buffer` | `auto` | Buffer cylinder between the heat pump and the heating circuit: `auto` (drawn if a buffer temperature sensor exists), `yes`, `no` |
