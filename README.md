@@ -59,7 +59,7 @@ hours: 24                # 6, 24 or 48; the buttons change it on the fly
 | `device_id` | first ViCare heat pump | Device to show |
 | `extra_devices` | – | More ViCare devices whose sensors are used, e.g. the outdoor unit of a split system. Other heat pump devices of the same ViCare account are used automatically for sensors the main device lacks |
 | `title` | "Heat pump" | Card title |
-| `refrigerant` | `R410A` | Used for tc, t0 and the log p-h diagram; check the rating plate |
+| `refrigerant` | `R410A` | `R410A`, `R32`, `R290`, `R134a`, `R407C`, `R452B`, `R454B` or `R454C`. Used for tc, t0 and the log p-h diagram; check the rating plate |
 | `pressure_type` | `absolute` | How the pressure sensors read: `absolute` (bar a, as ViCare reports) or `gauge` (bar g, above atmospheric pressure; most pressure transmitters of other makes). Wrong choice shifts tc and t0 by about 1 K |
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
