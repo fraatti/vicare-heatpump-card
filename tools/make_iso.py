@@ -17,6 +17,8 @@ import sys
 import numpy as np
 import CoolProp.CoolProp as CP
 
+from polyline import simplify
+
 PATH = "dist/vicare-heatpump-card.js"
 K = 273.15
 
@@ -39,18 +41,28 @@ if __name__ == "__main__":
             if t < Tc - 0.5:
                 pb = CP.PropsSI("P", "T", T, "Q", 0, fl) / 1e5
                 pd = CP.PropsSI("P", "T", T, "Q", 1, fl) / 1e5
-                for q in np.geomspace(ptop, pb, 6)[:-1]:
-                    pts.append([hr(CP.PropsSI("H", "T", T, "P", q * 1e5, "HEOS::" + name + "")), round(float(q), 3)])
+                for q in np.geomspace(ptop, pb * 1.002, 40):
+                    try:
+                        pts.append([hr(CP.PropsSI("H", "T", T, "P", q * 1e5, fl)), round(float(q), 3)])
+                    except ValueError:
+                        pass
                 pts.append([hr(CP.PropsSI("H", "T", T, "Q", 0, fl)), round(pb, 3)])
                 pts.append([hr(CP.PropsSI("H", "T", T, "Q", 1, fl)), round(pd, 3)])
-                ps = np.geomspace(pd, 1.0, 16)[1:]
+                ps = np.geomspace(pd, 1.0, 160)[1:]
             else:
-                ps = np.geomspace(ptop, 1.0, 24)
+                ps = np.geomspace(ptop, 1.0, 200)
             for q in ps:
                 try:
                     pts.append([hr(CP.PropsSI("H", "T", T, "P", float(q) * 1e5, fl)), round(float(q), 3)])
                 except ValueError:
                     pass
+            # dense sampling, then only the points needed for a smooth line; liquid (with the bubble point) and
+            # vapour (from the dew point) separately, so the corners at the dome stay exact
+            if t < Tc - 0.5:
+                nb = next(n for n, q in enumerate(pts) if q[1] == round(pb, 3))
+                pts = simplify(pts[: nb + 1]) + simplify(pts[nb + 1 :])
+            else:
+                pts = simplify(pts)
             iso.append([t, pts])
         d["iso"] = iso
         print(name, "iso", [(t, len(p), p[0]) for t, p in iso], file=sys.stderr)

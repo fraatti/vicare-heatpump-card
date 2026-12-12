@@ -19,6 +19,7 @@ import sys
 
 import numpy as np
 import CoolProp
+from polyline import simplify
 from CoolProp.CoolProp import AbstractState, PyGuessesStructure
 
 from make_sat import check, sat_temps
@@ -179,19 +180,29 @@ def build(name, comps, mf):
         if T_iso <= t_top:
             lq, vp = sat_row(T_iso, 0), sat_row(T_iso, 1)
             pb, pd = lq[0], vp[0]
-            for q in np.geomspace(pmax * 1.05, pb, 6)[:-1]:  # from a little above the chart's top
-                pts.append([round(liq_h(float(q), T_iso), 1), round(float(q), 3)])
+            for q in np.geomspace(pmax * 1.05, pb * 1.002, 40):  # from a little above the chart's top
+                try:
+                    pts.append([round(liq_h(float(q), T_iso), 1), round(float(q), 3)])
+                except ValueError:
+                    pass
             pts.append([round(lq[1] + h_off, 1), round(pb, 3)])
             pts.append([round(vp[1] + h_off, 1), round(pd, 3)])
-            ps = np.geomspace(pd, 1.0, 15)[1:]
+            ps = np.geomspace(pd, 1.0, 160)[1:]
         else:
-            ps = np.geomspace(pmax * 1.05, 1.0, 24)  # supercritical: flashes that fail are skipped
+            ps = np.geomspace(pmax * 1.05, 1.0, 200)  # supercritical: flashes that fail are skipped
         for q in ps:
             try:
                 h, _, _ = gas_pt(float(q), T_iso)
                 pts.append([round(h, 1), round(float(q), 3)])
             except ValueError:
                 pass
+        # dense sampling, then only the points needed for a smooth line; liquid (with the bubble point) and
+        # vapour (from the dew point) separately, so the corners at the dome stay exact
+        if T_iso <= t_top:
+            nb = next(n for n, q in enumerate(pts) if q[1] == round(pb, 3))
+            pts = simplify(pts[: nb + 1]) + simplify(pts[nb + 1 :])
+        else:
+            pts = simplify(pts)
         iso.append([T_iso, pts])
 
     # isentropes and isochores in the vapour region, by bisection on gas (p, T) flashes

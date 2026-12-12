@@ -6,6 +6,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 
 ### Fixed
 - log p-h: the isotherms are tabulated every 10 K with their real liquid part (CoolProp), so in the enlarged chart every isotherm can be picked and they all lean as they should (the extra ones were drawn as straight verticals). A picked line's highlight reaches the chart's edges (it stopped at the last tabulated point inside).
+- log p-h: the isotherms are sampled densely and simplified (`tools/polyline.py`, within about a pixel of the true curve), so they bend smoothly instead of in visible corners, especially near the critical point.
 
 ## 1.17.0 – 2026-12-12
 
