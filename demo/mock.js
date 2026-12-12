@@ -80,6 +80,27 @@
       ...(TWO ? { supply_temperature: 45.2, supply_temperature_2: 31.1, circulation_pump_2: "on", mixer_position_2: 27, circuit_pump_speed_2: 55 } : {}),
     };
   };
+  // ?refrigerant=<name>: the same cycle (the same evaporating and condensing temperatures) with another
+  // refrigerant: the pressures follow from its saturation table (the card's own tables, loaded before this file)
+  const REF = Q.get("refrigerant");
+  if (REF && REF !== "R410A" && typeof VHP_REFRIGERANTS !== "undefined" && VHP_REFRIGERANTS[REF]) {
+    const a = new VhpThermo(VHP_REFRIGERANTS.R410A), z = new VhpThermo(VHP_REFRIGERANTS[REF]);
+    const conv = (pp) => +z.pDew(a.tDew(pp)).toFixed(2);
+    // the hot gas runs hotter or cooler with another refrigerant: shift it by the difference in the discharge
+    // temperature of a compressor with 75 % isentropic efficiency at the steady running point
+    const t2 = (th, p1, p2) => {
+      const h1 = th.hVap(p1, 3.1), e = th.isentropicTo(p2, th.sVap(p1, 3.1));
+      return e ? th.stateAt(p2, h1 + (e.h - h1) / 0.75).T : NaN;
+    };
+    const dT2 = t2(z, conv(7.8), conv(21.3)) - t2(a, 7.8, 21.3);
+    const base = at;
+    at = (t) => {
+      const v = base(t);
+      for (const k of ["hot_gas_pressure", "suction_gas_pressure"]) v[k] = conv(+v[k]);
+      if (v.compressor === "on" && isFinite(dT2)) v.hot_gas_temperature = +(v.hot_gas_temperature + dT2).toFixed(1);
+      return v;
+    };
+  }
   // ?fault=hp|lp: a drifting pressure transmitter that reads far too low (hp: as in a Vitocal 333-G whose
   // high pressure sensor failed) or too high (lp) while the compressor runs
   const FAULT = Q.get("fault");

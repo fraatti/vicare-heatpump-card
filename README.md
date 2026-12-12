@@ -6,9 +6,13 @@ A Home Assistant Lovelace card for Viessmann heat pumps (ground and air source) 
 
 *Suomenkielinen ohje on alempana.*
 
-![Card: ground source heat pump](images/card.png)
+![Card: ground source heat pump with a borehole](images/card.png)
 
 ![Card: air source heat pump in hot water mode](images/air-source.png)
+
+![log p-h diagram enlarged, with isentropes, vapour quality, point 2s and the explanation of the picked point](images/log-ph.png)
+
+<img src="images/phone.png" width="320" alt="Card on a phone: the refrigerant circuit on top, the house side mirrored below">
 
 ## Features
 

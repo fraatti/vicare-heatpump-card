@@ -4,7 +4,7 @@
  * indicative health check for Viessmann heat pumps using the built-in ViCare
  * integration. MIT License.
  */
-const VHP_VERSION = "1.15.0";
+const VHP_VERSION = "1.16.0";
 
 /* Refrigerant tables generated with CoolProp (IIR reference state).
  * sat: [T °C, p_bubble bar(a), p_dew bar(a), h_liquid kJ/kg, h_vapour kJ/kg]
@@ -124,7 +124,7 @@ const VHP_I18N = {
     p2: "Kuumakaasu",
     p3: "Nestelinja",
     p4: "Paisunnan jälkeen",
-    phh: {"fam_iso": "Isotermit", "fam_ise": "Isentroopit", "fam_isd": "Tiheys", "fam_qual": "Höyrypitoisuus", "big": "Suurenna", "small": "Pienennä", "help": ["Pystyakselilla on paine (logaritminen asteikko), vaaka-akselilla entalpia eli kylmäaineen energiasisältö kilogrammaa kohden.", "Kuvun vasemmalla puolella kylmäaine on nestettä, kuvun sisällä kiehuvaa tai lauhtuvaa nesteen ja höyryn seosta, oikealla puolella höyryä.", "Kierto kulkee 1 → 2 → 3 → 4: puristus, lauhdutus (lämpö taloon), paisunta ja höyrystys (lämpö maasta tai ilmasta).", "Vaakasuorat pituudet ovat energiaa: lauhduttimen matka (2–3) jaettuna kompressorin matkalla (1–2) on kierron COP.", "Katkoviivat ovat menoveden ja lähteen lämpötiloja vastaavat paineet. Mitä pienempi väli niihin, sitä paremmin lämmönsiirtimet toimivat.", "Piste 2s näyttää häviöttömän puristuksen. Ero pisteeseen 2 on kompressorin häviöt.", "Napauta mitä tahansa kohtaa: alla näkyy selitys, paine, entalpia, lämpötila ja höyrypitoisuus."], "hint": "Vie hiiri kaavion päälle tai napauta: tähän tulee selitys ja kohdan arvot.", "p1": "Piste 1 – imukaasu kompressorille. Höyry on tulistettu {sh} K höyrystymislämpötilan yläpuolelle, jottei nestettä pääse kompressoriin.", "p2": "Piste 2 – kuumakaasu kompressorin jälkeen: paine ja lämpötila ovat korkeimmillaan. Tästä alkaen lauhdutin luovuttaa lämmön lämmitysveteen.", "p2s": "Piste 2s – tähän puristus päättyisi ilman häviöitä (vakioentropia). Mitä lähempänä 2s on pistettä 2, sitä parempi on kompressorin hyötysuhde ({eta} %).", "p3": "Piste 3 – neste lauhduttimen jälkeen, alijäähtynyt {sc} K lauhtumislämpötilan alapuolelle.", "p4": "Piste 4 – paisuntaventtiilin jälkeen. Paine on pudonnut ja osa nesteestä on höyrystynyt (höyrypitoisuus x ≈ {x}). Entalpia ei muutu paisunnassa, siksi viiva on pystysuora.", "s12": "Puristus 1 → 2: kompressori nostaa painetta ja lämpötilaa. Työ on h2 − h1 = {w} kJ/kg.", "s23": "Lauhdutus 2 → 3: kylmäaine luovuttaa {qc} kJ/kg lämmitysveteen. Ensin tulistus poistuu, sitten höyry lauhtuu nesteeksi ja lopuksi neste alijäähtyy.", "s34": "Paisunta 3 → 4: paisuntaventtiili laskee painetta. Entalpia pysyy samana, osa nesteestä höyrystyy.", "s41": "Höyrystys 4 → 1: kylmäaine ottaa {q0} kJ/kg lämpöä lähteestä, kiehuu höyryksi ja lopuksi tulistuu.", "s12s": "Ihannepuristus 1 → 2s: häviötön puristus pitkin vakioentropiaa, työ h2s − h1 = {ws} kJ/kg.", "liq": "Kylläisen nesteen käyrä: tästä vasemmalla kylmäaine on nestettä.", "vap": "Kylläisen höyryn käyrä: tästä oikealla kylmäaine on tulistettua höyryä.", "crit": "Kriittinen piste ({p} bar): sen yläpuolella neste ja höyry eivät enää erotu toisistaan.", "iso": "Isotermi {v} °C: vakiolämpötila. Kuvun sisällä se kulkee lähes vaakasuoraan, koska kiehuminen ja lauhtuminen tapahtuvat vakiolämpötilassa.", "ise": "Isentrooppi s = {v} kJ/(kg K): ihanteellinen, häviötön puristus kulkee tätä viivaa pitkin.", "isd": "Tiheys ρ = {v} kg/m³. Imukaasun tiheys kertoo, kuinka paljon kylmäainetta kompressori pumppaa kierrosta kohden.", "qual": "Höyrypitoisuus x = {v}: höyryn osuus massasta kuvun sisällä.", "src": "{name}: tätä vastaava kyllästyspaine. Höyrystymisen (4 → 1) on oltava tämän alapuolella; väli on höyrystimen lämpötilaero.", "snk": "Menovesi: tätä vastaava kyllästyspaine. Lauhtumisen (2 → 3) on oltava tämän yläpuolella; väli on lauhduttimen lämpötilaero.", "r_liq": "Alijäähtynyt neste", "r_two": "Kaksifaasialue: neste ja höyry yhdessä (kiehuu tai lauhtuu)", "r_vap": "Tulistettu höyry", "help_title": "Näin luet kaaviota"},
+    phh: {"clear": "Poista valinta", "fam_iso": "Isotermit", "fam_ise": "Isentroopit", "fam_isd": "Tiheys", "fam_qual": "Höyrypitoisuus", "big": "Suurenna", "small": "Pienennä", "help": ["Pystyakselilla on paine (logaritminen asteikko), vaaka-akselilla entalpia eli kylmäaineen energiasisältö kilogrammaa kohden.", "Kuvun vasemmalla puolella kylmäaine on nestettä, kuvun sisällä kiehuvaa tai lauhtuvaa nesteen ja höyryn seosta, oikealla puolella höyryä.", "Kierto kulkee 1 → 2 → 3 → 4: puristus, lauhdutus (lämpö taloon), paisunta ja höyrystys (lämpö maasta tai ilmasta).", "Vaakasuorat pituudet ovat energiaa: lauhduttimen matka (2–3) jaettuna kompressorin matkalla (1–2) on kierron COP.", "Katkoviivat ovat menoveden ja lähteen lämpötiloja vastaavat paineet. Mitä pienempi väli niihin, sitä paremmin lämmönsiirtimet toimivat.", "Piste 2s näyttää häviöttömän puristuksen. Ero pisteeseen 2 on kompressorin häviöt.", "Napauta mitä tahansa kohtaa: alla näkyy selitys, paine, entalpia, lämpötila ja höyrypitoisuus."], "hint": "Vie hiiri kaavion päälle tai napauta: tähän tulee selitys ja kohdan arvot.", "p1": "Piste 1 – imukaasu kompressorille. Höyry on tulistettu {sh} K höyrystymislämpötilan yläpuolelle, jottei nestettä pääse kompressoriin.", "p2": "Piste 2 – kuumakaasu kompressorin jälkeen: paine ja lämpötila ovat korkeimmillaan. Tästä alkaen lauhdutin luovuttaa lämmön lämmitysveteen.", "p2s": "Piste 2s – tähän puristus päättyisi ilman häviöitä (vakioentropia). Mitä lähempänä 2s on pistettä 2, sitä parempi on kompressorin hyötysuhde ({eta} %).", "p3": "Piste 3 – neste lauhduttimen jälkeen, alijäähtynyt {sc} K lauhtumislämpötilan alapuolelle.", "p4": "Piste 4 – paisuntaventtiilin jälkeen. Paine on pudonnut ja osa nesteestä on höyrystynyt (höyrypitoisuus x ≈ {x}). Entalpia ei muutu paisunnassa, siksi viiva on pystysuora.", "s12": "Puristus 1 → 2: kompressori nostaa painetta ja lämpötilaa. Työ on h2 − h1 = {w} kJ/kg.", "s23": "Lauhdutus 2 → 3: kylmäaine luovuttaa {qc} kJ/kg lämmitysveteen. Ensin tulistus poistuu, sitten höyry lauhtuu nesteeksi ja lopuksi neste alijäähtyy.", "s34": "Paisunta 3 → 4: paisuntaventtiili laskee painetta. Entalpia pysyy samana, osa nesteestä höyrystyy.", "s41": "Höyrystys 4 → 1: kylmäaine ottaa {q0} kJ/kg lämpöä lähteestä, kiehuu höyryksi ja lopuksi tulistuu.", "s12s": "Ihannepuristus 1 → 2s: häviötön puristus pitkin vakioentropiaa, työ h2s − h1 = {ws} kJ/kg.", "liq": "Kylläisen nesteen käyrä: tästä vasemmalla kylmäaine on nestettä.", "vap": "Kylläisen höyryn käyrä: tästä oikealla kylmäaine on tulistettua höyryä.", "crit": "Kriittinen piste ({p} bar): sen yläpuolella neste ja höyry eivät enää erotu toisistaan.", "iso": "Isotermi {v} °C: vakiolämpötila. Kuvun sisällä se kulkee lähes vaakasuoraan, koska kiehuminen ja lauhtuminen tapahtuvat vakiolämpötilassa.", "ise": "Isentrooppi s = {v} kJ/(kg K): ihanteellinen, häviötön puristus kulkee tätä viivaa pitkin.", "isd": "Tiheys ρ = {v} kg/m³. Imukaasun tiheys kertoo, kuinka paljon kylmäainetta kompressori pumppaa kierrosta kohden.", "qual": "Höyrypitoisuus x = {v}: höyryn osuus massasta kuvun sisällä.", "src": "{name}: tätä vastaava kyllästyspaine. Höyrystymisen (4 → 1) on oltava tämän alapuolella; väli on höyrystimen lämpötilaero.", "snk": "Menovesi: tätä vastaava kyllästyspaine. Lauhtumisen (2 → 3) on oltava tämän yläpuolella; väli on lauhduttimen lämpötilaero.", "r_liq": "Alijäähtynyt neste", "r_two": "Kaksifaasialue: neste ja höyry yhdessä (kiehuu tai lauhtuu)", "r_vap": "Tulistettu höyry", "help_title": "Näin luet kaaviota"},
     phx: {"crit": "kriittinen piste", "bal": "Energiatase", "qc": "Lauhdutin", "q0": "Höyrystin", "w": "Kompressori", "cop": "Kierron COP", "per": "kJ/kg", "cop_note": "(h2 − h3) / (h2 − h1), kylmäainepiiri ilman pumppuja ja häviöitä", "x": "höyrypitoisuus", "ise": "vakioentropia s, kJ/(kg K)", "isd": "tiheys ρ, kg/m³", "p2s": "Ihanteellisen (isentrooppisen) puristuksen loppupiste", "rho1": "Imukaasun tiheys", "w_s": "Ihannepuristus h2s − h1"},
     chk: {
       superheat: "Tulistus",
@@ -332,7 +332,7 @@ const VHP_I18N = {
     p2: "Hot gas",
     p3: "Liquid line",
     p4: "After expansion",
-    phh: {"fam_iso": "Isotherms", "fam_ise": "Isentropes", "fam_isd": "Density", "fam_qual": "Vapour quality", "big": "Enlarge", "small": "Shrink", "help": ["The vertical axis is pressure (logarithmic), the horizontal axis enthalpy, the refrigerant's energy content per kilogram.", "Left of the dome the refrigerant is liquid, inside it a boiling or condensing mix of liquid and vapour, right of it vapour.", "The cycle runs 1 → 2 → 3 → 4: compression, condensing (heat into the house), expansion and evaporation (heat from the ground or air).", "Horizontal lengths are energy: the condenser's length (2–3) divided by the compressor's (1–2) is the cycle COP.", "The dashed lines are the pressures that match the supply water and the source temperatures. The smaller the gaps to them, the better the heat exchangers work.", "Point 2s shows lossless compression. The difference to point 2 is the compressor's losses.", "Tap anywhere: below you see the explanation, pressure, enthalpy, temperature and vapour quality."], "hint": "Hover over the chart or tap it: the explanation and the values at that spot appear here.", "p1": "Point 1 – suction gas to the compressor. The vapour is superheated {sh} K above the evaporating temperature so that no liquid reaches the compressor.", "p2": "Point 2 – hot gas after the compressor: pressure and temperature are at their highest. From here the condenser gives the heat to the heating water.", "p2s": "Point 2s – where compression would end without losses (constant entropy). The closer 2s is to point 2, the better the compressor's efficiency ({eta} %).", "p3": "Point 3 – liquid after the condenser, subcooled {sc} K below the condensing temperature.", "p4": "Point 4 – after the expansion valve. The pressure has dropped and part of the liquid has evaporated (vapour quality x ≈ {x}). The enthalpy does not change in expansion, so the line is vertical.", "s12": "Compression 1 → 2: the compressor raises pressure and temperature. The work is h2 − h1 = {w} kJ/kg.", "s23": "Condensing 2 → 3: the refrigerant gives {qc} kJ/kg to the heating water. First the superheat goes, then the vapour condenses and finally the liquid is subcooled.", "s34": "Expansion 3 → 4: the expansion valve lowers the pressure. The enthalpy stays the same and part of the liquid evaporates.", "s41": "Evaporating 4 → 1: the refrigerant takes {q0} kJ/kg of heat from the source, boils and finally superheats.", "s12s": "Ideal compression 1 → 2s: lossless compression along constant entropy, work h2s − h1 = {ws} kJ/kg.", "liq": "Saturated liquid line: left of it the refrigerant is liquid.", "vap": "Saturated vapour line: right of it the refrigerant is superheated vapour.", "crit": "Critical point ({p} bar): above it liquid and vapour can no longer be told apart.", "iso": "Isotherm {v} °C: constant temperature. Inside the dome it runs almost level, because boiling and condensing happen at constant temperature.", "ise": "Isentrope s = {v} kJ/(kg K): ideal, lossless compression follows this line.", "isd": "Density ρ = {v} kg/m³. The suction gas density tells how much refrigerant the compressor pumps per revolution.", "qual": "Vapour quality x = {v}: the vapour's share of the mass inside the dome.", "src": "{name}: the matching saturation pressure. Evaporation (4 → 1) must lie below it; the gap is the evaporator's approach.", "snk": "Supply water: the matching saturation pressure. Condensing (2 → 3) must lie above it; the gap is the condenser's approach.", "r_liq": "Subcooled liquid", "r_two": "Two-phase region: liquid and vapour together (boiling or condensing)", "r_vap": "Superheated vapour", "help_title": "How to read the chart"},
+    phh: {"clear": "Clear the selection", "fam_iso": "Isotherms", "fam_ise": "Isentropes", "fam_isd": "Density", "fam_qual": "Vapour quality", "big": "Enlarge", "small": "Shrink", "help": ["The vertical axis is pressure (logarithmic), the horizontal axis enthalpy, the refrigerant's energy content per kilogram.", "Left of the dome the refrigerant is liquid, inside it a boiling or condensing mix of liquid and vapour, right of it vapour.", "The cycle runs 1 → 2 → 3 → 4: compression, condensing (heat into the house), expansion and evaporation (heat from the ground or air).", "Horizontal lengths are energy: the condenser's length (2–3) divided by the compressor's (1–2) is the cycle COP.", "The dashed lines are the pressures that match the supply water and the source temperatures. The smaller the gaps to them, the better the heat exchangers work.", "Point 2s shows lossless compression. The difference to point 2 is the compressor's losses.", "Tap anywhere: below you see the explanation, pressure, enthalpy, temperature and vapour quality."], "hint": "Hover over the chart or tap it: the explanation and the values at that spot appear here.", "p1": "Point 1 – suction gas to the compressor. The vapour is superheated {sh} K above the evaporating temperature so that no liquid reaches the compressor.", "p2": "Point 2 – hot gas after the compressor: pressure and temperature are at their highest. From here the condenser gives the heat to the heating water.", "p2s": "Point 2s – where compression would end without losses (constant entropy). The closer 2s is to point 2, the better the compressor's efficiency ({eta} %).", "p3": "Point 3 – liquid after the condenser, subcooled {sc} K below the condensing temperature.", "p4": "Point 4 – after the expansion valve. The pressure has dropped and part of the liquid has evaporated (vapour quality x ≈ {x}). The enthalpy does not change in expansion, so the line is vertical.", "s12": "Compression 1 → 2: the compressor raises pressure and temperature. The work is h2 − h1 = {w} kJ/kg.", "s23": "Condensing 2 → 3: the refrigerant gives {qc} kJ/kg to the heating water. First the superheat goes, then the vapour condenses and finally the liquid is subcooled.", "s34": "Expansion 3 → 4: the expansion valve lowers the pressure. The enthalpy stays the same and part of the liquid evaporates.", "s41": "Evaporating 4 → 1: the refrigerant takes {q0} kJ/kg of heat from the source, boils and finally superheats.", "s12s": "Ideal compression 1 → 2s: lossless compression along constant entropy, work h2s − h1 = {ws} kJ/kg.", "liq": "Saturated liquid line: left of it the refrigerant is liquid.", "vap": "Saturated vapour line: right of it the refrigerant is superheated vapour.", "crit": "Critical point ({p} bar): above it liquid and vapour can no longer be told apart.", "iso": "Isotherm {v} °C: constant temperature. Inside the dome it runs almost level, because boiling and condensing happen at constant temperature.", "ise": "Isentrope s = {v} kJ/(kg K): ideal, lossless compression follows this line.", "isd": "Density ρ = {v} kg/m³. The suction gas density tells how much refrigerant the compressor pumps per revolution.", "qual": "Vapour quality x = {v}: the vapour's share of the mass inside the dome.", "src": "{name}: the matching saturation pressure. Evaporation (4 → 1) must lie below it; the gap is the evaporator's approach.", "snk": "Supply water: the matching saturation pressure. Condensing (2 → 3) must lie above it; the gap is the condenser's approach.", "r_liq": "Subcooled liquid", "r_two": "Two-phase region: liquid and vapour together (boiling or condensing)", "r_vap": "Superheated vapour", "help_title": "How to read the chart"},
     phx: {"crit": "critical point", "bal": "Energy balance", "qc": "Condenser", "q0": "Evaporator", "w": "Compressor", "cop": "Cycle COP", "per": "kJ/kg", "cop_note": "(h2 − h3) / (h2 − h1), refrigerant circuit without pumps and losses", "x": "vapour quality", "ise": "constant entropy s, kJ/(kg K)", "isd": "density ρ, kg/m³", "p2s": "End of ideal (isentropic) compression", "rho1": "Suction gas density", "w_s": "Ideal compression h2s − h1"},
     chk: {
       superheat: "Superheat",
@@ -543,7 +543,7 @@ const VHP_I18N_SV = {
     p2: "Hetgas",
     p3: "Vätskeledning",
     p4: "Efter expansion",
-    phh: {"fam_iso": "Isotermer", "fam_ise": "Isentroper", "fam_isd": "Densitet", "fam_qual": "Ånghalt", "big": "Förstora", "small": "Förminska", "help": ["Den lodräta axeln är tryck (logaritmisk), den vågräta entalpi, köldmediets energiinnehåll per kilogram.", "Till vänster om kupolen är köldmediet vätska, inne i den en kokande eller kondenserande blandning, till höger ånga.", "Cykeln går 1 → 2 → 3 → 4: kompression, kondensering (värme till huset), expansion och förångning (värme från marken eller luften).", "Vågräta längder är energi: kondensorns sträcka (2–3) delad med kompressorns (1–2) är cykelns COP.", "De streckade linjerna är trycken som motsvarar framlednings- och källtemperaturerna. Ju mindre avstånd, desto bättre fungerar värmeväxlarna.", "Punkt 2s visar förlustfri kompression. Skillnaden mot punkt 2 är kompressorns förluster.", "Tryck var som helst: nedanför visas förklaring, tryck, entalpi, temperatur och ånghalt."], "hint": "För musen över diagrammet eller tryck: förklaringen och värdena på stället visas här.", "p1": "Punkt 1 – suggas till kompressorn. Ångan är överhettad {sh} K över förångningstemperaturen så att ingen vätska når kompressorn.", "p2": "Punkt 2 – hetgas efter kompressorn: tryck och temperatur är högst. Härifrån avger kondensorn värmen till värmevattnet.", "p2s": "Punkt 2s – här skulle kompressionen sluta utan förluster (konstant entropi). Ju närmare 2s ligger punkt 2, desto bättre verkningsgrad ({eta} %).", "p3": "Punkt 3 – vätska efter kondensorn, underkyld {sc} K under kondenseringstemperaturen.", "p4": "Punkt 4 – efter expansionsventilen. Trycket har sjunkit och en del av vätskan har förångats (ånghalt x ≈ {x}). Entalpin ändras inte vid expansion, därför är linjen lodrät.", "s12": "Kompression 1 → 2: kompressorn höjer tryck och temperatur. Arbetet är h2 − h1 = {w} kJ/kg.", "s23": "Kondensering 2 → 3: köldmediet avger {qc} kJ/kg till värmevattnet. Först försvinner överhettningen, sedan kondenserar ångan och till sist underkyls vätskan.", "s34": "Expansion 3 → 4: expansionsventilen sänker trycket. Entalpin är densamma och en del av vätskan förångas.", "s41": "Förångning 4 → 1: köldmediet tar upp {q0} kJ/kg värme från källan, kokar och överhettas till sist.", "s12s": "Ideal kompression 1 → 2s: förlustfri kompression längs konstant entropi, arbete h2s − h1 = {ws} kJ/kg.", "liq": "Mättad vätskelinje: till vänster är köldmediet vätska.", "vap": "Mättad ånglinje: till höger är köldmediet överhettad ånga.", "crit": "Kritisk punkt ({p} bar): ovanför den går vätska och ånga inte längre att skilja åt.", "iso": "Isoterm {v} °C: konstant temperatur. Inne i kupolen går den nästan vågrätt, eftersom kokning och kondensering sker vid konstant temperatur.", "ise": "Isentrop s = {v} kJ/(kg K): ideal, förlustfri kompression följer denna linje.", "isd": "Densitet ρ = {v} kg/m³. Suggasens densitet visar hur mycket köldmedium kompressorn pumpar per varv.", "qual": "Ånghalt x = {v}: ångans andel av massan inne i kupolen.", "src": "{name}: motsvarande mättnadstryck. Förångningen (4 → 1) måste ligga under det; avståndet är förångarens temperaturdifferens.", "snk": "Framledning: motsvarande mättnadstryck. Kondenseringen (2 → 3) måste ligga över det; avståndet är kondensorns temperaturdifferens.", "r_liq": "Underkyld vätska", "r_two": "Tvåfasområde: vätska och ånga tillsammans (kokar eller kondenserar)", "r_vap": "Överhettad ånga", "help_title": "Så läser du diagrammet"},
+    phh: {"clear": "Ta bort markeringen", "fam_iso": "Isotermer", "fam_ise": "Isentroper", "fam_isd": "Densitet", "fam_qual": "Ånghalt", "big": "Förstora", "small": "Förminska", "help": ["Den lodräta axeln är tryck (logaritmisk), den vågräta entalpi, köldmediets energiinnehåll per kilogram.", "Till vänster om kupolen är köldmediet vätska, inne i den en kokande eller kondenserande blandning, till höger ånga.", "Cykeln går 1 → 2 → 3 → 4: kompression, kondensering (värme till huset), expansion och förångning (värme från marken eller luften).", "Vågräta längder är energi: kondensorns sträcka (2–3) delad med kompressorns (1–2) är cykelns COP.", "De streckade linjerna är trycken som motsvarar framlednings- och källtemperaturerna. Ju mindre avstånd, desto bättre fungerar värmeväxlarna.", "Punkt 2s visar förlustfri kompression. Skillnaden mot punkt 2 är kompressorns förluster.", "Tryck var som helst: nedanför visas förklaring, tryck, entalpi, temperatur och ånghalt."], "hint": "För musen över diagrammet eller tryck: förklaringen och värdena på stället visas här.", "p1": "Punkt 1 – suggas till kompressorn. Ångan är överhettad {sh} K över förångningstemperaturen så att ingen vätska når kompressorn.", "p2": "Punkt 2 – hetgas efter kompressorn: tryck och temperatur är högst. Härifrån avger kondensorn värmen till värmevattnet.", "p2s": "Punkt 2s – här skulle kompressionen sluta utan förluster (konstant entropi). Ju närmare 2s ligger punkt 2, desto bättre verkningsgrad ({eta} %).", "p3": "Punkt 3 – vätska efter kondensorn, underkyld {sc} K under kondenseringstemperaturen.", "p4": "Punkt 4 – efter expansionsventilen. Trycket har sjunkit och en del av vätskan har förångats (ånghalt x ≈ {x}). Entalpin ändras inte vid expansion, därför är linjen lodrät.", "s12": "Kompression 1 → 2: kompressorn höjer tryck och temperatur. Arbetet är h2 − h1 = {w} kJ/kg.", "s23": "Kondensering 2 → 3: köldmediet avger {qc} kJ/kg till värmevattnet. Först försvinner överhettningen, sedan kondenserar ångan och till sist underkyls vätskan.", "s34": "Expansion 3 → 4: expansionsventilen sänker trycket. Entalpin är densamma och en del av vätskan förångas.", "s41": "Förångning 4 → 1: köldmediet tar upp {q0} kJ/kg värme från källan, kokar och överhettas till sist.", "s12s": "Ideal kompression 1 → 2s: förlustfri kompression längs konstant entropi, arbete h2s − h1 = {ws} kJ/kg.", "liq": "Mättad vätskelinje: till vänster är köldmediet vätska.", "vap": "Mättad ånglinje: till höger är köldmediet överhettad ånga.", "crit": "Kritisk punkt ({p} bar): ovanför den går vätska och ånga inte längre att skilja åt.", "iso": "Isoterm {v} °C: konstant temperatur. Inne i kupolen går den nästan vågrätt, eftersom kokning och kondensering sker vid konstant temperatur.", "ise": "Isentrop s = {v} kJ/(kg K): ideal, förlustfri kompression följer denna linje.", "isd": "Densitet ρ = {v} kg/m³. Suggasens densitet visar hur mycket köldmedium kompressorn pumpar per varv.", "qual": "Ånghalt x = {v}: ångans andel av massan inne i kupolen.", "src": "{name}: motsvarande mättnadstryck. Förångningen (4 → 1) måste ligga under det; avståndet är förångarens temperaturdifferens.", "snk": "Framledning: motsvarande mättnadstryck. Kondenseringen (2 → 3) måste ligga över det; avståndet är kondensorns temperaturdifferens.", "r_liq": "Underkyld vätska", "r_two": "Tvåfasområde: vätska och ånga tillsammans (kokar eller kondenserar)", "r_vap": "Överhettad ånga", "help_title": "Så läser du diagrammet"},
     phx: {"crit": "kritisk punkt", "bal": "Energibalans", "qc": "Kondensor", "q0": "Förångare", "w": "Kompressor", "cop": "Cykelns COP", "per": "kJ/kg", "cop_note": "(h2 − h3) / (h2 − h1), köldmediekretsen utan pumpar och förluster", "x": "ånghalt", "ise": "konstant entropi s, kJ/(kg K)", "isd": "densitet ρ, kg/m³", "p2s": "Slutpunkt för ideal (isentrop) kompression", "rho1": "Suggasens densitet", "w_s": "Ideal kompression h2s − h1"},
     chk: {
       superheat: "Överhettning",
@@ -751,7 +751,7 @@ const VHP_I18N_DE = {
     p2: "Heißgas",
     p3: "Flüssigkeitsleitung",
     p4: "Nach Expansion",
-    phh: {"fam_iso": "Isothermen", "fam_ise": "Isentropen", "fam_isd": "Dichte", "fam_qual": "Dampfgehalt", "big": "Vergrößern", "small": "Verkleinern", "help": ["Senkrecht ist der Druck (logarithmisch), waagerecht die Enthalpie, der Energieinhalt des Kältemittels pro Kilogramm.", "Links der Glocke ist das Kältemittel flüssig, in ihr ein siedendes oder kondensierendes Gemisch, rechts davon Dampf.", "Der Kreisprozess läuft 1 → 2 → 3 → 4: Verdichtung, Verflüssigung (Wärme ins Haus), Expansion und Verdampfung (Wärme aus Erde oder Luft).", "Waagerechte Längen sind Energie: die Strecke des Verflüssigers (2–3) geteilt durch die des Verdichters (1–2) ist der COP des Kreisprozesses.", "Die gestrichelten Linien sind die Drücke zu Vorlauf- und Quellentemperatur. Je kleiner der Abstand, desto besser arbeiten die Wärmeübertrager.", "Punkt 2s zeigt die verlustfreie Verdichtung. Der Unterschied zu Punkt 2 sind die Verluste des Verdichters.", "Irgendwo tippen: darunter erscheinen Erklärung, Druck, Enthalpie, Temperatur und Dampfgehalt."], "hint": "Mit der Maus über das Diagramm fahren oder tippen: Erklärung und Werte an der Stelle erscheinen hier.", "p1": "Punkt 1 – Sauggas zum Verdichter. Der Dampf ist {sh} K über die Verdampfungstemperatur überhitzt, damit keine Flüssigkeit in den Verdichter gelangt.", "p2": "Punkt 2 – Heißgas nach dem Verdichter: Druck und Temperatur sind am höchsten. Ab hier gibt der Verflüssiger die Wärme an das Heizwasser ab.", "p2s": "Punkt 2s – hier würde die Verdichtung ohne Verluste enden (konstante Entropie). Je näher 2s an Punkt 2 liegt, desto besser der Wirkungsgrad ({eta} %).", "p3": "Punkt 3 – Flüssigkeit nach dem Verflüssiger, {sc} K unter die Kondensationstemperatur unterkühlt.", "p4": "Punkt 4 – nach dem Expansionsventil. Der Druck ist gefallen, ein Teil der Flüssigkeit ist verdampft (Dampfgehalt x ≈ {x}). Die Enthalpie ändert sich bei der Expansion nicht, daher ist die Linie senkrecht.", "s12": "Verdichtung 1 → 2: der Verdichter erhöht Druck und Temperatur. Die Arbeit ist h2 − h1 = {w} kJ/kg.", "s23": "Verflüssigung 2 → 3: das Kältemittel gibt {qc} kJ/kg an das Heizwasser ab. Erst verschwindet die Überhitzung, dann kondensiert der Dampf, zuletzt wird die Flüssigkeit unterkühlt.", "s34": "Expansion 3 → 4: das Expansionsventil senkt den Druck. Die Enthalpie bleibt gleich, ein Teil der Flüssigkeit verdampft.", "s41": "Verdampfung 4 → 1: das Kältemittel nimmt {q0} kJ/kg Wärme aus der Quelle auf, siedet und wird zuletzt überhitzt.", "s12s": "Ideale Verdichtung 1 → 2s: verlustfrei entlang konstanter Entropie, Arbeit h2s − h1 = {ws} kJ/kg.", "liq": "Siedelinie: links davon ist das Kältemittel flüssig.", "vap": "Taulinie: rechts davon ist das Kältemittel überhitzter Dampf.", "crit": "Kritischer Punkt ({p} bar): darüber sind Flüssigkeit und Dampf nicht mehr unterscheidbar.", "iso": "Isotherme {v} °C: konstante Temperatur. Im Nassdampfgebiet verläuft sie fast waagerecht, weil Sieden und Kondensieren bei konstanter Temperatur geschehen.", "ise": "Isentrope s = {v} kJ/(kg K): ideale, verlustfreie Verdichtung folgt dieser Linie.", "isd": "Dichte ρ = {v} kg/m³. Die Sauggasdichte zeigt, wie viel Kältemittel der Verdichter pro Umdrehung fördert.", "qual": "Dampfgehalt x = {v}: Massenanteil des Dampfes im Nassdampfgebiet.", "src": "{name}: der zugehörige Sättigungsdruck. Die Verdampfung (4 → 1) muss darunter liegen; der Abstand ist die Grädigkeit des Verdampfers.", "snk": "Vorlauf: der zugehörige Sättigungsdruck. Die Verflüssigung (2 → 3) muss darüber liegen; der Abstand ist die Grädigkeit des Verflüssigers.", "r_liq": "Unterkühlte Flüssigkeit", "r_two": "Nassdampfgebiet: Flüssigkeit und Dampf zusammen (siedet oder kondensiert)", "r_vap": "Überhitzter Dampf", "help_title": "So lesen Sie das Diagramm"},
+    phh: {"clear": "Auswahl aufheben", "fam_iso": "Isothermen", "fam_ise": "Isentropen", "fam_isd": "Dichte", "fam_qual": "Dampfgehalt", "big": "Vergrößern", "small": "Verkleinern", "help": ["Senkrecht ist der Druck (logarithmisch), waagerecht die Enthalpie, der Energieinhalt des Kältemittels pro Kilogramm.", "Links der Glocke ist das Kältemittel flüssig, in ihr ein siedendes oder kondensierendes Gemisch, rechts davon Dampf.", "Der Kreisprozess läuft 1 → 2 → 3 → 4: Verdichtung, Verflüssigung (Wärme ins Haus), Expansion und Verdampfung (Wärme aus Erde oder Luft).", "Waagerechte Längen sind Energie: die Strecke des Verflüssigers (2–3) geteilt durch die des Verdichters (1–2) ist der COP des Kreisprozesses.", "Die gestrichelten Linien sind die Drücke zu Vorlauf- und Quellentemperatur. Je kleiner der Abstand, desto besser arbeiten die Wärmeübertrager.", "Punkt 2s zeigt die verlustfreie Verdichtung. Der Unterschied zu Punkt 2 sind die Verluste des Verdichters.", "Irgendwo tippen: darunter erscheinen Erklärung, Druck, Enthalpie, Temperatur und Dampfgehalt."], "hint": "Mit der Maus über das Diagramm fahren oder tippen: Erklärung und Werte an der Stelle erscheinen hier.", "p1": "Punkt 1 – Sauggas zum Verdichter. Der Dampf ist {sh} K über die Verdampfungstemperatur überhitzt, damit keine Flüssigkeit in den Verdichter gelangt.", "p2": "Punkt 2 – Heißgas nach dem Verdichter: Druck und Temperatur sind am höchsten. Ab hier gibt der Verflüssiger die Wärme an das Heizwasser ab.", "p2s": "Punkt 2s – hier würde die Verdichtung ohne Verluste enden (konstante Entropie). Je näher 2s an Punkt 2 liegt, desto besser der Wirkungsgrad ({eta} %).", "p3": "Punkt 3 – Flüssigkeit nach dem Verflüssiger, {sc} K unter die Kondensationstemperatur unterkühlt.", "p4": "Punkt 4 – nach dem Expansionsventil. Der Druck ist gefallen, ein Teil der Flüssigkeit ist verdampft (Dampfgehalt x ≈ {x}). Die Enthalpie ändert sich bei der Expansion nicht, daher ist die Linie senkrecht.", "s12": "Verdichtung 1 → 2: der Verdichter erhöht Druck und Temperatur. Die Arbeit ist h2 − h1 = {w} kJ/kg.", "s23": "Verflüssigung 2 → 3: das Kältemittel gibt {qc} kJ/kg an das Heizwasser ab. Erst verschwindet die Überhitzung, dann kondensiert der Dampf, zuletzt wird die Flüssigkeit unterkühlt.", "s34": "Expansion 3 → 4: das Expansionsventil senkt den Druck. Die Enthalpie bleibt gleich, ein Teil der Flüssigkeit verdampft.", "s41": "Verdampfung 4 → 1: das Kältemittel nimmt {q0} kJ/kg Wärme aus der Quelle auf, siedet und wird zuletzt überhitzt.", "s12s": "Ideale Verdichtung 1 → 2s: verlustfrei entlang konstanter Entropie, Arbeit h2s − h1 = {ws} kJ/kg.", "liq": "Siedelinie: links davon ist das Kältemittel flüssig.", "vap": "Taulinie: rechts davon ist das Kältemittel überhitzter Dampf.", "crit": "Kritischer Punkt ({p} bar): darüber sind Flüssigkeit und Dampf nicht mehr unterscheidbar.", "iso": "Isotherme {v} °C: konstante Temperatur. Im Nassdampfgebiet verläuft sie fast waagerecht, weil Sieden und Kondensieren bei konstanter Temperatur geschehen.", "ise": "Isentrope s = {v} kJ/(kg K): ideale, verlustfreie Verdichtung folgt dieser Linie.", "isd": "Dichte ρ = {v} kg/m³. Die Sauggasdichte zeigt, wie viel Kältemittel der Verdichter pro Umdrehung fördert.", "qual": "Dampfgehalt x = {v}: Massenanteil des Dampfes im Nassdampfgebiet.", "src": "{name}: der zugehörige Sättigungsdruck. Die Verdampfung (4 → 1) muss darunter liegen; der Abstand ist die Grädigkeit des Verdampfers.", "snk": "Vorlauf: der zugehörige Sättigungsdruck. Die Verflüssigung (2 → 3) muss darüber liegen; der Abstand ist die Grädigkeit des Verflüssigers.", "r_liq": "Unterkühlte Flüssigkeit", "r_two": "Nassdampfgebiet: Flüssigkeit und Dampf zusammen (siedet oder kondensiert)", "r_vap": "Überhitzter Dampf", "help_title": "So lesen Sie das Diagramm"},
     phx: {"crit": "kritischer Punkt", "bal": "Energiebilanz", "qc": "Verflüssiger", "q0": "Verdampfer", "w": "Verdichter", "cop": "Kreisprozess-COP", "per": "kJ/kg", "cop_note": "(h2 − h3) / (h2 − h1), Kältekreis ohne Pumpen und Verluste", "x": "Dampfgehalt", "ise": "konstante Entropie s, kJ/(kg K)", "isd": "Dichte ρ, kg/m³", "p2s": "Endpunkt der idealen (isentropen) Verdichtung", "rho1": "Sauggasdichte", "w_s": "Ideale Verdichtung h2s − h1"},
     chk: {
       superheat: "Überhitzung",
@@ -1395,10 +1395,18 @@ class VicareHeatpumpCard extends HTMLElement {
       if (this._t === null && !this._end && this._config?.show_trend && this._hass) this._loadHistory();
     }, 5 * 60 * 1000);
     if (this._built) this._observe();
+    // Esc clears a locked selection in the p-h chart (the chart is redrawn, so it cannot keep the focus)
+    this._onKey = (e) => {
+      if (e.key !== "Escape" || !this._phSel || !this._phOpen) return;
+      this._phSel = null;
+      this._phExplain();
+    };
+    window.addEventListener("keydown", this._onKey);
   }
 
   disconnectedCallback() {
     clearInterval(this._timer);
+    if (this._onKey) window.removeEventListener("keydown", this._onKey);
     this._stopPlay();
     this._ro?.disconnect();
   }
@@ -1858,7 +1866,7 @@ class VicareHeatpumpCard extends HTMLElement {
         </div>
         <div class="info" id="info"></div>
         <div class="top" id="top">
-          <div class="diagram" id="diagram">${this._diagramSvg()}</div>
+          <div class="coll"><div class="diagram" id="diagram">${this._diagramSvg()}</div><div class="phleft" id="phleft"></div></div>
           <div class="ph" id="ph" hidden></div>
         </div>
         <div class="sfaults" id="sfault" hidden></div>
@@ -1887,6 +1895,7 @@ class VicareHeatpumpCard extends HTMLElement {
       $("top").classList.toggle("phopen", this._phOpen);
       $("top").style.minHeight = "";
       this._topKey = null;
+      if (!this._phOpen) $("phleft").innerHTML = "";
       // the open p-h panel shows the sensor fault in its assessment
       $("sfault").hidden = this._phOpen || !$("sfault").innerHTML;
       this._renderPH();
@@ -1908,13 +1917,14 @@ class VicareHeatpumpCard extends HTMLElement {
         this._topKey = null;
         this._phSel = null;
       } else if (b.dataset.ph === "help") this._phHelp = !this._phHelp;
+      else if (b.dataset.ph === "clear") this._phSel = null;
       this._renderPH();
     });
     const pick = (e) => {
       const svg = e.target.closest?.(".phchart svg.phsvg");
       if (!svg) return;
       const r = svg.getBoundingClientRect();
-      this._phSel = { x: ((e.clientX - r.left) * +svg.getAttribute("width")) / r.width, y: ((e.clientY - r.top) * +svg.getAttribute("height")) / r.height };
+      this._phSel = { x: ((e.clientX - r.left) * +svg.getAttribute("width")) / r.width, y: ((e.clientY - r.top) * +svg.getAttribute("height")) / r.height, fresh: true };
       this._phExplain();
     };
     ph.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pick(e); });
@@ -3469,6 +3479,7 @@ class VicareHeatpumpCard extends HTMLElement {
       at = this._lastSteadyRun(this._t, steadyMin);
       if (at === null) {
         box.innerHTML = `<div class="msg">${i.no_run.replace("{s}", steadyMin)}</div>`;
+        this.shadowRoot.getElementById("phleft").innerHTML = "";
         return;
       }
       past = true;
@@ -3476,6 +3487,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const cy = this._cycle(at);
     if (!cy || !isFinite(cy.h1) || !isFinite(cy.h2)) {
       box.innerHTML = `<div class="msg">${i.no_ph}</div>`;
+      this.shadowRoot.getElementById("phleft").innerHTML = "";
       return;
     }
     const d = VHP_REFRIGERANTS[this._config.refrigerant];
@@ -3584,8 +3596,10 @@ class VicareHeatpumpCard extends HTMLElement {
     if (d.crit && d.crit[1] <= pMax) {
       const cx = X(d.crit[0]), cyy = Y(d.crit[1]);
       crit = `<circle cx="${cx.toFixed(1)}" cy="${cyy.toFixed(1)}" r="2.6" class="critp"><title>${i.phx.crit} ${this._fmt(d.crit[1])} bar</title></circle>`;
-      const txt = i.phx.crit, w = tw(txt, 9.5), lx = cx - w / 2, ly = cyy - 6, lb = [lx - 1, ly - 9, lx + w + 1, ly + 2];
-      if (ly > 10 && !hit(lb)) { boxes.push(lb); crit += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="quall">${txt}</text>`; }
+      // above the point when there is room, else beside it (the point sits near the top edge)
+      const txt = i.phx.crit, w = tw(txt, 9.5), up = cyy - 6 - 9 > pad.t;
+      const lx = up ? cx - w / 2 : cx + 6, ly = up ? cyy - 6 : cyy + 9, lb = [lx - 1, ly - 9, lx + w + 1, ly + 2];
+      if (!hit(lb)) { boxes.push(lb); crit += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="quall">${txt}</text>`; }
     }
     // cycle
     const seg = (a, b, cls) => `<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${X(b[0]).toFixed(1)}" y2="${Y(b[1]).toFixed(1)}" class="cy ${cls}" marker-end="url(#ah2)"/>`;
@@ -3652,7 +3666,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const svg = `<svg class="phsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${i.ph_title}">
       <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
       <clipPath id="phclip"><rect x="${pad.l}" y="${pad.t - 2}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b + 2}"/></clipPath>
-      ${g}<g clip-path="url(#phclip)">${iso}${isd}${ise}${qual}${dome}${crit}${lv}</g>${cyc}<g class="phcur"></g></svg>`;
+      ${g}<g clip-path="url(#phclip)">${iso}${isd}${ise}${qual}${dome}${lv}</g>${crit}${cyc}<g class="phcur"></g></svg>`;
     // point table
     const f1 = (v, d = 1) => this._fmt(v, d);
     const rows = [
@@ -3703,6 +3717,8 @@ class VicareHeatpumpCard extends HTMLElement {
     const help = this._phHelp ? `<div class="phhelp"><b>${i.phh.help_title}</b><ul>${i.phh.help.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : "";
     box.innerHTML = `<div class="phhead">${i.ph_title} · ${this._config.refrigerant} · <span class="m" style="--mc:${VHP_MODE_COLORS[mode] === "transparent" ? "var(--secondary-text-color)" : VHP_MODE_COLORS[mode]}">${i.mode[mode]}</span>${when}</div>
       <div class="phchart">${ctl}${help}${svg}<div class="phinfo" id="phinfo" aria-live="polite"></div></div><div class="phbody"><div class="phtab">${table}${bal}</div><div class="phass"><h4>${i.assessment}</h4>${ass}</div></div><div class="disc">${this._air ? i.disclaimer_air : i.disclaimer}</div>`;
+    // the wide two-column layout shows the point table and the energy balance under the diagram (CSS picks one)
+    this.shadowRoot.getElementById("phleft").innerHTML = `<div class="phtab">${table}${bal}</div>`;
     this._phExplain();
     this._holdTop();
   }
@@ -3729,69 +3745,104 @@ class VicareHeatpumpCard extends HTMLElement {
       return;
     }
     const { cy, th, pad, W, H } = G;
-    const x = Math.max(pad.l, Math.min(W - pad.r, sel.x)), y = Math.max(pad.t, Math.min(H - pad.b, sel.y));
-    const segD = (a, b) => {
+    const P = G.pts;
+    const segOf = { s12: ["p1", "p2"], s23: ["p2", "p3"], s34: ["p3", "p4"], s41: ["p4", "p1"], s12s: ["p1", "p2s"] };
+    // distance from (x, y) to a segment, and the closest point on it as a fraction u along it
+    const proj = (x, y, a, b) => {
       const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
       const u = L ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)) : 0;
-      return Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy);
+      return { d: Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy), u, x: a[0] + u * dx, y: a[1] + u * dy };
     };
-    const polyD = (pts) => { let m = Infinity; for (let k = 1; k < pts.length; k++) m = Math.min(m, segD(pts[k - 1], pts[k])); return m; };
-    const P = G.pts;
+    const polyNear = (pts, x, y) => {
+      let best = { d: Infinity };
+      for (let k = 1; k < pts.length; k++) { const q = proj(x, y, pts[k - 1], pts[k]); if (q.d < best.d) best = q; }
+      return best;
+    };
+    const famOf = (id) => { const [, k, v] = id.split(":"); return (G.fams[k] || []).find((fl) => String(fl.v) === v); };
+    let x = Math.max(pad.l, Math.min(W - pad.r, sel.x)), y = Math.max(pad.t, Math.min(H - pad.b, sel.y));
+    let id = null;
+    if (sel.fresh) {
+      // a new pick: the nearest feature, in order of importance
+      sel.fresh = false;
+      const lab = G.lvls.find((l) => l.box && x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3]);
+      const near = Object.entries(P).map(([k, q]) => [k, Math.hypot(x - q[0], y - q[1])]).sort((a, b) => a[1] - b[1])[0];
+      const seg = Object.entries(segOf).filter(([, [a, b]]) => P[a] && P[b]).map(([k, [a, b]]) => [k, proj(x, y, P[a], P[b])]).sort((a, b) => a[1].d - b[1].d)[0];
+      if (lab) id = "lvl:" + lab.cls;
+      else if (near && near[1] <= 11) id = "pt:" + near[0];
+      else if (seg && seg[1].d <= 6) { id = "seg:" + seg[0]; sel.u = seg[1].u; }
+      else {
+        const c = [];
+        for (const l of G.lvls) c.push([Math.abs(y - l.y), "lvl:" + l.cls]);
+        if (G.crit) c.push([Math.hypot(x - G.crit[0], y - G.crit[1]) - 3, "crit"]);
+        c.push([polyNear(G.liq, x, y).d, "liq"], [polyNear(G.vap, x, y).d, "vap"]);
+        for (const [k, list] of Object.entries(G.fams)) for (const fl of list) c.push([polyNear(fl.pts, x, y).d + 0.5, `fam:${k}:${fl.v}`]);
+        const best = c.sort((a, b) => a[0] - b[0])[0];
+        if (best && best[0] <= 5) id = best[1];
+      }
+      sel.id = id; // locked to this feature while the time moves (scrubbing, playback, live updates)
+    } else if (sel.id) {
+      // the picked feature moves with the cycle: follow it
+      id = sel.id;
+      const [kind, key] = id.split(":");
+      let at = null;
+      if (kind === "pt") at = P[key];
+      else if (kind === "seg") { const [a, b] = segOf[key]; if (P[a] && P[b]) at = [P[a][0] + (sel.u ?? 0.5) * (P[b][0] - P[a][0]), P[a][1] + (sel.u ?? 0.5) * (P[b][1] - P[a][1])]; }
+      else if (kind === "lvl") { const l = G.lvls.find((q) => q.cls === key); if (l) at = [x, l.y]; }
+      else if (kind === "crit") at = G.crit;
+      else if (kind === "liq" || kind === "vap") { const q = polyNear(G[kind], x, y); if (isFinite(q.d)) at = [q.x, q.y]; }
+      else if (kind === "fam") { const fl = famOf(id); if (fl) { const q = polyNear(fl.pts, x, y); at = [q.x, q.y]; } }
+      if (at) [x, y] = at;
+      else id = sel.id = null; // gone (e.g. point 2s in defrost, a family switched off)
+      sel.x = x;
+      sel.y = y;
+    }
+    // explanation of the feature
     const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (k in o ? o[k] : ""));
     const hl = (pts) => `<path d="${pts.map(([a, b], k) => `${k ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`).join("")}" class="phhl"/>`;
-    const sh = G.sh, sc = cy.tcB - cy.T3;
+    const sc = cy.tcB - cy.T3;
     const hl1 = VhpThermo.interp(th.col(1), th.col(3), cy.p1), hv1 = VhpThermo.interp(th.col(2), th.col(4), cy.p1);
     const vals = {
-      sh: f(sh), sc: f(sc), x: f((cy.h4 - hl1) / (hv1 - hl1), 2), w: f(cy.h2 - cy.h1, 0), qc: f(cy.h2 - cy.h3, 0), q0: f(cy.h1 - cy.h4, 0),
+      sh: f(G.sh), sc: f(sc), x: f((cy.h4 - hl1) / (hv1 - hl1), 2), w: f(cy.h2 - cy.h1, 0), qc: f(cy.h2 - cy.h3, 0), q0: f(cy.h1 - cy.h4, 0),
       ws: f(cy.h2s - cy.h1, 0), eta: f(((cy.h2s - cy.h1) / (cy.h2 - cy.h1)) * 100, 0), p: G.d.crit ? f(G.d.crit[1]) : "",
     };
     let title = "", text = "", mark = "";
-    // nearest feature, in order of importance
-    const near = Object.entries(P).map(([k, q]) => [k, Math.hypot(x - q[0], y - q[1])]).sort((a, b) => a[1] - b[1])[0];
-    const segs = [["s12", P.p1, P.p2], ["s23", P.p2, P.p3], ["s34", P.p3, P.p4], ["s41", P.p4, P.p1], ...(P.p2s ? [["s12s", P.p1, P.p2s]] : [])]
-      .map(([k, a, b]) => [k, segD(a, b), a, b]).sort((a, b) => a[1] - b[1])[0];
-    const onLabel = G.lvls.find((l) => l.box && x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3]);
-    if (onLabel) {
-      title = `${onLabel.name} ${f(onLabel.T)} °C`;
-      text = fill(t[onLabel.cls], { name: onLabel.name });
-      mark = hl([[pad.l, onLabel.y], [W - pad.r, onLabel.y]]);
-    } else if (near && near[1] <= 11) {
-      const k = near[0];
-      title = k === "p2s" ? "2s" : k.replace("p", "");
-      text = fill(t[k], vals);
-      mark = `<circle cx="${P[k][0].toFixed(1)}" cy="${P[k][1].toFixed(1)}" r="8" class="phhlc"/>`;
-    } else if (segs && segs[1] <= 6) {
-      title = segs[0] === "s12s" ? "1 → 2s" : `${segs[0][1]} → ${segs[0][2]}`;
-      text = fill(t[segs[0]], vals);
-      mark = hl([segs[2], segs[3]]);
-    } else {
-      const cands = [];
-      for (const l of G.lvls) cands.push([Math.abs(y - l.y), () => { title = `${l.name} ${f(l.T)} °C`; text = fill(t[l.cls], { name: l.name }); mark = hl([[pad.l, l.y], [W - pad.r, l.y]]); }]);
-      if (G.crit) cands.push([Math.hypot(x - G.crit[0], y - G.crit[1]) - 3, () => { title = ""; text = fill(t.crit, vals); mark = `<circle cx="${G.crit[0].toFixed(1)}" cy="${G.crit[1].toFixed(1)}" r="7" class="phhlc"/>`; }]);
-      cands.push([polyD(G.liq), () => { title = ""; text = t.liq; mark = hl(G.liq); }]);
-      cands.push([polyD(G.vap), () => { title = ""; text = t.vap; mark = hl(G.vap); }]);
-      for (const [k, list] of Object.entries(G.fams))
-        for (const fl of list)
-          cands.push([polyD(fl.pts) + 0.5, () => {
-            const v = k === "iso" ? f(fl.v, 0) : k === "ise" ? f(fl.v, 2) : k === "isd" ? f(fl.v, 0) : f(fl.v, 1);
-            title = "";
-            text = fill(t[k], { v });
-            mark = hl(fl.pts);
-          }]);
-      const best = cands.sort((a, b) => a[0] - b[0])[0];
-      if (best && best[0] <= 5) best[1]();
+    if (id) {
+      const [kind, key] = id.split(":");
+      if (kind === "pt") {
+        title = key === "p2s" ? "2s" : key.replace("p", "");
+        text = fill(t[key], vals);
+        mark = `<circle cx="${P[key][0].toFixed(1)}" cy="${P[key][1].toFixed(1)}" r="8" class="phhlc"/>`;
+      } else if (kind === "seg") {
+        title = key === "s12s" ? "1 → 2s" : `${key[1]} → ${key[2]}`;
+        text = fill(t[key], vals);
+        mark = hl([P[segOf[key][0]], P[segOf[key][1]]]);
+      } else if (kind === "lvl") {
+        const l = G.lvls.find((q) => q.cls === key);
+        title = `${l.name} ${f(l.T)} °C`;
+        text = fill(t[l.cls], { name: l.name });
+        mark = hl([[pad.l, l.y], [W - pad.r, l.y]]);
+      } else if (kind === "crit") {
+        text = fill(t.crit, vals);
+        mark = `<circle cx="${G.crit[0].toFixed(1)}" cy="${G.crit[1].toFixed(1)}" r="7" class="phhlc"/>`;
+      } else if (kind === "liq" || kind === "vap") {
+        text = t[kind];
+        mark = hl(G[kind]);
+      } else if (kind === "fam") {
+        const fl = famOf(id);
+        const v = key === "iso" ? f(fl.v, 0) : key === "ise" ? f(fl.v, 2) : key === "isd" ? f(fl.v, 0) : f(fl.v, 1);
+        text = fill(t[key], { v });
+        mark = hl(fl.pts);
+      }
     }
     // the state at the spot
     const p = G.Yi(y), h = G.Xi(x), stt = th.stateAt(p, h);
-    if (!text) {
-      title = stt.ph === "liq" ? t.r_liq : stt.ph === "two" ? t.r_two : t.r_vap;
-      text = "";
-    }
+    if (!text) title = stt.ph === "liq" ? t.r_liq : stt.ph === "two" ? t.r_two : t.r_vap;
     const read = [`p ${f(p)} bar`, `h ${f(h, 0)} kJ/kg`, isFinite(stt.T) ? `T ${f(stt.T)} °C` : "", stt.ph === "two" ? `x ${f(stt.x, 2)}` : "",
       stt.ph === "vap" && isFinite(stt.s) ? `s ${f(stt.s, 3)}` : "", stt.ph === "vap" && isFinite(stt.rho) ? `ρ ${f(stt.rho, 1)} kg/m³` : ""].filter(Boolean).join(" · ");
     cur.innerHTML = `${mark}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pad.t}" y2="${H - pad.b}" class="phx"/><line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="phx"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" class="phxd"/>`;
-    box.innerHTML = `${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
+    box.innerHTML = `<button class="btn icon phclr" data-ph="clear" title="${t.clear}" aria-label="${t.clear}">×</button>${title ? `<b>${title}</b> ` : ""}${text}<div class="phread">${read}</div>`;
   }
+
 
   /* While the p-h panel is open, the assessment gains and loses warning rows as the time moves (playback,
      scrubbing). Keep the panel at the tallest height seen so the trend buttons below it stay in place;
@@ -3844,20 +3895,17 @@ const VHP_ICON = {
 const VHP_CSS = `
 :host { --vhp-hot: #e4572e; --vhp-warm: #e8a33d; --vhp-cold: #2f80ed; --vhp-brine: #1d9e75; --vhp-water: #17a2b8; }
 ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-type: inline-size; }
+.phleft { display: none; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; align-items: start; align-content: start; }
 .diagram svg { max-height: 360px; }
 @container (min-width: 1500px) {
-  /* p-h open on a very wide card (the diagram keeps a readable scale): diagram and the point table/assessment on the left, the chart on the right */
-  .top.phopen:not(.phbig) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
-  .top.phopen:not(.phbig) .ph { display: contents; }
-  .top.phopen:not(.phbig) .diagram { grid-column: 1; grid-row: 1 / 3; }
-  .top.phopen:not(.phbig) .phhead { grid-column: 2; grid-row: 1; padding-top: 4px; }
-  .top.phopen:not(.phbig) .phchart { grid-column: 2; grid-row: 2; }
-  .top.phopen:not(.phbig) .phbody { display: contents; }
-  .top.phopen:not(.phbig) .phtab { grid-column: 1; grid-row: 3; }
-  .top.phopen:not(.phbig) .phass { grid-column: 2; grid-row: 3; }
-  .top.phopen:not(.phbig) .disc { grid-column: 1 / 3; grid-row: 4; }
-  .top.phopen:not(.phbig) .msg { grid-column: 2; grid-row: 1 / 4; }
+  /* p-h open on a very wide card: two independent columns, so neither waits for the other. Left: the diagram
+     with the point table and energy balance right under it; right: the chart, its explanation and the assessment. */
+  .top.phopen:not(.phbig) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .top.phopen:not(.phbig) .ph { margin-top: 0; border-top: none; padding-top: 4px; }
+  .top.phopen:not(.phbig) .phleft { display: block; }
+  .top.phopen:not(.phbig) .phbody .phtab { display: none; }
+  .top.phopen:not(.phbig) .phbody { grid-template-columns: minmax(0, 1fr); }
 }
 .pastrun { color: var(--secondary-text-color); font-weight: 400; }
 .head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -4135,7 +4183,7 @@ ul.logl li.other .lbx { color: var(--error-color, #db4437); font-weight: 500; }
 .ph { margin-top: 8px; border-top: 1px solid var(--divider-color, rgba(127,127,127,.25)); padding-top: 10px; }
 .phhead { font-size: 14px; font-weight: 500; color: var(--primary-text-color); margin-bottom: 4px; }
 .phhead .m { color: var(--mc); }
-.phchart svg { display: block; touch-action: pan-y; }
+.phchart svg { display: block; touch-action: pan-y; outline: none; }
 .phctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 6px; }
 .phctl .sp { flex: 1; }
 .btn.chip { font-size: 12px; padding: 2px 9px; border-radius: 12px; }
@@ -4147,6 +4195,7 @@ ul.logl li.other .lbx { color: var(--error-color, #db4437); font-weight: 500; }
 .phhelp ul { margin: 4px 0 0; padding-left: 18px; }
 .phinfo { font-size: 12.5px; line-height: 1.45; min-height: 3.2em; margin-top: 4px; color: var(--primary-text-color); }
 .phinfo .hint { color: var(--secondary-text-color); }
+.phclr { float: right; margin-left: 8px; font-size: 16px; line-height: 1; padding: 0 7px; }
 .phread { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; margin-top: 2px; }
 .phx { stroke: var(--secondary-text-color); stroke-width: .8; stroke-dasharray: 3 3; opacity: .7; }
 .phxd { fill: var(--primary-text-color); }

@@ -569,3 +569,22 @@ describe("log p-h: blends and abnormal states", { concurrency: 3 }, () => {
       await page.close();
     });
 });
+
+describe("every refrigerant in the demo", { concurrency: 4 }, () => {
+  for (const R of ["R410A", "R32", "R290", "R134a", "R407C", "R452B", "R454B", "R454C"])
+    test(R, async () => {
+      const { page, errors } = await open(`cycle=30&refrigerant=${R}`);
+      await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.getElementById("phbtn").click());
+      await page.waitForTimeout(300);
+      const r = await page.evaluate(() => {
+        const c = document.querySelector("vicare-heatpump-card"), sr = c.shadowRoot, cy = c._phG?.cy;
+        return { t0: cy?.t0, tc: cy?.tc, bal: !!sr.querySelector(".bal"), bad: [...sr.querySelectorAll(".phass li.warn, .phass li.bad, .phass .sfault")].map((e) => e.textContent) };
+      });
+      // the same cycle in every refrigerant: evaporating about -0.7 °C, condensing about 34.8 °C, nothing flagged
+      assert.ok(Math.abs(r.t0 + 0.7) < 0.6 && Math.abs(r.tc - 34.8) < 0.6, JSON.stringify(r));
+      assert.equal(r.bal, true);
+      assert.deepEqual(r.bad, []);
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+});

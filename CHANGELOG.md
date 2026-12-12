@@ -2,6 +2,15 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.16.0 – 2026-12-12
+
+### Changed
+- log p-h: a picked point, process line, level or curve stays picked while the time moves (scrubbing, playback, live updates): the cross-hair, highlight and values follow it. A free spot stays where it is. × in the explanation line or Esc clears the selection.
+- Very wide card (1500 px and more) with the p-h panel open: two independent columns. The point table and the energy balance sit right under the diagram on the left, the chart, its explanation and the assessment on the right; no empty band above the table.
+- log p-h: the critical point's label is placed beside the point when it is near the top edge.
+- Demo: `?refrigerant=` runs the same cycle with any of the eight refrigerants (pressures from its saturation table, hot gas from a 75 % efficient compression), and the tests check every refrigerant.
+- README: new screenshots (ground source with a borehole, air source in hot water mode, the enlarged log p-h diagram, the phone layout).
+
 ## 1.15.0 – 2026-12-12
 
 ### Added
