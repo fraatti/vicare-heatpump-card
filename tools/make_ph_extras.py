@@ -19,6 +19,8 @@ import sys
 
 import CoolProp.CoolProp as CP
 
+from polyline import simplify
+
 PATH = "dist/vicare-heatpump-card.js"
 src = open(PATH, encoding="utf-8").read()
 m = re.search(r"^const VHP_REFRIGERANTS = (\{.*\});$", src, re.M)
@@ -69,7 +71,33 @@ for name, d in R.items():
     pmax = max(row[1] for row in d["sat"]) * 1.12
     hmax = math.ceil((max(row[4] for row in d["sat"]) + 70) / 50) * 50
     tcrit = CP.PropsSI("Tcrit", fl)
-    pgrid = [10 ** (math.log10(1.0) + k * (math.log10(pmax) - math.log10(1.0)) / 60) for k in range(61)]
+    # dense in pressure (the lines are simplified afterwards), a little above the chart's top
+    pgrid = [10 ** (k * math.log10(pmax * 1.05) / 240) for k in range(241)]
+
+    def line(point):
+        """point(pb) -> h or None along pgrid; the start on the dew line found exactly by bisection in p,
+        then simplified to the points needed for a smooth line within about a pixel."""
+        pts, prev = [], None
+        for pb in pgrid:
+            h = point(pb)
+            if h is None or h > hmax + 110:
+                if pts:
+                    break
+                prev = pb
+                continue
+            if not pts and prev is not None:
+                lo, hi = prev, pb  # no line at lo, a line at hi: the dew line lies between
+                for _ in range(30):
+                    m = math.sqrt(lo * hi)
+                    if point(m) is None:
+                        lo = m
+                    else:
+                        hi = m
+                hb = point(hi)
+                if hb is not None:
+                    pts.append([round(hb, 1), round(hi, 3)])
+            pts.append([round(h, 1), round(pb, 3)])
+        return simplify(pts) if len(pts) >= 3 else []
 
     def dew_p(T):
         return CP.PropsSI("P", "T", T, "Q", 1, fl) / 1e5
@@ -79,52 +107,40 @@ for name, d in R.items():
     s_lo_sat = CP.PropsSI("S", "T", min(K + 65, tcrit - 3), "Q", 1, fl) / 1000
     s_right = CP.PropsSI("S", "P", 1.5e5, "H", hmax * 1000, fl) / 1000
     svals = [s for s in nice_steps(min(s_lo_sat, s_hi_sat), max(s_right, s_hi_sat), 10)]
-    ise = []
-    for s in svals:
-        pts = []
-        for pb in pgrid:
-            p = pb * 1e5
-            try:
-                Tsat = CP.PropsSI("T", "P", p, "Q", 1, fl)
-                sv = CP.PropsSI("S", "P", p, "Q", 1, fl) / 1000
-            except ValueError:
-                Tsat, sv = None, -1  # above the critical pressure: always vapour-like
-            if Tsat is not None and s < sv:
-                continue
-            try:
-                h = CP.PropsSI("H", "P", p, "S", s * 1000, fl) / 1000
-            except ValueError:
-                continue
-            if h <= hmax + 60:
-                pts.append([round(h, 1), round(pb, 3)])
-        if len(pts) >= 3:
-            ise.append([s, pts])
+    def ise_h(pb, s):
+        p = pb * 1e5
+        try:
+            sv = CP.PropsSI("S", "P", p, "Q", 1, fl) / 1000
+        except ValueError:
+            sv = -1  # above the critical pressure: always vapour-like
+        if s < sv:
+            return None
+        try:
+            return CP.PropsSI("H", "P", p, "S", s * 1000, fl) / 1000
+        except ValueError:
+            return None
+
+    ise = [[s, pts] for s in svals for pts in [line(lambda pb: ise_h(pb, s))] if pts]
     d["ise"] = ise
 
     # isochores: suction gas density lines
     rho_lo = CP.PropsSI("D", "P", 1.0e5, "H", hmax * 1000, fl)
     rho_hi = CP.PropsSI("D", "T", min(K + 40, tcrit - 10), "Q", 1, fl)
     rvals = [v for v in (1, 1.5, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200) if rho_lo * 1.2 <= v <= rho_hi]
-    isd = []
-    for rho in rvals:
-        pts = []
-        for pb in pgrid:
-            p = pb * 1e5
-            try:
-                Tsat = CP.PropsSI("T", "P", p, "Q", 1, fl)
-                dv = CP.PropsSI("D", "P", p, "Q", 1, fl)
-            except ValueError:
-                Tsat, dv = None, 1e9
-            if Tsat is not None and rho > dv:
-                continue  # denser than saturated vapour at this pressure: inside the dome
-            try:
-                h = CP.PropsSI("H", "P", p, "D", rho, fl) / 1000
-            except ValueError:
-                continue
-            if h <= hmax + 60:
-                pts.append([round(h, 1), round(pb, 3)])
-        if len(pts) >= 3:
-            isd.append([rho, pts])
+    def isd_h(pb, rho):
+        p = pb * 1e5
+        try:
+            dv = CP.PropsSI("D", "P", p, "Q", 1, fl)
+        except ValueError:
+            dv = 1e9
+        if rho > dv:
+            return None  # denser than saturated vapour at this pressure: inside the dome
+        try:
+            return CP.PropsSI("H", "P", p, "D", rho, fl) / 1000
+        except ValueError:
+            return None
+
+    isd = [[rho, pts] for rho in rvals for pts in [line(lambda pb: isd_h(pb, rho))] if pts]
     d["isd"] = isd
     print(name, "ise", [x[0] for x in ise], "isd", [x[0] for x in isd], file=sys.stderr)
 
