@@ -493,3 +493,55 @@ describe("diagram texts do not overlap", { concurrency: 3 }, () => {
         await page.close();
       });
 });
+
+describe("log p-h chart: explanations, families, enlarge", { concurrency: 2 }, () => {
+  for (const [w, qs] of [[1280, "lang=fi"], [390, "lang=en&source=air"]])
+    test(`${w} px ${qs}`, async () => {
+      const { page, errors } = await open(qs, { width: w, height: 1000 });
+      await page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.getElementById("phbtn").click());
+      await page.waitForTimeout(300);
+      const at = async (key) => {
+        const xy = await page.evaluate((key) => {
+          const c = document.querySelector("vicare-heatpump-card"), svg = c.shadowRoot.querySelector(".phsvg"), r = svg.getBoundingClientRect(), G = c._phG, k = r.width / G.W;
+          const q = key === "mid23" ? [(G.pts.p2[0] + G.pts.p3[0]) / 2, G.pts.p2[1]] : G.pts[key];
+          return [r.left + q[0] * k, r.top + q[1] * k];
+        }, key);
+        await page.mouse.move(xy[0], xy[1]);
+        await page.waitForTimeout(60);
+        return page.evaluate(() => document.querySelector("vicare-heatpump-card").shadowRoot.getElementById("phinfo").textContent);
+      };
+      assert.match(await at("p1"), /1/);
+      assert.match(await at("p4"), /x [0-9][.,][0-9]{2}/);
+      assert.match(await at("mid23"), /2 → 3/);
+      const r = await page.evaluate(async () => {
+        const sr = document.querySelector("vicare-heatpump-card").shadowRoot, wait = () => new Promise((f) => setTimeout(f, 150));
+        const h0 = +sr.querySelector(".phsvg").getAttribute("height");
+        sr.querySelector('[data-ph="big"]').click(); await wait();
+        const h1 = +sr.querySelector(".phsvg").getAttribute("height");
+        const n0 = sr.querySelectorAll(".phsvg path.isd").length;
+        sr.querySelector('[data-fam="isd"]').click(); await wait();
+        const n1 = sr.querySelectorAll(".phsvg path.isd").length;
+        sr.querySelector('[data-ph="help"]').click(); await wait();
+        return { h0, h1, n0, n1, help: sr.querySelectorAll(".phhelp li").length };
+      });
+      assert.ok(r.h1 > r.h0 * 1.2, JSON.stringify(r));
+      assert.equal(r.n0, 0);
+      assert.ok(r.n1 > 3);
+      assert.equal(r.help, 7);
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+  test("isentropic end point matches CoolProp (R410A)", async () => {
+    const { page } = await open("");
+    // the card's own thermo object (R410A)
+    const v = await page.evaluate(() => {
+      const th = document.querySelector("vicare-heatpump-card")._thermo;
+      return { e: th.isentropicTo(21.3, th.sVap(7.8, 3.1)), rho: th.dVap(7.8, 3.1) };
+    });
+    // CoolProp: h2s 453.47 kJ/kg, T2s 54.18 °C, rho 29.09 kg/m3
+    assert.ok(Math.abs(v.e.h - 453.47) < 0.3, JSON.stringify(v));
+    assert.ok(Math.abs(v.e.T - 54.18) < 0.3, JSON.stringify(v));
+    assert.ok(Math.abs(v.rho - 29.09) < 0.2, JSON.stringify(v));
+    await page.close();
+  });
+});

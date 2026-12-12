@@ -2,6 +2,16 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.14.0 – 2026-12-12
+
+### Added
+- log p-h: vapour quality lines (x 0.2–0.8) inside the dome and the critical point.
+- log p-h: isentropes (constant entropy) and isochores (constant density) in the vapour region, point 2s at the end of ideal (isentropic) compression with a dashed line 1 → 2s. Entropy and density tables for all five refrigerants come from CoolProp (`tools/make_ph_extras.py`).
+- Energy balance under the point table: condenser h2 − h3, evaporator h1 − h4, compressor h2 − h1, ideal compression h2s − h1, isentropic efficiency, suction gas density and the cycle COP (h2 − h3) / (h2 − h1).
+- Assessment: the compressor's isentropic efficiency (below 50 % a warning, below 40 % or above 100 % bad, with the likely reasons) and the cycle COP next to ViCare's COP.
+- Explanations: hover over or tap the chart and the line under it explains the nearest point, process line, curve or region, with the pressure, enthalpy, temperature, vapour quality (or entropy and density) at that spot. A cross-hair and a highlight show what is explained.
+- Buttons for the line families (isotherms, isentropes, density, vapour quality; the choice is kept in the browser; on a narrow card only the isotherms by default), a help list "How to read the chart" (ⓘ) and an enlarge button for a full-width, taller chart.
+
 ## 1.13.1 – 2026-12-12
 
 ### Fixed
