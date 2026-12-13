@@ -949,15 +949,17 @@ const VHP_REFR_ROLES = ["hot_gas_t", "suction_t", "liquid_t"];
    circuit as a stub, narrow = heat pump only (phones). Paths that differ per view are in VHP_GEOM. */
 const VHP_VIEWBOX = { full: "-318 0 1066 268", mid: "-172 0 920 268", narrow: "0 0 668 282" };
 const VHP_VIEWBOX_AIR = { full: "-318 0 1040 268", mid: "-172 0 894 268", narrow: "0 0 720 282" };
-/* The ground loop: a short hairpin right of the brine pump (x 632); the drawing ends at x 748. */
-const VHP_BRINE = "M614 220 H726 A15 15 0 0 0 726 190 H684 A14 14 0 0 1 670 176 V114 A14 14 0 0 0 656 100 H616";
+/* The ground loop: brine out along the bottom to a hairpin at the right, back along y 190 and up in a
+   smooth bend into the brine-in pipe (the brine pump sits left of the sensor); the drawing ends at x 748. */
+const VHP_BRINE = "M614 220 H726 A15 15 0 0 0 726 190 H662 A24 24 0 0 1 638 166 V124 A24 24 0 0 0 614 100";
 const VHP_GEOM = {
   full: { w_heat: "M70 92 V10 H-196 V120", w_fret: "M-196 252 H0 V224", w_dhw: "M62 100 H-40", ret_x1: 0,
     brine: VHP_BRINE, t_dhw: [56, 92, "end"], arrow: false },
   mid: { w_heat: "M70 92 V10 H-166", w_fret: "M-168 248 H0 V224", w_dhw: "M62 100 H-40", ret_x1: 0,
     brine: VHP_BRINE, t_dhw: [56, 92, "end"], arrow: true },
   narrow: { w_heat: "M70 92 V14 H6", w_fret: "", w_dhw: "M62 100 H6", ret_x1: 6,
-    brine: "M614 220 H652 A12 12 0 0 0 664 208 V112 A12 12 0 0 0 652 100 H616", t_dhw: [10, 147, "start"], arrow: true },
+    // the phone's drawing is narrower (668): the same hairpin, shorter
+    brine: "M614 220 H646 A15 15 0 0 0 646 190 H638 A16 16 0 0 1 622 174 V116 A16 16 0 0 0 606 100", t_dhw: [10, 147, "start"], arrow: true },
 };
 /* Cylinder colours: cold mains water is blue, charged hot water red. */
 const VHP_TANK_SCALE = [[8, 70, 130, 220], [18, 120, 180, 235], [28, 240, 200, 130], [38, 240, 150, 70], [48, 226, 90, 48], [58, 196, 40, 40]];
