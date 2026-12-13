@@ -2306,6 +2306,16 @@ class VicareHeatpumpCard extends HTMLElement {
       r.setAttribute("rx", (h / 2).toFixed(1));
     }
     this._fitCircuitName(svg);
+    const ev = svg.querySelector("#t_ev"), liq = svg.querySelector('g.val[data-role="liquid_t"]');
+    if (ev && liq) {
+      ev.setAttribute("x", 340);
+      ev.setAttribute("text-anchor", "middle");
+      const a = ev.getBoundingClientRect(), b = liq.getBoundingClientRect();
+      if (a.width && b.width && a.left < b.right + 4 && a.right > b.left && a.top < b.bottom && a.bottom > b.top) {
+        ev.setAttribute("x", 328);
+        ev.setAttribute("text-anchor", "start");
+      }
+    }
   }
 
   /* The first heating circuit's name is centred over its loop. A long name (e.g. German "Fußbodenheizung")
@@ -2826,8 +2836,8 @@ class VicareHeatpumpCard extends HTMLElement {
       <path class="rl cold flow" d="M340 88 V70 H384 V168 H364" marker-end="url(#ah)"/>` : `
       <line class="rl hot flow" x1="318" y1="100" x2="204" y2="100" marker-end="url(#ah)"/>
       <line class="rl cold flow" x1="476" y1="100" x2="362" y2="100" marker-end="url(#ah)"/>
-      <line class="rl warm flow" x1="200" y1="220" x2="306" y2="220"/>
-      <line class="rl cold flow" x1="334" y1="220" x2="476" y2="220" marker-end="url(#ah)"/>`}
+      <line class="rl warm flow" x1="200" y1="220" x2="326" y2="220"/>
+      <line class="rl cold flow" x1="354" y1="220" x2="476" y2="220" marker-end="url(#ah)"/>`}
       <!-- heat exchangers -->
       <rect class="hx hot" x="172" y="88" width="28" height="144" rx="4"/>
       <g class="hxin"><title>${i.cond_tip}</title>
@@ -2876,10 +2886,10 @@ class VicareHeatpumpCard extends HTMLElement {
       ${air ? `<text x="314" y="172" text-anchor="end" class="cap compcap">${i.compressor}</text>` : `<text x="340" y="136" text-anchor="middle" class="cap compcap">${i.compressor}</text>`}
       <text x="${air ? 314 : 340}" y="${air ? 172 : 136}" dy="1.25em" text-anchor="${air ? "end" : "middle"}" class="num spd" id="v_comp"></text>
       <!-- expansion valve -->
-      <polygon points="${air ? "326,210 340,220 326,230" : "306,210 320,220 306,230"}" class="ev"/>
-      <polygon points="${air ? "354,210 340,220 354,230" : "334,210 320,220 334,230"}" class="ev"/>
-      <text x="${air ? 330 : 310}" y="252" class="cap evcap">${i.exp_valve}</text>
-      <text x="${air ? 360 : 340}" y="211" class="num spd" id="v_eev"></text>
+      <polygon points="326,210 340,220 326,230" class="ev"/>
+      <polygon points="354,210 340,220 354,230" class="ev"/>
+      <text x="340" y="252" text-anchor="middle" class="cap evcap" id="t_ev">${i.exp_valve}</text>
+      <text x="360" y="211" class="num spd" id="v_eev"></text>
       <!-- water side -->
       <line class="wl hot wflow" id="w_sup" x1="172" y1="100" x2="78" y2="100"/>
       <!-- electric flow-through heater after the condenser -->
@@ -2942,9 +2952,9 @@ class VicareHeatpumpCard extends HTMLElement {
       <text x="${col ? col.cap[0] : 745}" y="${col ? col.cap[1] : 252}" text-anchor="end" class="cap brinecap">${col ? i["col_" + this._config.collector] : i.brine_circuit}</text>
       ${air ? "" : `<g class="brinecap">${lbl(700, 24, "outside", i.outdoor_air)}</g>`}
       <g id="pump" class="pumpsym brinep" data-role="pri_pump" style="display:none">
-        <circle cx="632" cy="100" r="9" class="pc"/>
-        <g class="ptg" style="transform-origin:632px 100px"><path d="M623 100 L636.5 92.2 L636.5 107.8 Z" class="pt"/></g>
-        <text x="632" y="126" text-anchor="end" class="cap" id="v_pri_pump">–</text>
+        <circle cx="548" cy="100" r="9" class="pc"/>
+        <g class="ptg" style="transform-origin:548px 100px"><path d="M539 100 L552.5 92.2 L552.5 107.8 Z" class="pt"/></g>
+        <text x="548" y="126" text-anchor="middle" class="cap" id="v_pri_pump">–</text>
       </g>
       </g>
       ${air ? `<!-- fan: outdoor air through the coil -->
@@ -2958,8 +2968,8 @@ class VicareHeatpumpCard extends HTMLElement {
       ${lbl(644, 56, "outside", i.outdoor_air)}
       <g class="airin">${lbl(560, 56, "pri_supply", i.air_in)}</g>` : ""}
       <!-- values -->
-      ${lbl(258, air ? 24 : 30, "hot_gas_t", i.hot_gas, "middle", "hot", "hot_gas_p")}
-      ${lbl(424, air ? 24 : 30, "suction_t", i.suction, "middle", "suc", "suction_p")}
+      ${lbl(258, air ? 24 : 44, "hot_gas_t", i.hot_gas, "middle", "hot", "hot_gas_p")}
+      ${lbl(424, air ? 24 : 44, "suction_t", i.suction, "middle", "suc", "suction_p")}
       ${lbl(126, 58, "sec_supply", i.supply)}
       ${lbl(90, 238, "sec_return", i.return)}
       ${lbl(air ? 278 : 262, 238, "liquid_t", i.liquid)}
@@ -4474,6 +4484,8 @@ svg.v-narrow #floorg text.circlbl.c1 { transform-box: fill-box; transform-origin
 .diagram.narrow svg.ground #v_comp { transform: translate(10px, -14px); }
 .diagram.narrow #v_heater { display: none; }
 .diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
+/* phone (larger text): hot and suction gas keep clear of the pipe below */
+.diagram.narrow svg.ground .val:is([data-role="hot_gas_t"], [data-role="hot_gas_p"], [data-role="suction_t"], [data-role="suction_p"]) { transform: translateY(-14px); }
 /* phone (larger text): subcooling stays higher, clear of the liquid line and its caption */
 .diagram.narrow svg.ground .val[data-role="subcooling"] { transform: translateY(-11px); }
 /* large text: the evaporator caption gives the brine return label room (the expansion valve caption is hidden) */
