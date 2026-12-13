@@ -1895,7 +1895,8 @@ class VicareHeatpumpCard extends HTMLElement {
     const h = eid && this._hist?.[eid];
     if (h && h.t.length) {
       let i = this._idx(h, now);
-      if (i >= 0 && h.v[i] !== "on") return 0; // the compressor sensor already says off: just stopped, not a settled run
+      while (i > 0 && vhpNa(h.v[i])) i--; // a gap (failed poll) keeps the last known state
+      if (i >= 0 && h.v[i] === "off") return 0; // the compressor sensor already says off: just stopped, not a settled run
       while (i > 0 && h.v[i - 1] === "on") i--;
       if (i >= 0) return (now - h.t[i]) / 60000;
     }
@@ -2214,7 +2215,7 @@ class VicareHeatpumpCard extends HTMLElement {
         if (svg) {
           // the value pills on the bottom row grow with the text: make room so they are not clipped
           const vb = this._vb(view).split(" ");
-          vb[3] = Math.max(+vb[3], Math.ceil(240.5 + (view === "full" ? this._hl?.h || 0 : 0) + 21.8 * k));
+          vb[3] = Math.max(+vb[3], Math.ceil(240.5 + (view === "full" ? this._hl?.h || 0 : 0) + (view === "narrow" ? 4 : 0) + 21.8 * k));
           if (svg.getAttribute("viewBox") !== vb.join(" ")) svg.setAttribute("viewBox", vb.join(" "));
         }
       }
@@ -2640,7 +2641,8 @@ class VicareHeatpumpCard extends HTMLElement {
       const a0 = t.dataset.anchor0;
       if (st) {
         const x = +t.getAttribute("x") || 0;
-        t.setAttribute("transform", `translate(${2 * x} 0) scale(-1 1)`);
+        // the mixing valve's label moves a little right on screen, clear of the supply pipe beside it
+        t.setAttribute("transform", `translate(${2 * x - (t.id === "v_mixer" ? 20 : 0)} 0) scale(-1 1)`);
         t.setAttribute("text-anchor", a0 === "start" ? "end" : a0 === "end" ? "start" : a0);
       } else {
         t.removeAttribute("transform");
@@ -4483,9 +4485,18 @@ svg.v-narrow #floorg text.circlbl.c1 { transform-box: fill-box; transform-origin
 /* phone: the compressor caption is hidden, so its speed moves up under the compressor, clear of "Subcooling" */
 .diagram.narrow svg.ground #v_comp { transform: translate(10px, -14px); }
 .diagram.narrow #v_heater { display: none; }
-.diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
+.diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-12px); }
+/* larger text (mid view, narrow cards): the gas pressures grow downwards, so the labels move up as much */
+.diagram:not(.narrow) svg.ground .val:is([data-role="hot_gas_t"], [data-role="hot_gas_p"], [data-role="suction_t"], [data-role="suction_p"]) { transform: translateY(calc((1 - var(--k, 1)) * 37px)); }
+/* larger text: the condenser caption gives the liquid line caption room */
+.diagram.tight svg.ground:not(.v-narrow) #hxcap_c { transform: translateX(-10px); }
+/* phone: the second circuit's name clear of the return pipe */
+svg.v-narrow #floorg g.circlbl:not(.c1) { transform: translateX(-20px); }
 /* phone (larger text): hot and suction gas keep clear of the pipe below */
-.diagram.narrow svg.ground .val:is([data-role="hot_gas_t"], [data-role="hot_gas_p"], [data-role="suction_t"], [data-role="suction_p"]) { transform: translateY(-14px); }
+.diagram.narrow svg.ground .val:is([data-role="hot_gas_t"], [data-role="hot_gas_p"], [data-role="suction_t"], [data-role="suction_p"]) { transform: translateY(-17px); }
+/* phone: the circulation pump's speed and the bottom row's captions keep clear of the pump and the sensor dots */
+svg.v-narrow #v_cpump { transform: translateY(3px); }
+svg.v-narrow .val:is([data-role="sec_return"], [data-role="liquid_t"], [data-role="pri_return"]) { transform: translateY(3.5px); }
 /* phone (larger text): subcooling stays higher, clear of the liquid line and its caption */
 .diagram.narrow svg.ground .val[data-role="subcooling"] { transform: translateY(-11px); }
 /* large text: the evaporator caption gives the brine return label room (the expansion valve caption is hidden) */

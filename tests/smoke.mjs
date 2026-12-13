@@ -856,10 +856,11 @@ describe("review fixes", { concurrency: 3 }, () => {
       const set = (state) => { const now = new Date().toISOString(); c.hass = { ...c._hass, states: { ...c._hass.states, [eid]: { ...h0.states[eid], state, last_changed: now, last_updated: now } } }; };
       set("unavailable");
       await new Promise((f) => setTimeout(f, 50));
+      const during = c._runMinutes();
       set("on");
-      return { before: Math.round(before), after: Math.round(c._runMinutes()) };
+      return { before: Math.round(before), during: Math.round(during), after: Math.round(c._runMinutes()) };
     });
-    assert.ok(r.before >= 20 && r.after >= r.before, JSON.stringify(r));
+    assert.ok(r.before >= 20 && r.during >= r.before && r.after >= r.before, JSON.stringify(r));
     assert.deepEqual(errors, []);
     await page.close();
   });
