@@ -70,7 +70,7 @@ hours: 24                # 1–168; the 6 h / 24 h / 48 h buttons change it on t
 | `hours` | `24` | Trend length |
 | `language` | `auto` | Card language: `auto` (Home Assistant's language), `en`, `fi`, `sv`, `de` |
 | `collector` | `auto` | Ground source collector drawn right of the evaporator: `auto` (a neutral brine loop; ViCare does not report the collector type), `borehole` (a borehole with a U-tube below the ground line) or `horizontal` (a horizontal loop meandering in the ground; the brine labels read *from / to ground*). No effect for air source units. |
-| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (phone, below about 520 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits mirrored below it), `mid` (one row, cylinder in part) or `full`. The card still uses a larger layout when it is wide enough. |
+| `min_layout` | `narrow` | Smallest diagram layout: `narrow` (two rows, whenever the full view does not fit, below about 640 px: the refrigerant circuit on top and the house side with the valve, cylinder, buffer and circuits mirrored below it), `mid` (one row: the cylinder, the heating circuits only as pipe ends) or `full`. The card still uses a larger layout when it is wide enough. |
 | `source` | `auto` | Heat source: `ground` (brine loop) or `air` (outdoor unit). `auto` picks air when there is no brine return sensor and no brine pump |
 | `heating_circuit` | `floor` | `floor` (floor heating loop) or `radiators` |
 | `buffer` | `auto` | Buffer cylinder between the heat pump and the heating circuit: `auto` (drawn if a buffer temperature sensor exists), `yes`, `no` |
@@ -189,7 +189,7 @@ Kortti näyttää Viessmann-lämpöpumpun kylmäainepiirin samaan tapaan kuin la
 
 **Keruu.** Maalämpöpumpulle voi valita asetuksista *Keruu (maalämpö)*: *Lämpökaivo* piirtää porareiän ja U-putken maanpinnan alle, *Vaakakeruu* maahan upotetun mutkittelevan keruuputken (silloin lämpötilat ovat *Maasta* ja *Maahan*). Oletus on neutraali liuospiiri, koska ViCare ei kerro keruutapaa.
 
-**Näkymä puhelimella.** Alle noin 520 px leveänä kortti piirtää kaavion kahteen kerrokseen: ylhäällä kylmäainepiiri, alla vaihtoventtiili, käyttövesivaraaja, puskuri ja lämmityspiirit. Teksti pysyy luettavan kokoisena, ja kortti vain kasvaa korkeammaksi.
+**Näkymä puhelimella ja kapeassa sarakkeessa.** Kun täysi näkymä ei mahdu (alle noin 640 px), kortti piirtää kaavion kahteen kerrokseen: ylhäällä kylmäainepiiri, alla vaihtoventtiili, käyttövesivaraaja, puskuri ja lämmityspiirit. Teksti pysyy luettavan kokoisena, ja kortti vain kasvaa korkeammaksi.
 
 **Muut lähteet (Optolink, open3e, ESPHome).** Päällä/pois-roolit (kompressori, pumput, käyttövesilataus) hyväksyvät myös arvot `1`/`0`, `true`/`false` ja `open`/`closed`. Käyttövesilataukseksi (vaihtoventtiili) käy myös asento, esimerkiksi `Warmwasser` tai `domesticHotWater`; muu arvo tarkoittaa lämmitystä. Paineet muunnetaan bareiksi sensorin yksiköstä (kPa, MPa, psi …). Jos paine on yli kylmäaineen kriittisen paineen, mittakaava on väärä (esim. 0,1 barin askelin), jolloin kortti kertoo siitä eikä käytä arvoa.
 

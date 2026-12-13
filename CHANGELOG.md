@@ -5,6 +5,7 @@ All notable changes to the ViCare Heat Pump Card. Versions follow [semantic vers
 ## Unreleased
 
 ### Changed
+- When the full diagram does not fit (below about 640 px) the card draws it in two rows (heat pump on top, the house side with the cylinder and heating circuits below), as on a phone, instead of the one-row view that left the heating circuits out as pipe ends. `min_layout: mid` still gives the one-row view.
 - The settling time before a run is assessed (`steady_minutes`) now defaults by heat source: 5 min for a ground source unit, 7 min for an air source unit (was 10 min for both). Measured on a Vitocal 333-G, pressures, superheat and subcooling had settled by 3–5 min; an air source unit ramps its compressor and fan and gets a little longer. A value set in the options still wins.
 
 ### Added

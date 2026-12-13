@@ -2199,9 +2199,11 @@ class VicareHeatpumpCard extends HTMLElement {
       const dw = dg.clientWidth;
       if (dw > 0) {
         // the full view needs about 0.6 px per view box unit (wider with a buffer or a mixing valve)
-        // min_layout: the smallest view the card falls back to (a dashboard seen on a phone in landscape
-        // may prefer the medium view with the cylinder to the phone view); wider cards still get more
-        const auto = dw >= +this._vb("full").split(" ")[2] * 0.6 ? "full" : dw >= 520 ? "mid" : "narrow";
+        // min_layout: the smallest view the card falls back to (mid: one row with the cylinder, the heating circuits
+        // as stubs; full: always the full view); wider cards still get more
+        // When the full view does not fit, the two-row view draws everything (the house side below); the one-row
+        // mid view, which leaves the heating circuits out, is used only when min_layout asks for it.
+        const auto = dw >= +this._vb("full").split(" ")[2] * 0.6 ? "full" : "narrow";
         const order = ["narrow", "mid", "full"];
         const view = order[Math.max(order.indexOf(auto), order.indexOf(this._config.min_layout))];
         const svg = dg.querySelector("svg");
@@ -4448,6 +4450,8 @@ ha-card { display: block; padding: 14px 16px 12px; overflow: hidden; container-t
 }
 .top { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; align-items: start; align-content: start; }
 .diagram svg { max-height: 360px; }
+/* the two-row view is tall by design: it keeps its full width (and text size) also on wider cards */
+.diagram svg.v-narrow { max-height: none; }
 @container (min-width: 1500px) {
   /* p-h open on a very wide card: two independent columns, so neither waits for the other. Left: the diagram
      with the point table and energy balance right under it; right: the chart, its explanation and the assessment. */

@@ -281,7 +281,7 @@ describe("states from other sources", { concurrency: 4 }, () => {
 
 // min_layout: the smallest view the card falls back to; a wide card still gets the full view
 describe("min_layout", { concurrency: 3 }, () => {
-  for (const [qs, w, want] of [["", 470, "narrow"], ["minlayout=mid", 470, "mid"], ["minlayout=mid", 900, "full"], ["minlayout=full", 470, "full"], ["minlayout=narrow", 560, "mid"]]) {
+  for (const [qs, w, want] of [["", 470, "narrow"], ["minlayout=mid", 470, "mid"], ["minlayout=mid", 900, "full"], ["minlayout=full", 470, "full"], ["minlayout=narrow", 560, "narrow"], ["", 600, "narrow"]]) {
     test(`?${qs} at ${w} px`, async () => {
       const { page, errors } = await open(qs);
       try {
@@ -332,7 +332,8 @@ describe("ground collector", { concurrency: 3 }, () => {
   for (const [qs, w, cap, from] of [
     ["collector=borehole&lang=fi", 1000, "Lämpökaivo", "Kaivolta"],
     ["collector=horizontal&lang=fi", 1000, "Vaakakeruu", "Maasta"],
-    ["collector=borehole", 600, "Borehole", "From ground"],
+    ["collector=borehole&minlayout=mid", 600, "Borehole", "From ground"],
+    ["collector=borehole", 600, null, "From ground"],
     ["collector=horizontal", 380, null, "From ground"],
     ["collector=borehole&source=air", 1000, null, null],
   ]) {
