@@ -1382,21 +1382,22 @@ class VicareHeatpumpCard extends HTMLElement {
     const c = { ...VHP_DEFAULTS, entities: {}, ...config };
     c.hours = Math.max(1, Math.min(168, parseInt(c.hours, 10) || 24));
     const key = (x) => String(x).toUpperCase().replace(/[\s-]/g, "");
-    const rf = Object.keys(VHP_REFRIGERANTS).find((k) => key(k) === key(c.refrigerant ?? "R410A"));
+    const rf = Object.keys(VHP_REFRIGERANTS).find((k) => key(k) === key(c.refrigerant || "R410A"));
     if (!rf) throw new Error(`Unknown refrigerant "${c.refrigerant}". Supported: ${Object.keys(VHP_REFRIGERANTS).join(", ")}`);
     c.refrigerant = rf;
     const prev = this._config;
     this._config = c;
     this._thermo = new VhpThermo(VHP_REFRIGERANTS[c.refrigerant]);
     this._roles = null;
-    if (prev && (prev.hours !== c.hours || prev.device_id !== c.device_id)) {
+    const newWin = prev && (prev.hours !== c.hours || prev.device_id !== c.device_id);
+    if (newWin) {
       this._hist = null;
       this._t = null;
     }
     if (this._hass) {
       this._resolve();
       if (this._built) this._build();
-      if (!this._loading && (!this._hist || this._needHist())) this._loadHistory();
+      if ((!this._loading || newWin) && (!this._hist || this._needHist())) this._loadHistory();
     }
   }
 
@@ -1894,6 +1895,7 @@ class VicareHeatpumpCard extends HTMLElement {
     const h = eid && this._hist?.[eid];
     if (h && h.t.length) {
       let i = this._idx(h, now);
+      if (i >= 0 && h.v[i] !== "on") return 0; // the compressor sensor already says off: just stopped, not a settled run
       while (i > 0 && h.v[i - 1] === "on") i--;
       if (i >= 0) return (now - h.t[i]) / 60000;
     }
@@ -2824,8 +2826,8 @@ class VicareHeatpumpCard extends HTMLElement {
       <path class="rl cold flow" d="M340 88 V70 H384 V168 H364" marker-end="url(#ah)"/>` : `
       <line class="rl hot flow" x1="318" y1="100" x2="204" y2="100" marker-end="url(#ah)"/>
       <line class="rl cold flow" x1="476" y1="100" x2="362" y2="100" marker-end="url(#ah)"/>
-      <line class="rl warm flow" x1="200" y1="220" x2="326" y2="220"/>
-      <line class="rl cold flow" x1="354" y1="220" x2="476" y2="220" marker-end="url(#ah)"/>`}
+      <line class="rl warm flow" x1="200" y1="220" x2="306" y2="220"/>
+      <line class="rl cold flow" x1="334" y1="220" x2="476" y2="220" marker-end="url(#ah)"/>`}
       <!-- heat exchangers -->
       <rect class="hx hot" x="172" y="88" width="28" height="144" rx="4"/>
       <g class="hxin"><title>${i.cond_tip}</title>
@@ -2874,10 +2876,10 @@ class VicareHeatpumpCard extends HTMLElement {
       ${air ? `<text x="314" y="172" text-anchor="end" class="cap compcap">${i.compressor}</text>` : `<text x="340" y="136" text-anchor="middle" class="cap compcap">${i.compressor}</text>`}
       <text x="${air ? 314 : 340}" y="${air ? 172 : 136}" dy="1.25em" text-anchor="${air ? "end" : "middle"}" class="num spd" id="v_comp"></text>
       <!-- expansion valve -->
-      <polygon points="326,210 340,220 326,230" class="ev"/>
-      <polygon points="354,210 340,220 354,230" class="ev"/>
-      <text x="330" y="252" class="cap evcap">${i.exp_valve}</text>
-      <text x="360" y="211" class="num spd" id="v_eev"></text>
+      <polygon points="${air ? "326,210 340,220 326,230" : "306,210 320,220 306,230"}" class="ev"/>
+      <polygon points="${air ? "354,210 340,220 354,230" : "334,210 320,220 334,230"}" class="ev"/>
+      <text x="${air ? 330 : 310}" y="252" class="cap evcap">${i.exp_valve}</text>
+      <text x="${air ? 360 : 340}" y="211" class="num spd" id="v_eev"></text>
       <!-- water side -->
       <line class="wl hot wflow" id="w_sup" x1="172" y1="100" x2="78" y2="100"/>
       <!-- electric flow-through heater after the condenser -->
@@ -2956,21 +2958,21 @@ class VicareHeatpumpCard extends HTMLElement {
       ${lbl(644, 56, "outside", i.outdoor_air)}
       <g class="airin">${lbl(560, 56, "pri_supply", i.air_in)}</g>` : ""}
       <!-- values -->
-      ${lbl(258, 24, "hot_gas_t", i.hot_gas, "middle", "hot", "hot_gas_p")}
-      ${lbl(424, 24, "suction_t", i.suction, "middle", "suc", "suction_p")}
-      ${lbl(126, 64, "sec_supply", i.supply)}
+      ${lbl(258, air ? 24 : 30, "hot_gas_t", i.hot_gas, "middle", "hot", "hot_gas_p")}
+      ${lbl(424, air ? 24 : 30, "suction_t", i.suction, "middle", "suc", "suction_p")}
+      ${lbl(126, 58, "sec_supply", i.supply)}
       ${lbl(90, 238, "sec_return", i.return)}
-      ${lbl(278, 238, "liquid_t", i.liquid)}
-      ${air ? "" : `${lbl(584, 64, "pri_supply", this._config.collector === "horizontal" && grd ? i.from_field : grd ? i.from_ground : i.from_source)}
+      ${lbl(air ? 278 : 262, 238, "liquid_t", i.liquid)}
+      ${air ? "" : `${lbl(584, 58, "pri_supply", this._config.collector === "horizontal" && grd ? i.from_field : grd ? i.from_ground : i.from_source)}
       ${lbl(584, 238, "pri_return", this._config.collector === "horizontal" && grd ? i.to_field : grd ? i.to_ground : i.to_source)}`}
-      <text x="164" y="168" text-anchor="end" class="mid cyc" id="v_tc">tc –</text>
-      <text x="${air ? 528 : 516}" y="168" class="mid cyc" id="v_t0">t0 –</text>
-      <g class="val" data-role="subcooling"><text x="${air ? 258 : 278}" y="${air ? 128 : 174}" text-anchor="middle" class="cap">${i.subcooling}</text><text x="${air ? 258 : 278}" y="${air ? 128 : 174}" dy="1.3em" text-anchor="middle" class="num" id="v_sc">–</text></g>
+      <text x="164" y="165" text-anchor="end" class="mid cyc" id="v_tc">tc –</text>
+      <text x="${air ? 528 : 516}" y="165" class="mid cyc" id="v_t0">t0 –</text>
+      <g class="val" data-role="subcooling"><text x="${air ? 258 : 262}" y="${air ? 128 : 184}" text-anchor="middle" class="cap">${i.subcooling}</text><text x="${air ? 258 : 262}" y="${air ? 128 : 184}" dy="1.3em" text-anchor="middle" class="num" id="v_sc">–</text></g>
       <g class="val" data-role="superheat"><text x="${air ? 392 : 424}" y="126" text-anchor="${air ? "start" : "middle"}" class="cap">${i.superheat}</text><text x="${air ? 392 : 424}" y="126" dy="1.3em" text-anchor="${air ? "start" : "middle"}" class="num" id="v_sh">–</text></g>
       <!-- sensor markers on the pipes -->
       <g class="sm" data-role="hot_gas_t"><circle cx="${air ? 340 : 258}" cy="${air ? 134 : 100}" r="4.5" class="smc hot"/></g>
       <g class="sm" data-role="suction_t"><circle cx="${air ? 384 : 424}" cy="${air ? 120 : 100}" r="4.5" class="smc cold"/></g>
-      <g class="sm" data-role="liquid_t"><circle cx="278" cy="220" r="4.5" class="smc warm"/></g>
+      <g class="sm" data-role="liquid_t"><circle cx="${air ? 278 : 262}" cy="220" r="4.5" class="smc warm"/></g>
       <g class="sm" data-role="sec_supply"><circle cx="126" cy="100" r="4.5" class="smc sup"/></g>
       <g class="sm" data-role="sec_return"><circle cx="90" cy="220" r="4.5" class="smc ret"/></g>
       ${air ? "" : `<g class="sm" data-role="pri_supply"><circle cx="584" cy="100" r="4.5" class="smc bin"/></g>
@@ -3296,7 +3298,9 @@ class VicareHeatpumpCard extends HTMLElement {
       if (!isFinite(lo)) { lo = 0; hi = 1; }
       // a flat series gets a minimum span, so its labels do not repeat
       const minSpan = 2 * Math.pow(10, -dec);
+      const nonNeg = lo >= 0;
       if (hi - lo < minSpan) { const m = (hi + lo) / 2; lo = m - minSpan / 2; hi = m + minSpan / 2; }
+      if (nonNeg && lo < 0) { hi -= lo; lo = 0; }
       const span = hi - lo;
       lo -= span * 0.06; hi += span * 0.06;
       const top = 20, bot = H - 4;
@@ -3344,14 +3348,21 @@ class VicareHeatpumpCard extends HTMLElement {
     // steps that divide the day, so the ticks fall on local clock hours (00:00, 03:00 …) also across DST changes
     const steps = [1, 2, 3, 6, 12, 24, 48];
     let si = steps.indexOf(spanH <= 8 ? 1 : spanH <= 26 ? 3 : spanH <= 50 ? 6 : 12);
-    while (si < steps.length - 1 && X(a + steps[si] * 3600000) - X(a) < 46) si++;
+    const minGap = this._hc("h23") === "h12" ? 70 : 46;
+    while (si < steps.length - 1 && X(a + steps[si] * 3600000) - X(a) < minGap) si++;
     const stepH = steps[si];
-    const tk = new Date(a);
-    tk.setHours(0, 0, 0, 0);
+    const d0 = new Date(a);
     const ticks = [];
-    while (tk.getTime() <= b) {
-      if (tk.getTime() >= a && (stepH < 24 || Math.round((tk.getTime() - new Date(a).setHours(0, 0, 0, 0)) / 86400000) % (stepH / 24) === 0)) ticks.push(tk.getTime());
-      tk.setHours(tk.getHours() + Math.min(stepH, 24));
+    for (let day = 0; ; day++) {
+      const dd = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + day);
+      if (dd.getTime() > b) break;
+      if (stepH >= 24 && day % (stepH / 24)) continue;
+      for (let hh = 0; hh < 24; hh += Math.min(stepH, 24)) {
+        const tt = new Date(dd.getFullYear(), dd.getMonth(), dd.getDate(), hh);
+        // a clock hour that does not exist (spring DST change) is skipped, not shifted
+        if (tt.getHours() !== hh || tt.getTime() < a || tt.getTime() > b) continue;
+        ticks.push(tt.getTime());
+      }
     }
     for (const t of ticks) {
       const x = X(t).toFixed(1);
@@ -3789,7 +3800,7 @@ class VicareHeatpumpCard extends HTMLElement {
     }
     const cy = this._cycle(at);
     if (!cy || !isFinite(cy.h1) || !isFinite(cy.h2)) {
-      box.innerHTML = `<div class="msg">${i.no_ph}</div>`;
+      box.innerHTML = `<div class="msg">${i.no_ph}</div>${this._sensorFaultHtml(this._sensorFault(at), false)}`;
       this.shadowRoot.getElementById("phleft").innerHTML = "";
       return;
     }
@@ -4455,14 +4466,16 @@ svg.v-narrow #v_tc { transform: translateY(8px); }
 svg.v-narrow :is(#t_heat, #t_dhw) { font-size: calc(11px * var(--k, 1)); }
 /* mirrored phone view: the first circuit's name moves right, clear of the supply pipe that comes down at its left
    (the house side is mirrored, so a negative x here is to the right on screen) */
-svg.v-narrow #floorg g.circlbl.c1 { transform: translateX(-26px); }
+svg.v-narrow #floorg g.circlbl.c1 { transform: translate(-26px, -10px); }
 /* a name without a value is a bare text: a CSS transform replaces its mirror-back attribute in the mirrored phone
    house, so it is mirrored back here about its own centre (it is centred on x) */
-svg.v-narrow #floorg text.circlbl.c1 { transform-box: fill-box; transform-origin: center; transform: translateX(-26px) scaleX(-1); }
+svg.v-narrow #floorg text.circlbl.c1 { transform-box: fill-box; transform-origin: center; transform: translate(-26px, -10px) scaleX(-1); }
 /* phone: the compressor caption is hidden, so its speed moves up under the compressor, clear of "Subcooling" */
 .diagram.narrow svg.ground #v_comp { transform: translate(10px, -14px); }
 .diagram.narrow #v_heater { display: none; }
 .diagram.narrow svg.ground .val[data-role="pri_supply"] { transform: translateY(-4px); }
+/* phone (larger text): subcooling stays higher, clear of the liquid line and its caption */
+.diagram.narrow svg.ground .val[data-role="subcooling"] { transform: translateY(-11px); }
 /* large text: the evaporator caption gives the brine return label room (the expansion valve caption is hidden) */
 .diagram.tight svg.ground:not(.v-narrow) #hxcap_e { transform: translateX(-8px); }
 /* air source with large text: keep the labels clear of the outdoor unit box. Superheat moves under the
@@ -4769,6 +4782,10 @@ table.pts td:nth-child(2) { white-space: normal; color: var(--secondary-text-col
 @container (max-width: 400px) {
   table.pts td { white-space: normal; }
   table.pts th, table.pts td { padding: 3px 2px; }
+}
+@container (max-width: 320px) {
+  table.pts { font-size: 11.5px; }
+  table.pts th { overflow-wrap: anywhere; }
 }
 h4 { margin: 12px 0 6px; font-size: 14px; font-weight: 500; color: var(--primary-text-color); }
 .note { font-size: 13px; color: var(--secondary-text-color); display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
