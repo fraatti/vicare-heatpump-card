@@ -2,7 +2,7 @@
 
 All notable changes to the ViCare Heat Pump Card. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.18.0 – 2026-12-13
 
 ### Changed
 - When the full diagram does not fit (below about 640 px) the card draws it in two rows (heat pump on top, the house side with the cylinder and heating circuits below), as on a phone, instead of the one-row view that left the heating circuits out as pipe ends. `min_layout: mid` still gives the one-row view.
